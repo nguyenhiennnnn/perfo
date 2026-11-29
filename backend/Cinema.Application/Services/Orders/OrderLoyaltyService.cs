@@ -119,6 +119,18 @@ public class OrderLoyaltyService(
         if (order.Status == OrderStatus.Expired)
             return;
 
+        // Đơn bị hủy lúc đang chờ thanh toán (trả thiếu rồi hủy, khoản thu được hoàn tự động) cũng chưa
+        // từng được cộng điểm/TotalSpent. Dấu hiệu "đã cộng" là bút toán Earn của đơn; không có thì
+        // không có gì để trừ lại, nếu không TotalSpent của khách bị trừ oan phần của các đơn khác.
+        if (
+            order.Status == OrderStatus.Cancelled
+            && !await db.LoyaltyPointEntries.AnyAsync(
+                e => e.OrderId == orderId && e.Type == LoyaltyLotType.Earn,
+                cancellationToken
+            )
+        )
+            return;
+
         var earnedBase =
             await db
                 .OrderLines.AsNoTracking()

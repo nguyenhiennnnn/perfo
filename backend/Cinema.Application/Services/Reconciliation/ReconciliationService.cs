@@ -309,7 +309,7 @@ public class ReconciliationService(
         CancellationToken cancellationToken
     )
     {
-        var orderIds = txs.Where(t => t.Order.Status == OrderStatus.Cancelled)
+        var orderIds = txs.Where(t => t.Order.Status is OrderStatus.Cancelled or OrderStatus.Expired)
             .Select(t => t.OrderId)
             .Distinct()
             .ToList();
@@ -348,8 +348,9 @@ public class ReconciliationService(
         tx.Type == PaymentTransactionType.Charge
         && tx.Order.Status switch
         {
-            OrderStatus.Pending or OrderStatus.Expired => true,
-            OrderStatus.Cancelled => netCancelled.GetValueOrDefault(tx.OrderId) > 0,
+            OrderStatus.Pending => true,
+            OrderStatus.Expired or OrderStatus.Cancelled =>
+                netCancelled.GetValueOrDefault(tx.OrderId) > 0,
             _ => false,
         };
 

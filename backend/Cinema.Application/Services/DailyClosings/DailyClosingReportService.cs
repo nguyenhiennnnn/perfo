@@ -173,7 +173,10 @@ public class DailyClosingReportService(
                         o.PaymentTransactions
                             .Where(t =>
                                 t.Type == PaymentTransactionType.Refund
-                                && t.Status == PaymentStatus.Success
+                                && (
+                                    t.Status == PaymentStatus.Success
+                                    || t.Status == PaymentStatus.Pending
+                                )
                             )
                             .Sum(t => (decimal?)t.Amount) ?? 0m
                     ),

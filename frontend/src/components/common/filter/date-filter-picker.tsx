@@ -31,15 +31,15 @@ export const DateFilterPicker = ({
             variant="outline"
             data-empty={!selected}
             className={cn(
-              "h-10 shrink-0 justify-start text-left font-normal data-[empty=true]:text-muted-foreground",
+              "h-10 justify-start gap-2 overflow-hidden text-left font-normal data-[empty=true]:text-muted-foreground",
               FILTER_WIDTH.date,
               className,
             )}
           />
         }
       >
-        <CalendarIcon />
-        {selected ? formatDate(selected) : <span>{placeholder}</span>}
+        <CalendarIcon className="shrink-0" />
+        <span className="truncate">{selected ? formatDate(selected) : placeholder}</span>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0">
         <Calendar

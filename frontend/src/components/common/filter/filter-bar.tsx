@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 
 export const FILTER_WIDTH = {
   search: "w-full sm:w-72 lg:w-80",
-  select: "w-full sm:w-48",
-  date: "w-full sm:w-44",
+  select: "w-full sm:w-52",
+  date: "w-full sm:w-52",
 } as const;
 
 interface FilterBarProps {

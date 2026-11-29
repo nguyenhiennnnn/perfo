@@ -113,7 +113,7 @@ export const RoomRentalRateForm = ({ rate, onSuccess }: RoomRentalRateFormProps)
     <form
       id="room-rental-rate-form"
       onSubmit={form.handleSubmit(onSubmit)}
-      className="max-h-[70vh] space-y-4 overflow-y-auto px-0.5"
+      className="space-y-4 px-0.5"
     >
       <FieldGroup disabled={isPending}>
         <FormInputField

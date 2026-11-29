@@ -69,6 +69,7 @@ public class PaymentService(
         if (IsAlreadyProcessed(charge, callback.IsSuccess))
         {
             LogAlreadyProcessed(charge);
+            await ResumePendingConfirmationAsync(charge, cancellationToken);
             return new VnPayIpnResult("00", "Confirm Success");
         }
 
@@ -126,6 +127,7 @@ public class PaymentService(
         if (IsAlreadyProcessed(charge, callback.IsSuccess))
         {
             LogAlreadyProcessed(charge);
+            await ResumePendingConfirmationAsync(charge, cancellationToken);
             return new MomoIpnResult(0, "success");
         }
 
@@ -184,6 +186,7 @@ public class PaymentService(
         if (IsAlreadyProcessed(charge, callback.IsSuccess))
         {
             LogAlreadyProcessed(charge);
+            await ResumePendingConfirmationAsync(charge, cancellationToken);
             return new StripeWebhookResult(true, "Payment already processed");
         }
 
@@ -344,14 +347,47 @@ public class PaymentService(
             pending.Amount
         );
 
+        await ConfirmCollectedChargeAsync(charge!, refunds, cancellationToken);
+    }
+
+    private async Task ResumePendingConfirmationAsync(
+        PaymentTransaction charge,
+        CancellationToken cancellationToken
+    )
+    {
+        if (charge.Status != PaymentStatus.Success)
+            return;
+
+        var orderStatus = await db
+            .Orders.AsNoTracking()
+            .Where(o => o.OrderId == charge.OrderId)
+            .Select(o => (OrderStatus?)o.Status)
+            .FirstOrDefaultAsync(cancellationToken);
+        if (orderStatus != OrderStatus.Pending)
+            return;
+
+        logger.LogWarning(
+            "PaymentConfirmationResumed PaymentTransactionId {Id} OrderId {OrderId} — cổng gửi lại, đơn vẫn Pending nên thử xác nhận lại.",
+            charge.PaymentTransactionId,
+            charge.OrderId
+        );
+        await ConfirmCollectedChargeAsync(charge, [], cancellationToken);
+    }
+
+    private async Task ConfirmCollectedChargeAsync(
+        PaymentTransaction charge,
+        List<PaymentTransaction> refunds,
+        CancellationToken cancellationToken
+    )
+    {
         var confirmation = await confirmationService.TryConfirmAsync(
-            pending.OrderId,
+            charge.OrderId,
             cancellationToken
         );
         if (confirmation == OrderConfirmationResult.NotPayable)
         {
             var notPayableRefund = await ReserveRemainingRefundAsync(
-                charge!,
+                charge,
                 Messages.Refund_OrderNotPayableNote,
                 cancellationToken
             );
@@ -360,7 +396,12 @@ public class PaymentService(
         }
 
         foreach (var refund in refunds)
-            await ExecuteRefundAsync(refund, chargeId, pending.OrderId, cancellationToken);
+            await ExecuteRefundAsync(
+                refund,
+                charge.PaymentTransactionId,
+                charge.OrderId,
+                cancellationToken
+            );
     }
 
     private async Task<PaymentTransaction?> ReserveRemainingRefundAsync(

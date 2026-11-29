@@ -26,7 +26,16 @@ public class SeatExpirationService(
         var now = DateTime.UtcNow;
 
         var query = db.ShowtimeSeats.Where(ss =>
-            ss.Status == ShowtimeSeatStatus.Held && ss.HeldUntil != null && ss.HeldUntil < now
+            ss.Status == ShowtimeSeatStatus.Held
+            && ss.HeldUntil != null
+            && ss.HeldUntil < now
+            && !db.Orders.Any(o =>
+                o.OrderId == ss.HeldByOrderId
+                && o.Status == OrderStatus.Pending
+                && o.PaymentTransactions.Any(t =>
+                    t.Type == PaymentTransactionType.Charge && t.Status == PaymentStatus.Success
+                )
+            )
         );
 
         if (showtimeIds is not null)

@@ -49,9 +49,7 @@ internal static class RecognizedRevenueLoader
                         && (l.LineType == OrderLineType.Ticket || l.LineType == OrderLineType.Combo)
                         && l.Showtime!.StartTime >= fromUtc
                         && l.Showtime.StartTime < toUtc
-                        && !db.ShowtimeDailyStats.Any(d =>
-                            d.ShowtimeId == l.ShowtimeId && d.Kind != ShowtimeKind.Regular
-                        )
+                        && l.Showtime.Kind == ShowtimeKind.Regular
                     )
             )
             .ToListAsync(cancellationToken);

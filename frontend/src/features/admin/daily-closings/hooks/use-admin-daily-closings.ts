@@ -21,6 +21,7 @@ export function useAdminDailyClosingDraft(date: string) {
   return useQuery({
     queryKey: queryKeys.adminDailyClosings.draft(date),
     queryFn: () => dailyClosingsAdminApi.getDraft(date),
+    meta: { skipErrorToast: true },
     select: (res) => res.data,
   });
 }

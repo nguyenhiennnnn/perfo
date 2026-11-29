@@ -11,7 +11,7 @@ namespace Cinema.Infrastructure.Export;
 public class ExportWriter : IExportWriter
 {
     private const double MaxColumnWidth = 60;
-    private const int ExcelSheetNameMaxLength = 31;
+    private const int ExcelSheetNameMaxLength = ExcelLimits.SheetNameMaxLength;
     private const string IntegerFormat = "#,##0";
     private const string DecimalFormat = "#,##0.00";
     private const string MoneyFormat = "#,##0\" ₫\"";

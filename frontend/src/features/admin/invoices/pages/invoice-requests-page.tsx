@@ -3,7 +3,7 @@ import { DataTable } from "@/components/common/data-table/data-table";
 import { EnumSelectFilter } from "@/components/common/filter/enum-select-filter";
 import { PageHeader } from "@/components/common/page-header";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { DEFAULT_PAGE } from "@/config/default-constants";
+import { DEFAULT_PAGE, ALL_STATUSES_LABEL } from "@/config/default-constants";
 import { useAdminInvoiceRequestParams } from "@/hooks/use-query-params";
 import { useTablePagination } from "@/hooks/use-table-pagination";
 import type { InvoiceRequestDto } from "@/features/client/invoices/types";
@@ -97,7 +97,7 @@ const AdminInvoiceRequestsPage = () => {
             onChange={(status) => void setParams({ status, page: DEFAULT_PAGE })}
             options={INVOICE_STATUS_OPTIONS}
             placeholder="Trạng thái"
-            allLabel="Tất cả trạng thái"
+            allLabel={ALL_STATUSES_LABEL}
           />
         )}
       </FilterBar>

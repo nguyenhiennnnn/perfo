@@ -22,7 +22,7 @@ import { useServerFieldErrors } from "@/hooks/use-server-field-errors";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { toBusinessIso } from "@/lib/business-time";
 import { formatDateTime } from "@/lib/formatters";
-import { SEARCH_LOOKUP_PAGE_SIZE } from "@/config/default-constants";
+import { SEARCH_LOOKUP_PAGE_SIZE, UNLIMITED_LABEL, CUSTOMER_ROLE_ID } from "@/config/default-constants";
 import { OrderChannel, PromotionDiscountType, PromotionScope } from "@/types/enum";
 import { useAdminUsers } from "@/features/admin/users/hooks/use-admin-users";
 
@@ -49,7 +49,6 @@ interface UserOption {
   label: string;
 }
 
-const CUSTOMER_ROLE_ID = 1;
 const CSV_FILENAME = "personal-codes.csv";
 
 const toNumberOrNull = (value: string) => (value.trim() === "" ? null : Number(value));
@@ -86,7 +85,7 @@ const BulkResult = ({
                 </div>
               </TableCell>
               <TableCell className="text-sm tabular-nums text-muted-foreground">
-                {item.endsAt ? formatDateTime(item.endsAt) : "Không giới hạn"}
+                {item.endsAt ? formatDateTime(item.endsAt) : UNLIMITED_LABEL}
               </TableCell>
             </TableRow>
           ))}

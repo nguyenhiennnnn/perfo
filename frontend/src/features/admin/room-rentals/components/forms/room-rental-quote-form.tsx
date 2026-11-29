@@ -10,7 +10,7 @@ import { FormTextareaField } from "@/components/common/form/form-textarea-field"
 import { Spinner } from "@/components/common/spinner";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
-import { LOOKUP_PAGE_SIZE } from "@/config/default-constants";
+import { LOOKUP_PAGE_SIZE, PERCENT_MAX, PRICE_INPUT_STEP } from "@/config/default-constants";
 import { useAdminCombos } from "@/features/admin/combos/hooks/use-admin-combo";
 import { useAdminRooms } from "@/features/admin/rooms/hooks/use-admin-rooms";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
@@ -29,6 +29,9 @@ import {
 } from "../../utils/room-rental-admin-labels";
 import type { RoomRentalAdminDto, RoomRentalQuoteVersionDto } from "../../types";
 import {
+  MAX_ATTENDEES,
+  MAX_DURATION_MINUTES,
+  MAX_QUANTITY,
   getRoomRentalQuoteDefaults,
   roomRentalQuoteFormSchema,
   toPricingRequest,
@@ -132,7 +135,7 @@ export const RoomRentalQuoteForm = ({ request, source, onDone }: RoomRentalQuote
               label="Thời lượng (phút)"
               type="number"
               min={1}
-              max={1440}
+              max={MAX_DURATION_MINUTES}
               step={5}
             />
             <FormInputField
@@ -141,7 +144,7 @@ export const RoomRentalQuoteForm = ({ request, source, onDone }: RoomRentalQuote
               label="Số người tham dự"
               type="number"
               min={1}
-              max={500}
+              max={MAX_ATTENDEES}
             />
           </div>
         </FieldGroup>
@@ -179,7 +182,7 @@ export const RoomRentalQuoteForm = ({ request, source, onDone }: RoomRentalQuote
                 label="SL"
                 type="number"
                 min={1}
-                max={1000}
+                max={MAX_QUANTITY}
               />
               <Button
                 type="button"
@@ -236,7 +239,7 @@ export const RoomRentalQuoteForm = ({ request, source, onDone }: RoomRentalQuote
                 label="SL"
                 type="number"
                 min={1}
-                max={1000}
+                max={MAX_QUANTITY}
               />
               <Button
                 type="button"
@@ -270,8 +273,8 @@ export const RoomRentalQuoteForm = ({ request, source, onDone }: RoomRentalQuote
                 label={discountMode === "percent" ? "Phần trăm giảm" : "Số tiền giảm (đồng)"}
                 type="number"
                 min={0}
-                max={discountMode === "percent" ? 100 : undefined}
-                step={discountMode === "percent" ? 0.5 : 1000}
+                max={discountMode === "percent" ? PERCENT_MAX : undefined}
+                step={discountMode === "percent" ? 0.5 : PRICE_INPUT_STEP}
               />
             )}
           </div>
@@ -306,7 +309,7 @@ export const RoomRentalQuoteForm = ({ request, source, onDone }: RoomRentalQuote
               label="Tiền đặt cọc (%)"
               type="number"
               min={1}
-              max={100}
+              max={PERCENT_MAX}
               step={1}
             />
           </div>
@@ -338,7 +341,7 @@ export const RoomRentalQuoteForm = ({ request, source, onDone }: RoomRentalQuote
                       label="Hoàn cọc (%)"
                       type="number"
                       min={0}
-                      max={100}
+                      max={PERCENT_MAX}
                     />
                     <Button
                       type="button"

@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DataTableColumnHeader } from "@/components/common/data-table/data-table-column-header";
 import type { DataTableFeatures } from "@/components/common/data-table/data-table-features";
-import { STATUS_LABEL } from "@/config/default-constants";
+import { STATUS_LABEL, WALK_IN_CUSTOMER_LABEL } from "@/config/default-constants";
 import { ROUTES } from "@/config/routes";
 import { formatCurrency, formatDateTime } from "@/lib/formatters";
 
@@ -52,7 +52,7 @@ export const createCashRefundColumns = ({ onConfirm }: CashRefundColumnsOptions)
         <div className="flex min-w-32 flex-col">
           <span className="font-medium text-foreground">
             {row.original.isGuest || !row.original.customerName
-              ? "Khách vãng lai"
+              ? WALK_IN_CUSTOMER_LABEL
               : row.original.customerName}
           </span>
           {row.original.customerPhone && (

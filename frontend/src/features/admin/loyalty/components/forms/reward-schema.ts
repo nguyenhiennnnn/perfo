@@ -9,6 +9,7 @@ import {
   REWARD_MAX_QUANTITY,
   REWARD_NAME_MAX_LENGTH,
 } from "../../utils/loyalty-admin-labels";
+import { PERCENT_MAX } from "@/config/default-constants";
 
 const INTEGER_PATTERN = /^\d+$/;
 const PERCENT_PATTERN = /^\d+(\.\d{1,2})?$/;
@@ -91,7 +92,7 @@ export const rewardFormSchema = z
       const valid =
         PERCENT_PATTERN.test(discountValue) &&
         Number(discountValue) > 0 &&
-        Number(discountValue) <= 100;
+        Number(discountValue) <= PERCENT_MAX;
       if (!valid) {
         addIssue(
           "discountValue",

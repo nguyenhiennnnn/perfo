@@ -1,8 +1,10 @@
+using Cinema.Shared.Constants;
+
 namespace Cinema.Application.Services.Bundles;
 
 public static class BundleLimits
 {
-    public const decimal MaxPrice = 1_000_000_000m;
+    public const decimal MaxPrice = MoneyLimits.MaxAmount;
     public const int MaxItems = 20;
     public const int MaxItemQuantity = 50;
     public const int MaxDailyLimit = 100_000;

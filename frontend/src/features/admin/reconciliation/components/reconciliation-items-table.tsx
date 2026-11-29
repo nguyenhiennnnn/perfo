@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { ClipboardCheck } from "lucide-react";
 import { DataTable } from "@/components/common/data-table/data-table";
 import { EnumSelectFilter } from "@/components/common/filter/enum-select-filter";
-import { DEFAULT_PAGE, LOOKUP_PAGE_SIZE } from "@/config/default-constants";
+import { DEFAULT_PAGE, LOOKUP_PAGE_SIZE, ALL_STATUSES_LABEL } from "@/config/default-constants";
 import { useAdminUsersSelect } from "@/features/admin/users/hooks/use-admin-users";
 import { useAdminReconciliationParams } from "@/hooks/use-query-params";
 import { useTablePagination } from "@/hooks/use-table-pagination";
@@ -93,7 +93,7 @@ export const ReconciliationItemsTable = ({ fixedSessionId }: ReconciliationItems
           onChange={(resolution) => void setParams({ resolution, page: DEFAULT_PAGE })}
           options={RESOLUTION_OPTIONS}
           placeholder="Trạng thái xử lý"
-          allLabel="Tất cả trạng thái"
+          allLabel={ALL_STATUSES_LABEL}
         />
         <EnumSelectFilter
           value={params.assignee !== null ? String(params.assignee) : null}

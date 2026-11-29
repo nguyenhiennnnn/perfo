@@ -7,6 +7,7 @@ import type {
   RefundMembershipSubscriptionRequest,
   UpsertMembershipPlanRequest,
 } from "../types";
+import { LOOKUP_PAGE_SIZE } from "@/config/default-constants";
 
 export function useAdminMembershipPlans(params: MembershipPlanListParams) {
   return useQuery({
@@ -20,7 +21,7 @@ export function useAdminMembershipPlans(params: MembershipPlanListParams) {
 export function useAdminMembershipPlanLookup() {
   return useQuery({
     queryKey: queryKeys.adminMembershipPlans.lookup(),
-    queryFn: () => membershipPlansAdminApi.getPlans({ page: 1, pageSize: 100 }),
+    queryFn: () => membershipPlansAdminApi.getPlans({ page: 1, pageSize: LOOKUP_PAGE_SIZE }),
     select: (res) => res.data.items,
   });
 }

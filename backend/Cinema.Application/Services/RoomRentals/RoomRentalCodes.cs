@@ -1,5 +1,6 @@
 using Cinema.Application.Interfaces.Infrastructure;
 using Cinema.Application.Utils;
+using Cinema.Shared.Constants;
 using Cinema.Shared.Exceptions;
 using Cinema.Shared.Resources;
 using Microsoft.EntityFrameworkCore;
@@ -9,7 +10,7 @@ namespace Cinema.Application.Services.RoomRentals;
 public static class RoomRentalCodes
 {
     private const string Prefix = "RR";
-    private const string Chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    private const string Chars = CodeAlphabets.Unambiguous;
 
     public static async Task<string> GenerateUniqueAsync(
         IAppDbContext db,

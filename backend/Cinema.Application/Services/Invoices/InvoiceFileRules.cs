@@ -1,3 +1,4 @@
+using Cinema.Shared.Constants;
 using Cinema.Shared.Exceptions;
 using Cinema.Shared.Resources;
 
@@ -7,7 +8,7 @@ public static class InvoiceFileRules
 {
     public const long MaxBytes = 10 * 1024 * 1024;
     public const string Folder = "invoices";
-    public const string ContentType = "application/pdf";
+    public const string ContentType = ContentTypes.Pdf;
 
     public static void Ensure(string fileName, long length)
     {

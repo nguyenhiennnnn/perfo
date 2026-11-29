@@ -4,6 +4,7 @@ using Cinema.Application.Interfaces.Orders;
 using Cinema.Application.Utils;
 using Cinema.Domain.Entities;
 using Cinema.Domain.Enums;
+using Cinema.Shared.Constants;
 using Cinema.Shared.Exceptions;
 using Cinema.Shared.Resources;
 using Microsoft.EntityFrameworkCore;
@@ -12,7 +13,7 @@ namespace Cinema.Application.Services.Dashboard;
 
 public class CancellationAnalyticsService(IAppDbContext db) : ICancellationAnalyticsService
 {
-    private const int MaxDays = 366;
+    private const int MaxDays = DateRangeLimits.MaxReportDays;
     private const string Unspecified = "Unspecified";
     private const int NoMovie = 0;
 

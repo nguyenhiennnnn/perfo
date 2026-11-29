@@ -1,3 +1,4 @@
+import { SYSTEM_ACTOR_LABEL } from "@/config/default-constants";
 const CHANNEL_LABELS: Record<string, string> = {
   Online: "Online",
   Counter: "Tại quầy",
@@ -17,7 +18,7 @@ const CANCELLED_BY_LABELS: Record<string, string> = {
   Customer: "Khách hàng",
   Staff: "Nhân viên",
   Admin: "Quản trị viên",
-  System: "Hệ thống",
+  System: SYSTEM_ACTOR_LABEL,
   Unknown: "Không rõ",
 };
 

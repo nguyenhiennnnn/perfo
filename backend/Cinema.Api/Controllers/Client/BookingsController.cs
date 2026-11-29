@@ -1,4 +1,4 @@
-﻿using Cinema.Api.Extensions;
+using Cinema.Api.Extensions;
 using Cinema.Api.Filters;
 using Cinema.Application.DTOs.Common;
 using Cinema.Application.DTOs.GiftCards;
@@ -35,7 +35,7 @@ public class BookingsController(
 ) : AppControllerBase
 {
     [HttpPost("hold")]
-    [EnableRateLimiting(RateLimitingExtensions.BookingHoldPolicy)]
+    [EnableRateLimiting(RateLimitingExtensions.OrderHoldRateLimitPolicy)]
     public async Task<ActionResult<HoldOrderResponse>> HoldSeats(
         [FromBody] HoldSeatsRequest request,
         CancellationToken cancellationToken
@@ -57,7 +57,7 @@ public class BookingsController(
         Ok(await orderComboSuggestionService.GetAsync(CurrentUserId, orderId, cancellationToken));
 
     [HttpPost("{orderId:int}/combo-supplement")]
-    [EnableRateLimiting(RateLimitingExtensions.BookingHoldPolicy)]
+    [EnableRateLimiting(RateLimitingExtensions.OrderHoldRateLimitPolicy)]
     public async Task<ActionResult<HoldOrderResponse>> CreateComboSupplement(
         int orderId,
         [FromBody] ComboSupplementRequest request,
@@ -136,7 +136,7 @@ public class BookingsController(
     }
 
     [HttpPost("{orderId:int}/promotion")]
-    [EnableRateLimiting(RateLimitingExtensions.BookingHoldPolicy)]
+    [EnableRateLimiting(RateLimitingExtensions.OrderHoldRateLimitPolicy)]
     [SuccessMessage(nameof(Messages.Success_OrderPromotionApplied))]
     public async Task<ActionResult<OrderPromotionResponse>> ApplyPromotion(
         int orderId,
@@ -169,7 +169,7 @@ public class BookingsController(
     }
 
     [HttpPost("{orderId:int}/gift-card")]
-    [EnableRateLimiting(RateLimitingExtensions.BookingHoldPolicy)]
+    [EnableRateLimiting(RateLimitingExtensions.OrderHoldRateLimitPolicy)]
     [SuccessMessage(nameof(Messages.Success_OrderGiftCardApplied))]
     public async Task<ActionResult<OrderGiftCardResponse>> ApplyGiftCard(
         int orderId,
@@ -204,7 +204,7 @@ public class BookingsController(
     }
 
     [HttpPost("{orderId:int}/free-ticket")]
-    [EnableRateLimiting(RateLimitingExtensions.BookingHoldPolicy)]
+    [EnableRateLimiting(RateLimitingExtensions.OrderHoldRateLimitPolicy)]
     [SuccessMessage(nameof(Messages.Success_OrderFreeTicketApplied))]
     public async Task<ActionResult<OrderFreeTicketResponse>> ApplyFreeTicket(
         int orderId,
@@ -255,7 +255,7 @@ public class BookingsController(
     }
 
     [HttpPost("{orderId:int}/exchange")]
-    [EnableRateLimiting(RateLimitingExtensions.BookingHoldPolicy)]
+    [EnableRateLimiting(RateLimitingExtensions.OrderHoldRateLimitPolicy)]
     [SuccessMessage(nameof(Messages.Success_OrderExchangeStarted))]
     public async Task<ActionResult<StartOrderExchangeResponse>> StartExchange(
         int orderId,
@@ -273,7 +273,7 @@ public class BookingsController(
     }
 
     [HttpPost("{bookingId:int}/cancel")]
-    [SuccessMessage(nameof(Messages.Success_BookingCancelled))]
+    [SuccessMessage(nameof(Messages.Success_OrderCancelled))]
     public async Task<ActionResult<CancelOrderResponse>> CancelBooking(
         int bookingId,
         [FromBody] CancelOrderRequest request,

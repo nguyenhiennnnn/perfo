@@ -9,7 +9,7 @@ import { useAlertDialogOpen } from "@/stores/alert-dialog-store";
 import { useAdminCustomerSegmentParams } from "@/hooks/use-query-params";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useTablePagination } from "@/hooks/use-table-pagination";
-import { DEFAULT_PAGE, IRREVERSIBLE_ACTION_MESSAGE, STATUS_LABEL } from "@/config/default-constants";
+import { DEFAULT_PAGE, IRREVERSIBLE_ACTION_MESSAGE, STATUS_LABEL, ALL_STATUSES_LABEL } from "@/config/default-constants";
 import { parseActiveFilter } from "@/features/admin/membership-plans/utils/membership-plan-admin-labels";
 
 import {
@@ -110,7 +110,7 @@ const AdminCustomerSegmentsPage = () => {
             onChange={(isActive) => setParams({ isActive, page: DEFAULT_PAGE })}
             options={SEGMENT_ACTIVE_FILTER_OPTIONS}
             placeholder={STATUS_LABEL}
-            allLabel="Tất cả trạng thái"
+            allLabel={ALL_STATUSES_LABEL}
           />
         }
         empty={{

@@ -8,6 +8,7 @@ import { formatDate, formatDateTime } from "@/lib/formatters";
 import type { LedgerAdjustment } from "../types";
 import { getLedgerAdjustmentTypeLabel } from "../utils/labels";
 import { SignedAmount } from "./signed-amount";
+import { SYSTEM_ACTOR_LABEL } from "@/config/default-constants";
 
 const columnHelper = createColumnHelper<DataTableFeatures, LedgerAdjustment>();
 
@@ -80,7 +81,7 @@ export const createLedgerAdjustmentColumns = () =>
         <div className="flex max-w-64 flex-col">
           <span className="line-clamp-2 text-sm text-foreground">{row.original.reason}</span>
           <span className="text-xs text-muted-foreground">
-            {row.original.createdByName ?? "Hệ thống"}
+            {row.original.createdByName ?? SYSTEM_ACTOR_LABEL}
             {row.original.orderId ? ` · Đơn #${row.original.orderId}` : ""}
           </span>
         </div>

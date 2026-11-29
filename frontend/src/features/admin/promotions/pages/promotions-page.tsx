@@ -11,7 +11,7 @@ import { useAlertDialogOpen } from "@/stores/alert-dialog-store";
 import { useAdminPromotionParams } from "@/hooks/use-query-params";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useTablePagination } from "@/hooks/use-table-pagination";
-import { DEFAULT_PAGE, IRREVERSIBLE_ACTION_MESSAGE, STATUS_LABEL } from "@/config/default-constants";
+import { DEFAULT_PAGE, IRREVERSIBLE_ACTION_MESSAGE, STATUS_LABEL, ALL_STATUSES_LABEL } from "@/config/default-constants";
 
 import {
   useAdminDeletePromotion,
@@ -164,7 +164,7 @@ const AdminPromotionsPage = () => {
               onChange={(isActive) => setParams({ isActive, page: DEFAULT_PAGE })}
               options={ACTIVE_FILTER_OPTIONS}
               placeholder={STATUS_LABEL}
-              allLabel="Tất cả trạng thái"
+              allLabel={ALL_STATUSES_LABEL}
             />
           </>
         }

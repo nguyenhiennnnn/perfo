@@ -13,7 +13,7 @@ import {
 import { DataTableColumnHeader } from "@/components/common/data-table/data-table-column-header";
 import type { DataTableFeatures } from "@/components/common/data-table/data-table-features";
 import { formatDate } from "@/lib/formatters";
-import { STATUS_LABEL } from "@/config/default-constants";
+import { STATUS_LABEL, UNLIMITED_LABEL } from "@/config/default-constants";
 
 import type { PricingRuleDto } from "../types";
 import {
@@ -59,7 +59,7 @@ const summarizeAdjustment = (rule: PricingRuleDto) => {
 };
 
 const formatValidity = (rule: PricingRuleDto) => {
-  if (!rule.validFrom && !rule.validTo) return "Không giới hạn";
+  if (!rule.validFrom && !rule.validTo) return UNLIMITED_LABEL;
   if (rule.validFrom && rule.validTo) return `${formatDate(rule.validFrom)} - ${formatDate(rule.validTo)}`;
   return rule.validFrom ? `Từ ${formatDate(rule.validFrom)}` : `Đến ${formatDate(rule.validTo)}`;
 };

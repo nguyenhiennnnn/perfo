@@ -1,5 +1,6 @@
 ﻿using Cinema.Application.DTOs.Reports;
 using Cinema.Application.Interfaces.Reports;
+using Cinema.Shared.Constants;
 using Cinema.Shared.Exceptions;
 using Cinema.Shared.Resources;
 
@@ -7,7 +8,7 @@ namespace Cinema.Application.Services.Reports.Finance;
 
 public class FinanceReportService(IEnumerable<IReportBlock> registeredBlocks) : IFinanceReportService
 {
-    private const int MaxDays = 366;
+    private const int MaxDays = DateRangeLimits.MaxReportDays;
 
     private readonly List<IReportBlock> _blocks = registeredBlocks
         .OrderBy(b => b.Order)

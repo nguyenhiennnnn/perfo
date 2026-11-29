@@ -2,10 +2,11 @@ import type { EnumOption } from "@/lib/enum-options";
 import { getBusinessNow, toWallDate } from "@/lib/business-time";
 import { formatDate } from "@/lib/formatters";
 import type { AdminBundleDto, AdminBundleItemDto } from "../types";
+import { UNLIMITED_LABEL, MAX_MONEY_AMOUNT } from "@/config/default-constants";
 
 export const BUNDLE_REPORT_BLOCK_KEY = "bundles";
 
-export const BUNDLE_MAX_PRICE = 1_000_000_000;
+export const BUNDLE_MAX_PRICE = MAX_MONEY_AMOUNT;
 export const BUNDLE_MAX_ITEMS = 20;
 export const BUNDLE_MAX_ITEM_QUANTITY = 50;
 export const BUNDLE_MAX_DAILY_LIMIT = 100_000;
@@ -57,7 +58,7 @@ export const describeBundleItem = (item: AdminBundleItemDto) => {
 };
 
 export const describeBundleValidity = (bundle: AdminBundleDto) => {
-  if (!bundle.validFrom && !bundle.validTo) return "Không giới hạn";
+  if (!bundle.validFrom && !bundle.validTo) return UNLIMITED_LABEL;
   if (bundle.validFrom && bundle.validTo) {
     return `${formatDate(bundle.validFrom)} - ${formatDate(bundle.validTo)}`;
   }

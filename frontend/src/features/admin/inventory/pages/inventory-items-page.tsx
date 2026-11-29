@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/common/page-header";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/common/data-table/data-table";
 import { EnumSelectFilter } from "@/components/common/filter/enum-select-filter";
-import { DEFAULT_PAGE, IRREVERSIBLE_ACTION_MESSAGE } from "@/config/default-constants";
+import { DEFAULT_PAGE, IRREVERSIBLE_ACTION_MESSAGE, ALL_STATUSES_LABEL } from "@/config/default-constants";
 import { ROUTES } from "@/config/routes";
 import { useAdminInventoryItemParams } from "@/hooks/use-query-params";
 import { useTablePagination } from "@/hooks/use-table-pagination";
@@ -116,7 +116,7 @@ const AdminInventoryItemsPage = () => {
               onChange={(value) => setParams({ isActive: value, page: DEFAULT_PAGE })}
               options={ACTIVE_OPTIONS}
               placeholder="Trạng thái"
-              allLabel="Tất cả trạng thái"
+              allLabel={ALL_STATUSES_LABEL}
             />
             <EnumSelectFilter
               value={params.lowStock}

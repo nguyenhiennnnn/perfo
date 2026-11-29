@@ -12,7 +12,7 @@ import { FormInputField } from "@/components/common/form/form-input-field";
 import { FormSelectField } from "@/components/common/form/form-select-field";
 import { FormSwitchField } from "@/components/common/form/form-switch-field";
 import { FormTextareaField } from "@/components/common/form/form-textarea-field";
-import { FORM_SAVE_CHANGES_LABEL, LOOKUP_PAGE_SIZE } from "@/config/default-constants";
+import { FORM_SAVE_CHANGES_LABEL, LOOKUP_PAGE_SIZE, UNLIMITED_LABEL } from "@/config/default-constants";
 import { useAdminCustomerSegments } from "@/features/admin/customer-segments/hooks/use-admin-customer-segments";
 import { DISCOUNT_TYPE_OPTIONS } from "@/features/admin/promotions/utils/promotion-admin-labels";
 import { useServerFieldErrors } from "@/hooks/use-server-field-errors";
@@ -211,7 +211,7 @@ export const CampaignForm = ({ campaign, onSuccess }: CampaignFormProps) => {
                   type="number"
                   min={0}
                   step={1000}
-                  placeholder="Không giới hạn"
+                  placeholder={UNLIMITED_LABEL}
                 />
               )}
               <FormInputField

@@ -9,11 +9,11 @@ import { formatDateTime } from "@/lib/formatters";
 
 import type { AuditLogListItemDto } from "@/features/admin/audit-logs/types";
 import {
-  SYSTEM_ACTOR_LABEL,
   getAuditActionLabel,
   getAuditActionVariant,
   getAuditEntityTypeLabel,
 } from "../utils/audit-log-labels";
+import { SYSTEM_ACTOR_LABEL } from "@/config/default-constants";
 
 interface AuditLogColumnsOptions {
   onViewDetail: (log: AuditLogListItemDto) => void;

@@ -12,7 +12,7 @@ import { FormErrorAlert } from "@/components/common/form/form-error-alert";
 import { useServerFieldErrors } from "@/hooks/use-server-field-errors";
 import { toBusinessIso } from "@/lib/business-time";
 import { toDateTimeInputValue } from "@/lib/formatters";
-import { FORM_SAVE_CHANGES_LABEL, LOOKUP_PAGE_SIZE } from "@/config/default-constants";
+import { FORM_SAVE_CHANGES_LABEL, LOOKUP_PAGE_SIZE, UNLIMITED_LABEL } from "@/config/default-constants";
 import { LoyaltyRewardType, PromotionDiscountType } from "@/types/enum";
 import { useAdminCombos } from "@/features/admin/combos/hooks/use-admin-combo";
 
@@ -177,7 +177,7 @@ export const RewardForm = ({ reward, onSuccess }: RewardFormProps) => {
             type="number"
             min={1}
             step={1}
-            placeholder={type === LoyaltyRewardType.FreeTicket ? "100000" : "Không giới hạn"}
+            placeholder={type === LoyaltyRewardType.FreeTicket ? "100000" : UNLIMITED_LABEL}
           />
         )}
 
@@ -220,14 +220,14 @@ export const RewardForm = ({ reward, onSuccess }: RewardFormProps) => {
             name="validFrom"
             control={form.control}
             label="Mở đổi từ"
-            placeholder="Không giới hạn"
+            placeholder={UNLIMITED_LABEL}
             clearable
           />
           <FormDateTimePickerField
             name="validTo"
             control={form.control}
             label="Đóng đổi lúc"
-            placeholder="Không giới hạn"
+            placeholder={UNLIMITED_LABEL}
             clearable
           />
         </div>

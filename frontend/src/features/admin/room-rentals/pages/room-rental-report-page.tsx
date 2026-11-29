@@ -14,9 +14,10 @@ import {
   ROOM_RENTAL_REPORT_DEFAULT_DAYS,
   ROOM_RENTAL_REPORT_MAX_DAYS,
 } from "../utils/room-rental-admin-labels";
+import { MS_PER_DAY } from "@/config/default-constants";
 
 const dayCount = (from: string, to: string) =>
-  Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000) + 1;
+  Math.round((Date.parse(to) - Date.parse(from)) / MS_PER_DAY) + 1;
 
 const AdminRoomRentalReportPage = () => {
   const today = getBusinessToday();

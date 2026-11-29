@@ -28,8 +28,6 @@ const ENTITY_TYPE_LABELS: Record<string, string> = {
   LoyaltyAccount: "Điểm thành viên",
 };
 
-export const SYSTEM_ACTOR_LABEL = "Hệ thống";
-
 export const getAuditActionLabel = (action: string) => ACTION_LABELS[action] ?? action;
 
 export const getAuditActionVariant = (action: string): BadgeVariant =>

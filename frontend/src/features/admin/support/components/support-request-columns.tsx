@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { StaffSupportRequestStatusBadge } from "@/components/common/status-badge";
 import { DataTableColumnHeader } from "@/components/common/data-table/data-table-column-header";
 import type { DataTableFeatures } from "@/components/common/data-table/data-table-features";
-import { STATUS_LABEL } from "@/config/default-constants";
+import { STATUS_LABEL, WALK_IN_CUSTOMER_LABEL } from "@/config/default-constants";
 import { ROUTES } from "@/config/routes";
 import { formatDateTime } from "@/lib/formatters";
 import { SupportRequestStatus } from "@/types/enum";
@@ -46,7 +46,7 @@ export const createSupportRequestColumns = () =>
       enableSorting: false,
       header: ({ column }) => <DataTableColumnHeader column={column} title="Khách hàng" />,
       cell: ({ row }) => (
-        <span className="text-sm text-foreground">{row.original.customerName || "Khách vãng lai"}</span>
+        <span className="text-sm text-foreground">{row.original.customerName || WALK_IN_CUSTOMER_LABEL}</span>
       ),
     }),
     columnHelper.accessor("status", {

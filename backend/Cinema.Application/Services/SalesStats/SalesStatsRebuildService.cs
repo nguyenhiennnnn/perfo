@@ -27,7 +27,7 @@ public class SalesStatsRebuildService(
 ) : ISalesStatsRebuildService
 {
     public const string DateFormat = DateTimePatterns.IsoDate;
-    public const int MaxDays = 366;
+    public const int MaxDays = DateRangeLimits.MaxReportDays;
     private const string FormatName = "db";
 
     public async Task<ImportExportJobAcceptedDto> EnqueueAsync(

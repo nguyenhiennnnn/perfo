@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { DataTableColumnHeader } from "@/components/common/data-table/data-table-column-header";
 import type { DataTableFeatures } from "@/components/common/data-table/data-table-features";
-import { STATUS_LABEL } from "@/config/default-constants";
+import { STATUS_LABEL, UNLIMITED_LABEL } from "@/config/default-constants";
 import { formatCurrency, formatNumber } from "@/lib/formatters";
 
 import type { AdminBundleDto } from "../types";
@@ -96,7 +96,7 @@ export const createBundleColumns = ({ onEdit, onDelete }: BundleColumnsOptions) 
       header: "Hạn mức/ngày",
       cell: ({ row }) => (
         <span className="text-sm tabular-nums">
-          {row.original.dailyLimit === null ? "Không giới hạn" : formatNumber(row.original.dailyLimit)}
+          {row.original.dailyLimit === null ? UNLIMITED_LABEL : formatNumber(row.original.dailyLimit)}
         </span>
       ),
       enableSorting: false,

@@ -1,5 +1,6 @@
 import { SupportMessageAuthorType, SupportRequestStatus, SupportRequestType } from "@/types/enum";
 import type { EnumOption } from "@/lib/enum-options";
+import { SYSTEM_ACTOR_LABEL } from "@/config/default-constants";
 
 const TYPE_LABELS: Record<SupportRequestType, string> = {
   [SupportRequestType.TicketEmailNotReceived]: "Không nhận được email vé",
@@ -27,6 +28,6 @@ export const SUPPORT_STATUS_TABS: { value: SupportRequestStatus | null; label: s
 
 export const getSupportAuthorLabel = (authorType: string, authorName?: string | null) => {
   if (authorType === SupportMessageAuthorType.Customer) return "Bạn";
-  if (authorType === SupportMessageAuthorType.System) return "Hệ thống";
+  if (authorType === SupportMessageAuthorType.System) return SYSTEM_ACTOR_LABEL;
   return authorName?.trim() || "Nhân viên rạp";
 };

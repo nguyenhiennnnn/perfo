@@ -14,6 +14,7 @@ import {
   getMovementVariant,
   getSignedTextClass,
 } from "../utils/inventory-labels";
+import { SYSTEM_ACTOR_LABEL } from "@/config/default-constants";
 
 const columnHelper = createColumnHelper<DataTableFeatures, StockLedgerEntryDto>();
 
@@ -75,6 +76,6 @@ export const createStockLedgerColumns = (unit: string) =>
     columnHelper.display({
       id: "actor",
       header: "Người thực hiện",
-      cell: ({ row }) => <span>{row.original.actorName ?? "Hệ thống"}</span>,
+      cell: ({ row }) => <span>{row.original.actorName ?? SYSTEM_ACTOR_LABEL}</span>,
     }),
   ]);

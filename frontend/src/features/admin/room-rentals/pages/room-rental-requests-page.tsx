@@ -4,7 +4,7 @@ import { EnumSelectFilter } from "@/components/common/filter/enum-select-filter"
 import { FilterBar, FilterSearch } from "@/components/common/filter/filter-bar";
 import { PageHeader } from "@/components/common/page-header";
 import { Button } from "@/components/ui/button";
-import { DEFAULT_PAGE } from "@/config/default-constants";
+import { DEFAULT_PAGE, ALL_STATUSES_LABEL } from "@/config/default-constants";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useAdminRoomRentalParams } from "@/hooks/use-query-params";
 import { useTablePagination } from "@/hooks/use-table-pagination";
@@ -104,7 +104,7 @@ const AdminRoomRentalRequestsPage = () => {
             }
             options={roomRentalStatusOptions}
             placeholder="Trạng thái"
-            allLabel="Tất cả trạng thái"
+            allLabel={ALL_STATUSES_LABEL}
           />
         )}
       </FilterBar>

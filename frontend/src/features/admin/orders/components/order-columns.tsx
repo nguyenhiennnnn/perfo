@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { DataTableColumnHeader } from "@/components/common/data-table/data-table-column-header";
 import type { DataTableFeatures } from "@/components/common/data-table/data-table-features";
 import { BookingChannelBadge, BookingStatusBadge } from "@/components/common/status-badge";
-import { STATUS_LABEL } from "@/config/default-constants";
+import { STATUS_LABEL, WALK_IN_CUSTOMER_LABEL } from "@/config/default-constants";
 import { getOrderTypeLabel } from "@/features/client/orders/utils/order-labels";
 import { formatCurrency, formatDateTime } from "@/lib/formatters";
 
@@ -44,7 +44,7 @@ export const createOrderColumns = ({ onViewDetail }: OrderColumnsOptions) =>
       cell: ({ row }) => (
         <div className="flex flex-col">
           <span className="font-medium text-foreground">
-            {row.original.customerName || "Khách vãng lai"}
+            {row.original.customerName || WALK_IN_CUSTOMER_LABEL}
           </span>
           {row.original.customerPhone && (
             <span className="text-xs text-muted-foreground">{row.original.customerPhone}</span>

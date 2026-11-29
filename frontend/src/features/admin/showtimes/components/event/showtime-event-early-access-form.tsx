@@ -8,7 +8,7 @@ import { SubmitButton } from "@/components/common/form/submit-button";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FieldGroup } from "@/components/ui/field";
-import { LOOKUP_PAGE_SIZE } from "@/config/default-constants";
+import { LOOKUP_PAGE_SIZE, FORM_PENDING_LABEL } from "@/config/default-constants";
 import { useAdminMembershipTiers } from "@/features/admin/catalog/hooks/use-admin-membership-tier";
 import { useServerFieldErrors } from "@/hooks/use-server-field-errors";
 import { toBusinessIso } from "@/lib/business-time";
@@ -124,7 +124,7 @@ export const ShowtimeEventEarlyAccessForm = ({
           isPending={upsert.isPending}
           disabled={remove.isPending}
           label="Lưu mở bán sớm"
-          pendingLabel="Đang lưu..."
+          pendingLabel={FORM_PENDING_LABEL}
         />
       </div>
     </form>

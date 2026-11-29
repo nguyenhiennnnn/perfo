@@ -12,7 +12,7 @@ public static class GiftCardCodes
     public const int Length = FieldLengths.GiftCardCode;
     public const int GroupSize = 4;
 
-    private const string Alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    private const string Alphabet = CodeAlphabets.Unambiguous;
 
     public static string Generate()
     {

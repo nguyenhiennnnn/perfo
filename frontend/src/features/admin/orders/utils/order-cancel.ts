@@ -6,6 +6,7 @@ import {
   PaymentTransactionType,
 } from "@/types/enum";
 import type { CancelOrderRefundDto, OrderRefundStatus } from "../types";
+import { SYSTEM_ACTOR_LABEL } from "@/config/default-constants";
 
 const CASH_METHOD = "Cash";
 
@@ -29,7 +30,7 @@ const CANCELLED_BY_LABELS: Record<string, string> = {
   Customer: "Khách hàng",
   Staff: "Nhân viên",
   Admin: "Quản trị viên",
-  System: "Hệ thống",
+  System: SYSTEM_ACTOR_LABEL,
 };
 
 const PAYMENT_METHOD_LABELS: Record<string, string> = {

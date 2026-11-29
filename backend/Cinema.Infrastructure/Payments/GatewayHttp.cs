@@ -1,9 +1,11 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using Cinema.Application.Options;
 using Cinema.Shared.Resources;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace Cinema.Infrastructure.Payments;
 
@@ -15,9 +17,9 @@ internal static class GatewayHttp
         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
         + "Chrome/124.0.0.0 Safari/537.36 PerfoCinema/1.0";
 
-    public static void Configure(HttpClient client)
+    public static void Configure(HttpClient client, GatewayHttpOptions options)
     {
-        client.Timeout = TimeSpan.FromSeconds(30);
+        client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
         client.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
         client.DefaultRequestHeaders.Accept.ParseAdd("application/json");
     }
@@ -28,7 +30,10 @@ internal static class GatewayHttp
     public static IHttpClientBuilder AddGatewayHttpClient<TClient>(this IServiceCollection services)
         where TClient : class =>
         services
-            .AddHttpClient<TClient>(Configure)
+            .AddHttpClient<TClient>(
+                (sp, client) =>
+                    Configure(client, sp.GetRequiredService<IOptions<GatewayHttpOptions>>().Value)
+            )
             .ConfigurePrimaryHttpMessageHandler(CreateHandler);
 
     public static async Task<T> PostJsonAsync<T>(

@@ -6,12 +6,12 @@ import { formatDateTime } from "@/lib/formatters";
 
 import { useAdminAuditLogDetail } from "../hooks/use-admin-audit-logs";
 import {
-  SYSTEM_ACTOR_LABEL,
   getAuditActionLabel,
   getAuditActionVariant,
   getAuditEntityTypeLabel,
 } from "../utils/audit-log-labels";
 import { AuditLogDiff } from "./audit-log-diff";
+import { SYSTEM_ACTOR_LABEL } from "@/config/default-constants";
 
 interface AuditLogDetailViewProps {
   auditLogId: number;

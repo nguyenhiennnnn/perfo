@@ -8,7 +8,7 @@ import { FormSelectField } from "@/components/common/form/form-select-field";
 import { SubmitButton } from "@/components/common/form/submit-button";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
-import { LOOKUP_PAGE_SIZE } from "@/config/default-constants";
+import { LOOKUP_PAGE_SIZE, FORM_PENDING_LABEL } from "@/config/default-constants";
 import { useAdminTicketTypes } from "@/features/admin/pricing/hooks/use-admin-ticket-types";
 import { useServerFieldErrors } from "@/hooks/use-server-field-errors";
 
@@ -132,7 +132,7 @@ export const ShowtimeEventLimitsForm = ({ showtimeId, limits }: ShowtimeEventLim
       </div>
 
       <div className="flex justify-end">
-        <SubmitButton isPending={upsert.isPending} label="Lưu hạn mức" pendingLabel="Đang lưu..." />
+        <SubmitButton isPending={upsert.isPending} label="Lưu hạn mức" pendingLabel={FORM_PENDING_LABEL} />
       </div>
     </form>
   );

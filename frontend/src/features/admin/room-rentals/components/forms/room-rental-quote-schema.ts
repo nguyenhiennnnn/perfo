@@ -13,11 +13,12 @@ import {
   ROOM_RENTAL_QUOTE_MAX_TIERS,
 } from "../../utils/room-rental-admin-labels";
 import { toDateTimeInputValue } from "@/lib/formatters";
+import { MAX_MONEY_AMOUNT, PERCENT_MAX } from "@/config/default-constants";
 
 export const MAX_DURATION_MINUTES = 1440;
 export const MIN_ATTENDEES = 1;
 export const MAX_ATTENDEES = 500;
-export const MAX_AMOUNT = 1_000_000_000;
+export const MAX_AMOUNT = MAX_MONEY_AMOUNT;
 export const MAX_QUANTITY = 1000;
 export const DISCOUNT_REASON_MAX_LENGTH = 150;
 export const EXTRA_LABEL_MAX_LENGTH = 150;
@@ -68,7 +69,7 @@ export const roomRentalQuoteFormSchema = z
       .array(
         z.object({
           minHoursBeforeStart: integer("Số giờ", 0, 24 * 365),
-          refundPercent: integer("Phần trăm hoàn", 0, 100),
+          refundPercent: integer("Phần trăm hoàn", 0, PERCENT_MAX),
         }),
       )
       .max(ROOM_RENTAL_QUOTE_MAX_TIERS),
@@ -85,12 +86,12 @@ export const roomRentalQuoteFormSchema = z
     if (values.discountMode === "amount" && !Number.isInteger(values.discountValue)) {
       ctx.addIssue({ code: "custom", path: ["discountValue"], message: "Số tiền phải là số nguyên đồng." });
     }
-    if (values.discountMode === "percent" && values.discountValue > 100) {
+    if (values.discountMode === "percent" && values.discountValue > PERCENT_MAX) {
       ctx.addIssue({ code: "custom", path: ["discountValue"], message: "Tối đa 100%." });
     }
     if (values.depositPercent !== "") {
       const percent = Number(values.depositPercent);
-      if (!Number.isFinite(percent) || percent <= 0 || percent > 100) {
+      if (!Number.isFinite(percent) || percent <= 0 || percent > PERCENT_MAX) {
         ctx.addIssue({ code: "custom", path: ["depositPercent"], message: "Phần trăm cọc từ 1 đến 100." });
       }
     }

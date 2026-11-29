@@ -6,7 +6,7 @@ import type {
   ShowtimeCalendarItemDto,
 } from "../types";
 import { groupByRoom } from "./group-by-room";
-import { MINUTES_PER_DAY, CALENDAR_EMPTY_DAY_START_MINUTES, CALENDAR_EMPTY_DAY_END_MINUTES, CALENDAR_MIN_WINDOW_MINUTES } from "@/config/default-constants";
+import { MINUTES_PER_DAY, MS_PER_MINUTE, CALENDAR_EMPTY_DAY_START_MINUTES, CALENDAR_EMPTY_DAY_END_MINUTES, CALENDAR_MIN_WINDOW_MINUTES } from "@/config/default-constants";
 
 export const MIN_GAP_MINUTES = 30;
 
@@ -73,8 +73,6 @@ const wallToMs = (wall: Date) =>
     wall.getHours(),
     wall.getMinutes(),
   );
-
-const MS_PER_MINUTE = 60_000;
 
 export function formatCalendarDay(date: Date) {
   const dd = String(date.getDate()).padStart(2, "0");

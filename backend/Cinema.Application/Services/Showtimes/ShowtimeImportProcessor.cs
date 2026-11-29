@@ -35,7 +35,7 @@ public class ShowtimeImportProcessor(
     ILogger<ShowtimeImportProcessor> logger
 ) : ImportProcessorBase<ShowtimeImportRow>(fileReader)
 {
-    private const decimal MaxBasePrice = 1_000_000_000m;
+    private const decimal MaxBasePrice = MoneyLimits.MaxAmount;
     private const string TrueKey = "true";
     private const string FalseKey = "false";
 

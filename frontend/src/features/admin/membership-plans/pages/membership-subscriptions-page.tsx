@@ -7,7 +7,7 @@ import { useDialogOpen } from "@/stores/dialog-store";
 import { useAdminMembershipSubscriptionParams } from "@/hooks/use-query-params";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useTablePagination } from "@/hooks/use-table-pagination";
-import { DEFAULT_PAGE, STATUS_LABEL } from "@/config/default-constants";
+import { DEFAULT_PAGE, STATUS_LABEL, ALL_STATUSES_LABEL } from "@/config/default-constants";
 
 import {
   useAdminMembershipPlanLookup,
@@ -83,7 +83,7 @@ const AdminMembershipSubscriptionsPage = () => {
               onChange={(status) => setParams({ status, page: DEFAULT_PAGE })}
               options={SUBSCRIPTION_STATUS_FILTER_OPTIONS}
               placeholder={STATUS_LABEL}
-              allLabel="Tất cả trạng thái"
+              allLabel={ALL_STATUSES_LABEL}
             />
             <EnumSelectFilter
               value={params.planId}

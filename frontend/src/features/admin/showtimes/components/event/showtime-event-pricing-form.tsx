@@ -11,6 +11,7 @@ import { useServerFieldErrors } from "@/hooks/use-server-field-errors";
 
 import { useUpsertShowtimeEvent } from "../../hooks/use-showtime-event";
 import type { ShowtimeEventDto } from "../../types";
+import { FORM_PENDING_LABEL, FORM_SAVE_CHANGES_LABEL, PRICE_INPUT_STEP } from "@/config/default-constants";
 
 const MODE_OPTIONS = [
   { value: "Amount", label: "Phụ thu cố định (VND)" },
@@ -74,7 +75,7 @@ export const ShowtimeEventPricingForm = ({
           control={form.control}
           label={mode === "Amount" ? "Phụ thu mỗi vé (VND)" : "Hệ số giá"}
           type="number"
-          step={mode === "Amount" ? 1000 : 0.01}
+          step={mode === "Amount" ? PRICE_INPUT_STEP : 0.01}
         />
         <FormSwitchField
           name="allowMembershipFreeTickets"
@@ -85,8 +86,8 @@ export const ShowtimeEventPricingForm = ({
       <div className="flex justify-end">
         <SubmitButton
           isPending={upsert.isPending}
-          label={event ? "Lưu thay đổi" : "Tạo suất sự kiện"}
-          pendingLabel="Đang lưu..."
+          label={event ? FORM_SAVE_CHANGES_LABEL : "Tạo suất sự kiện"}
+          pendingLabel={FORM_PENDING_LABEL}
         />
       </div>
     </form>

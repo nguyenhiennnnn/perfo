@@ -21,7 +21,7 @@ import { DataTableColumnHeader } from "@/components/common/data-table/data-table
 import type { DataTableFeatures } from "@/components/common/data-table/data-table-features";
 import { describePromotionBenefit } from "@/features/client/promotions/utils/promotion-labels";
 import { formatDate } from "@/lib/formatters";
-import { STATUS_LABEL } from "@/config/default-constants";
+import { STATUS_LABEL, UNLIMITED_LABEL } from "@/config/default-constants";
 
 import type { PromotionDto } from "../types";
 import {
@@ -44,7 +44,7 @@ interface PromotionColumnsOptions {
 const columnHelper = createColumnHelper<DataTableFeatures, PromotionDto>();
 
 const formatValidity = (promotion: PromotionDto) => {
-  if (!promotion.startsAt && !promotion.endsAt) return "Không giới hạn";
+  if (!promotion.startsAt && !promotion.endsAt) return UNLIMITED_LABEL;
   if (promotion.startsAt && promotion.endsAt) {
     return `${formatDate(promotion.startsAt)} - ${formatDate(promotion.endsAt)}`;
   }

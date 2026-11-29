@@ -7,6 +7,7 @@ using Cinema.Application.Interfaces.Infrastructure;
 using Cinema.Application.Interfaces.RoomRentals;
 using Cinema.Application.Options;
 using Cinema.Application.Utils;
+using Cinema.Shared.Constants;
 using Cinema.Shared.Resources;
 using Microsoft.Extensions.Options;
 
@@ -18,7 +19,7 @@ public class RoomRentalQuotePdfService(
     IOptions<BrandOptions> brandOptions
 ) : IRoomRentalQuotePdfService
 {
-    private const string PdfContentType = "application/pdf";
+    private const string PdfContentType = ContentTypes.Pdf;
 
     public async Task<ExportFileDto> ExportAsync(
         int requestId,

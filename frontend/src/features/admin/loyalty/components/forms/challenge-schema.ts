@@ -9,15 +9,15 @@ import {
   CHALLENGE_MAX_TARGET_COUNT,
   CHALLENGE_NAME_MAX_LENGTH,
 } from "../../utils/loyalty-admin-labels";
+import { MS_PER_DAY } from "@/config/default-constants";
 
 const INTEGER_PATTERN = /^\d+$/;
-const DAY_MS = 86_400_000;
 
 const isInteger = (value: string, min: number, max: number) =>
   INTEGER_PATTERN.test(value.trim()) && Number(value) >= min && Number(value) <= max;
 
 const spanDays = (from: string, to: string) =>
-  Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY_MS) + 1;
+  Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / MS_PER_DAY) + 1;
 
 export const challengeFormSchema = z
   .object({

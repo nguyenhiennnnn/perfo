@@ -6,7 +6,7 @@ import { BookingChannelBadge } from "@/components/common/status-badge";
 import { DataTableColumnHeader } from "@/components/common/data-table/data-table-column-header";
 import type { DataTableFeatures } from "@/components/common/data-table/data-table-features";
 import { ROUTES } from "@/config/routes";
-import { STATUS_LABEL } from "@/config/default-constants";
+import { STATUS_LABEL, WALK_IN_CUSTOMER_LABEL } from "@/config/default-constants";
 import { formatCurrency, formatDateTime } from "@/lib/formatters";
 
 import type { PromotionRedemptionDto } from "../types";
@@ -36,7 +36,7 @@ export const createRedemptionColumns = () =>
     columnHelper.accessor("customerName", {
       header: "Khách hàng",
       cell: ({ row }) => (
-        <span className="text-sm">{row.original.customerName || "Khách vãng lai"}</span>
+        <span className="text-sm">{row.original.customerName || WALK_IN_CUSTOMER_LABEL}</span>
       ),
       enableSorting: false,
     }),

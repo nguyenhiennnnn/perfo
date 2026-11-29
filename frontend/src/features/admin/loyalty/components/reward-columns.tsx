@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { DataTableColumnHeader } from "@/components/common/data-table/data-table-column-header";
 import type { DataTableFeatures } from "@/components/common/data-table/data-table-features";
-import { STATUS_LABEL } from "@/config/default-constants";
+import { STATUS_LABEL, UNLIMITED_LABEL } from "@/config/default-constants";
 import { formatDate, formatPoints } from "@/lib/formatters";
 
 import type { AdminLoyaltyRewardDto } from "../types";
@@ -31,7 +31,7 @@ interface RewardColumnsOptions {
 const columnHelper = createColumnHelper<DataTableFeatures, AdminLoyaltyRewardDto>();
 
 const formatValidity = (reward: AdminLoyaltyRewardDto) => {
-  if (!reward.validFrom && !reward.validTo) return "Không giới hạn";
+  if (!reward.validFrom && !reward.validTo) return UNLIMITED_LABEL;
   if (reward.validFrom && reward.validTo) {
     return `${formatDate(reward.validFrom)} - ${formatDate(reward.validTo)}`;
   }

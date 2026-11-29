@@ -11,7 +11,7 @@ import { FormDateTimePickerField } from "@/components/common/form/form-datetime-
 import { FormMultiSelectField } from "@/components/common/form/form-search-select-field";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { formatDateTime } from "@/lib/formatters";
-import { LOOKUP_PAGE_SIZE, SEARCH_LOOKUP_PAGE_SIZE } from "@/config/default-constants";
+import { LOOKUP_PAGE_SIZE, SEARCH_LOOKUP_PAGE_SIZE, UNLIMITED_LABEL } from "@/config/default-constants";
 import { PromotionDiscountType, ShowtimeStatus } from "@/types/enum";
 import { useAdminMovies } from "@/features/admin/movies/hooks/use-admin-movies";
 import { useAdminShowtimes } from "@/features/admin/showtimes/hooks/use-admin-showtimes";
@@ -158,7 +158,7 @@ export const PromotionSharedFields = <T extends PromotionSharedValues>({
             type="number"
             min={0}
             step={1000}
-            placeholder="Không giới hạn"
+            placeholder={UNLIMITED_LABEL}
           />
         )}
       </div>
@@ -178,14 +178,14 @@ export const PromotionSharedFields = <T extends PromotionSharedValues>({
           name="startsAt"
           control={form.control}
           label="Bắt đầu từ"
-          placeholder="Không giới hạn"
+          placeholder={UNLIMITED_LABEL}
           clearable
         />
         <FormDateTimePickerField
           name="endsAt"
           control={form.control}
           label="Kết thúc lúc"
-          placeholder="Không giới hạn"
+          placeholder={UNLIMITED_LABEL}
           clearable
         />
       </div>
@@ -286,7 +286,7 @@ export const PromotionSharedFields = <T extends PromotionSharedValues>({
         type="number"
         min={0}
         step={1000}
-        placeholder="Không giới hạn"
+        placeholder={UNLIMITED_LABEL}
       />
 
       <FormInputField

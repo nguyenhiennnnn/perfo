@@ -91,7 +91,10 @@ public static class DependencyInjection
         services.AddHttpClient<IAiModelClient, GeminiAiModelClient>();
 
         // Mỗi gateway một HttpClient riêng (trước đây cùng dùng tên "IPaymentGateway"), có
-        // User-Agent, timeout 30s và không tự follow redirect.
+        // User-Agent, timeout theo GatewayHttp:TimeoutSeconds và không tự follow redirect.
+        services.Configure<GatewayHttpOptions>(
+            configuration.GetSection(GatewayHttpOptions.SectionName)
+        );
         services.AddGatewayHttpClient<VnPayGateway>();
         services.AddTransient<IPaymentGateway>(sp => sp.GetRequiredService<VnPayGateway>());
         services.AddGatewayHttpClient<MomoGateway>();

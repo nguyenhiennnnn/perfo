@@ -29,6 +29,7 @@ import {
   LOOKUP_PAGE_SIZE,
   PRICE_INPUT_STEP,
   SEARCH_LOOKUP_PAGE_SIZE,
+  UNLIMITED_LABEL,
 } from "@/config/default-constants";
 import { ShowtimeStatus } from "@/types/enum";
 import { useAdminMovies } from "@/features/admin/movies/hooks/use-admin-movies";
@@ -358,14 +359,14 @@ export const BundleForm = ({ bundle, onSuccess }: BundleFormProps) => {
             name="validFrom"
             control={form.control}
             label="Hiệu lực từ"
-            placeholder="Không giới hạn"
+            placeholder={UNLIMITED_LABEL}
             clearable
           />
           <FormDateTimePickerField
             name="validTo"
             control={form.control}
             label="Hiệu lực đến"
-            placeholder="Không giới hạn"
+            placeholder={UNLIMITED_LABEL}
             clearable
           />
         </div>
@@ -446,7 +447,7 @@ export const BundleForm = ({ bundle, onSuccess }: BundleFormProps) => {
           type="number"
           min={1}
           step={1}
-          placeholder="Không giới hạn"
+          placeholder={UNLIMITED_LABEL}
         />
 
         <FormSwitchField

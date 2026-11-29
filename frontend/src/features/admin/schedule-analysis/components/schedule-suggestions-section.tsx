@@ -19,6 +19,7 @@ import {
   getSuggestionActionLabel,
   getTimeSlotLabel,
 } from "../utils/labels";
+import { FORM_PROCESSING_LABEL } from "@/config/default-constants";
 
 const SuggestionRow = ({
   item,
@@ -203,7 +204,7 @@ export const ScheduleSuggestionsSection = () => {
                   onClick={handleApply}
                   disabled={selected.length === 0 || apply.isPending}
                 >
-                  {apply.isPending ? "Đang xử lý..." : "Áp dụng đề xuất"}
+                  {apply.isPending ? FORM_PROCESSING_LABEL : "Áp dụng đề xuất"}
                 </Button>
               </div>
 

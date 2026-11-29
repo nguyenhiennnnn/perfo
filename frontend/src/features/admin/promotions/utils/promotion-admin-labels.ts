@@ -10,6 +10,7 @@ import {
 } from "@/types/enum";
 import type { BadgeVariant } from "@/components/common/status-badge.config";
 import type { BulkPersonalCodeItemDto, PromotionDto } from "../types";
+import { UNLIMITED_LABEL } from "@/config/default-constants";
 
 export const PROMOTION_CODE_PATTERN = /^[A-Za-z0-9_-]{3,30}$/;
 export const PROMOTION_PREFIX_PATTERN = /^[A-Za-z0-9]{2,12}$/;
@@ -186,7 +187,7 @@ export const downloadPersonalCodesCsv = (
     item.code,
     item.userName,
     item.userEmail,
-    item.endsAt ? formatDateTime(item.endsAt) : "Không giới hạn",
+    item.endsAt ? formatDateTime(item.endsAt) : UNLIMITED_LABEL,
   ]);
   const content = [header, ...rows].map((row) => row.map(escapeCsv).join(",")).join("\r\n");
   saveBlob(new Blob([CSV_BOM, content], { type: "text/csv;charset=utf-8" }), filename);

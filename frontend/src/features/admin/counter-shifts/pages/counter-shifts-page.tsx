@@ -6,7 +6,7 @@ import { EnumSelectFilter } from "@/components/common/filter/enum-select-filter"
 import { DateFilterPicker } from "@/components/common/filter/date-filter-picker";
 import type { EnumOption } from "@/lib/enum-options";
 import { stripNulls } from "@/lib/query-params";
-import { DEFAULT_PAGE } from "@/config/default-constants";
+import { DEFAULT_PAGE, ALL_STATUSES_LABEL } from "@/config/default-constants";
 import { useDialogOpen } from "@/stores/dialog-store";
 import { useAdminCounterShiftParams } from "@/hooks/use-query-params";
 import { useTablePagination } from "@/hooks/use-table-pagination";
@@ -83,7 +83,7 @@ const AdminCounterShiftsPage = () => {
           onChange={(status) => setParams({ status, page: DEFAULT_PAGE })}
           options={STATUS_OPTIONS}
           placeholder="Trạng thái"
-          allLabel="Tất cả trạng thái"
+          allLabel={ALL_STATUSES_LABEL}
         />
       </FilterBar>
 

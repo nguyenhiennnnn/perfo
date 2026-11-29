@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { FORM_PROCESSING_LABEL } from "@/config/default-constants";
+import { FORM_PROCESSING_LABEL, PRICE_INPUT_STEP } from "@/config/default-constants";
 import { formatCurrency, formatDate } from "@/lib/formatters";
 import { cn } from "@/lib/utils";
 import { useAlertDialogStore } from "@/stores/alert-dialog-store";
@@ -126,7 +126,7 @@ export const DailyClosingClosePanel = ({
             inputMode="numeric"
             min={0}
             max={DAILY_CLOSING_MAX_CASH}
-            step={1000}
+            step={PRICE_INPUT_STEP}
             value={countedCash}
             aria-invalid={isCashInvalid || undefined}
             onChange={(e) => setCountedCash(parseMoneyInput(e.target.value))}

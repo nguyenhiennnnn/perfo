@@ -6,9 +6,10 @@ public static class CorsExtensions
 {
     public const string PolicyName = "Default";
     private const string AllowedOriginsKey = "Cors:AllowedOrigins";
+    private const string PreflightMaxAgeMinutesKey = "Cors:PreflightMaxAgeMinutes";
+    private const int DefaultPreflightMaxAgeMinutes = 10;
 
     private static readonly string[] ExposedHeaders = ["Date", "Content-Disposition"];
-    private static readonly TimeSpan PreflightMaxAge = TimeSpan.FromMinutes(10);
 
     public static string[] GetCorsOrigins(this IConfiguration configuration) =>
         configuration.GetSection(AllowedOriginsKey).Get<string[]>() ?? [];
@@ -19,6 +20,9 @@ public static class CorsExtensions
     )
     {
         var corsOrigins = configuration.GetCorsOrigins();
+        var preflightMaxAge = TimeSpan.FromMinutes(
+            configuration.GetValue<int?>(PreflightMaxAgeMinutesKey) ?? DefaultPreflightMaxAgeMinutes
+        );
         if (corsOrigins.Length == 0)
         {
             var frontend = configuration
@@ -40,7 +44,7 @@ public static class CorsExtensions
                         .AllowAnyHeader()
                         .AllowAnyMethod()
                         .AllowCredentials()
-                        .SetPreflightMaxAge(PreflightMaxAge)
+                        .SetPreflightMaxAge(preflightMaxAge)
             );
         });
     }

@@ -1,4 +1,4 @@
-const MS_PER_DAY = 86_400_000;
+import { MS_PER_DAY } from "@/config/default-constants";
 
 const parse = (value: string) => {
   const [year, month, day] = value.split("-").map(Number);

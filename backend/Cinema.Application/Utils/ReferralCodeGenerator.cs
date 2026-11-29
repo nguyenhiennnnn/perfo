@@ -1,10 +1,12 @@
+using Cinema.Shared.Constants;
+
 namespace Cinema.Application.Utils;
 
 public static class ReferralCodeGenerator
 {
     public const int Length = 8;
 
-    private const string Chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    private const string Chars = CodeAlphabets.Unambiguous;
 
     public static string Generate() =>
         string.Create(

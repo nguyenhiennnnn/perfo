@@ -10,6 +10,7 @@ import { OrderStatus } from "@/types/enum";
 import type { OrderDetailDto } from "../types";
 import { getCancelledByLabel, getCancelReasonLabel } from "../utils/order-cancel";
 import { InfoRow } from "./order-detail-parts";
+import { WALK_IN_CUSTOMER_LABEL } from "@/config/default-constants";
 
 interface OrderInfoCardProps {
   order: OrderDetailDto;
@@ -30,11 +31,11 @@ export const OrderInfoCard = ({ order }: OrderInfoCardProps) => (
         <BookingStatusBadge status={order.status} />
       </InfoRow>
       <InfoRow label="Khách hàng">
-        {order.customerName || "Khách vãng lai"}
+        {order.customerName || WALK_IN_CUSTOMER_LABEL}
       </InfoRow>
       <InfoRow label="Số điện thoại">{order.customerPhone || "Chưa có"}</InfoRow>
       <InfoRow label="Loại khách">
-        {order.userId ? `Có tài khoản (#${order.userId})` : "Khách vãng lai"}
+        {order.userId ? `Có tài khoản (#${order.userId})` : WALK_IN_CUSTOMER_LABEL}
       </InfoRow>
       {order.createdByEmployee && (
         <InfoRow label="Nhân viên tạo">{order.createdByEmployee.fullName}</InfoRow>

@@ -24,6 +24,7 @@ import { SupportStatusControl } from "../components/support-status-control";
 import { useAdminSupportRequestDetail, useResendSupportTicketEmail } from "../hooks/use-admin-support";
 import type { StaffSupportRequestDto } from "../types";
 import { getStaffSupportTypeLabel } from "../utils/support-labels";
+import { WALK_IN_CUSTOMER_LABEL } from "@/config/default-constants";
 
 const SupportRequestDetailSkeleton = () => (
   <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
@@ -80,7 +81,7 @@ const SupportRequestDetailContent = ({ request }: { request: StaffSupportRequest
           >
             {request.orderCode}
           </Link>{" "}
-          · {request.customerName || "Khách vãng lai"}
+          · {request.customerName || WALK_IN_CUSTOMER_LABEL}
           {request.customerEmail ? ` (${request.customerEmail})` : ""} · Gửi {formatDateTime(request.createdAt)} · Hạn{" "}
           {formatDateTime(request.dueAt)}
         </p>

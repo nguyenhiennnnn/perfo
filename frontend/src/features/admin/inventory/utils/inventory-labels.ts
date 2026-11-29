@@ -1,9 +1,10 @@
 import { formatNumber } from "@/lib/formatters";
 import type { BadgeVariant } from "@/components/common/status-badge.config";
 import { StockMovementType, WasteReason } from "../types";
+import { MAX_MONEY_AMOUNT } from "@/config/default-constants";
 
 export const INVENTORY_MAX_QUANTITY = 1_000_000;
-export const INVENTORY_MAX_UNIT_COST = 1_000_000_000;
+export const INVENTORY_MAX_UNIT_COST = MAX_MONEY_AMOUNT;
 export const INVENTORY_QUANTITY_DECIMALS = 3;
 export const INVENTORY_QUANTITY_STEP = 0.001;
 export const INVENTORY_CODE_PATTERN = /^[A-Za-z0-9_-]{2,30}$/;

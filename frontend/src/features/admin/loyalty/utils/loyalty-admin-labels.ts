@@ -9,12 +9,13 @@ import {
   PromotionDiscountType,
 } from "@/types/enum";
 import type { AdminLoyaltyChallengeDto, AdminLoyaltyRewardDto } from "../types";
+import { MAX_MONEY_AMOUNT } from "@/config/default-constants";
 
 export const REWARD_NAME_MAX_LENGTH = 150;
 export const REWARD_MAX_POINTS_COST = 10_000_000;
 export const REWARD_MAX_QUANTITY = 1_000_000;
 export const REWARD_MAX_CODE_VALIDITY_DAYS = 3650;
-export const REWARD_MAX_AMOUNT = 1_000_000_000;
+export const REWARD_MAX_AMOUNT = MAX_MONEY_AMOUNT;
 
 export const LOYALTY_POINTS_BLOCK_KEY = "loyalty-points";
 export const ADJUSTMENT_MAX_POINTS = 1_000_000;

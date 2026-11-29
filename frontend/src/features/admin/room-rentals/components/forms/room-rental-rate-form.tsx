@@ -8,7 +8,7 @@ import { FormSelectField } from "@/components/common/form/form-select-field";
 import { FormSwitchField } from "@/components/common/form/form-switch-field";
 import { FormTimePickerField } from "@/components/common/form/form-time-picker-field";
 import { FieldGroup } from "@/components/ui/field";
-import { FORM_SAVE_CHANGES_LABEL, LOOKUP_PAGE_SIZE, NAME_MAX_LENGTH } from "@/config/default-constants";
+import { FORM_SAVE_CHANGES_LABEL, LOOKUP_PAGE_SIZE, NAME_MAX_LENGTH, PRICE_INPUT_STEP } from "@/config/default-constants";
 import { useAdminRooms } from "@/features/admin/rooms/hooks/use-admin-rooms";
 import { useServerFieldErrors } from "@/hooks/use-server-field-errors";
 import {
@@ -160,7 +160,7 @@ export const RoomRentalRateForm = ({ rate, onSuccess }: RoomRentalRateFormProps)
           label="Giá thuê phòng (đồng)"
           type="number"
           min={0}
-          step={1000}
+          step={PRICE_INPUT_STEP}
         />
         <div className="grid grid-cols-2 gap-3">
           <FormInputField
@@ -169,7 +169,7 @@ export const RoomRentalRateForm = ({ rate, onSuccess }: RoomRentalRateFormProps)
             label="Phí mỗi người vượt mức (đồng)"
             type="number"
             min={0}
-            step={1000}
+            step={PRICE_INPUT_STEP}
           />
           <FormInputField
             name="includedAttendees"

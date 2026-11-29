@@ -7,6 +7,7 @@ import { FormInputField } from "@/components/common/form/form-input-field";
 
 import { RULE_MAX_TIERS } from "../../utils/pricing-labels";
 import type { PricingRuleFormValues } from "./pricing-rule-schema";
+import { UNLIMITED_LABEL } from "@/config/default-constants";
 
 interface OccupancyTiersFieldProps {
   control: Control<PricingRuleFormValues>;
@@ -52,7 +53,7 @@ export const OccupancyTiersField = ({ control, errors, mode }: OccupancyTiersFie
               min={0}
               max={100}
               step={1}
-              placeholder="Không giới hạn"
+              placeholder={UNLIMITED_LABEL}
             />
             <FormInputField
               name={`tiers.${index}.maxHoursBeforeStart`}

@@ -21,7 +21,7 @@ public class FinanceReportExportService(
     IOptions<BrandOptions> brandOptions
 ) : IFinanceReportExportService
 {
-    private const int MaxSheetNameLength = 31;
+    private const int MaxSheetNameLength = ExcelLimits.SheetNameMaxLength;
     private static readonly char[] InvalidSheetChars = ['\\', '/', '?', '*', '[', ']', ':'];
 
     public string Module => ImportExportModules.FinanceReport;

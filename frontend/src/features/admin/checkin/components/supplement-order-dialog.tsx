@@ -3,7 +3,7 @@ import { Banknote, CreditCard, HandCoins } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { FORM_PROCESSING_LABEL } from "@/config/default-constants";
+import { FORM_PROCESSING_LABEL, PRICE_INPUT_STEP } from "@/config/default-constants";
 import { formatCurrency } from "@/lib/formatters";
 import { CancelReason } from "@/types/enum";
 import { useDialogClose, useDialogDismissGuard } from "@/stores/dialog-store";
@@ -177,7 +177,7 @@ export const SupplementOrderDialogContent = ({
             type="number"
             inputMode="numeric"
             min={0}
-            step={1000}
+            step={PRICE_INPUT_STEP}
             value={received}
             aria-invalid={isInsufficient || undefined}
             onChange={(e) => setReceivedInput(parseMoneyInput(e.target.value))}

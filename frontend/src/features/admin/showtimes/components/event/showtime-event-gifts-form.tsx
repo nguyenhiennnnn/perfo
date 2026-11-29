@@ -13,6 +13,7 @@ import { useServerFieldErrors } from "@/hooks/use-server-field-errors";
 
 import { useUpsertShowtimeEventGifts } from "../../hooks/use-showtime-event";
 import type { ShowtimeEventGiftsDto } from "../../types";
+import { FORM_PENDING_LABEL } from "@/config/default-constants";
 
 const schema = z.object({
   gifts: z.array(
@@ -116,7 +117,7 @@ export const ShowtimeEventGiftsForm = ({ showtimeId, gifts }: ShowtimeEventGifts
         })}
       </FieldGroup>
       <div className="flex justify-end">
-        <SubmitButton isPending={upsert.isPending} label="Lưu quà tặng" pendingLabel="Đang lưu..." />
+        <SubmitButton isPending={upsert.isPending} label="Lưu quà tặng" pendingLabel={FORM_PENDING_LABEL} />
       </div>
     </form>
   );

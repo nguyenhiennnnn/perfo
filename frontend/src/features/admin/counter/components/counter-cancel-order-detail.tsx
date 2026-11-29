@@ -24,6 +24,7 @@ import {
 } from "@/features/admin/orders/utils/order-cancel";
 import { formatCurrency, formatDateTime } from "@/lib/formatters";
 import { OrderStatus } from "@/types/enum";
+import { WALK_IN_CUSTOMER_LABEL } from "@/config/default-constants";
 
 const DetailSkeleton = () => (
   <div aria-busy="true" className="flex flex-col gap-4 bg-card p-4">
@@ -201,7 +202,7 @@ export const CounterCancelOrderDetail = ({
             <Section title="Khách hàng">
               <dl className="flex flex-col gap-1.5">
                 <InfoRow label="Họ tên">
-                  {order.customerName ?? "Khách vãng lai"}
+                  {order.customerName ?? WALK_IN_CUSTOMER_LABEL}
                 </InfoRow>
                 <InfoRow label="Số điện thoại">
                   {order.customerPhone ?? "Chưa có"}

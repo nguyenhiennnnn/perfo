@@ -3,7 +3,7 @@ import { Gift } from "lucide-react";
 import { PageHeader } from "@/components/common/page-header";
 import { DataTable } from "@/components/common/data-table/data-table";
 import { EnumSelectFilter } from "@/components/common/filter/enum-select-filter";
-import { DEFAULT_PAGE, STATUS_LABEL } from "@/config/default-constants";
+import { DEFAULT_PAGE, STATUS_LABEL, ALL_STATUSES_LABEL } from "@/config/default-constants";
 import { useAdminGiftCardParams } from "@/hooks/use-query-params";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useTablePagination } from "@/hooks/use-table-pagination";
@@ -97,7 +97,7 @@ const AdminGiftCardsPage = () => {
               onChange={(status) => setParams({ status, page: DEFAULT_PAGE })}
               options={giftCardStatusOptions}
               placeholder={STATUS_LABEL}
-              allLabel="Tất cả trạng thái"
+              allLabel={ALL_STATUSES_LABEL}
             />
             <EnumSelectFilter
               value={params.type}

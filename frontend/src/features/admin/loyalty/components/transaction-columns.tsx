@@ -6,10 +6,10 @@ import type { DataTableFeatures } from "@/components/common/data-table/data-tabl
 import { ROUTES } from "@/config/routes";
 import { cn } from "@/lib/utils";
 import { formatDateTime, formatPoints } from "@/lib/formatters";
-import { SYSTEM_ACTOR_LABEL } from "@/features/admin/audit-logs/utils/audit-log-labels";
 
 import type { LoyaltyTransactionDto } from "../types";
 import { getTransactionTypeBadge } from "../utils/loyalty-admin-labels";
+import { SYSTEM_ACTOR_LABEL } from "@/config/default-constants";
 
 const columnHelper = createColumnHelper<DataTableFeatures, LoyaltyTransactionDto>();
 

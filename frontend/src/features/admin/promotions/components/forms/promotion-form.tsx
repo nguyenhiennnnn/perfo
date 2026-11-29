@@ -14,7 +14,7 @@ import { useServerFieldErrors } from "@/hooks/use-server-field-errors";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { toBusinessIso } from "@/lib/business-time";
 import { toDateTimeInputValue } from "@/lib/formatters";
-import { FORM_SAVE_CHANGES_LABEL, SEARCH_LOOKUP_PAGE_SIZE } from "@/config/default-constants";
+import { FORM_SAVE_CHANGES_LABEL, SEARCH_LOOKUP_PAGE_SIZE, UNLIMITED_LABEL, CUSTOMER_ROLE_ID } from "@/config/default-constants";
 import { OrderChannel, PromotionDiscountType, PromotionScope, PromotionType } from "@/types/enum";
 import { useAdminUsers } from "@/features/admin/users/hooks/use-admin-users";
 
@@ -36,7 +36,6 @@ interface PromotionFormProps {
   onSuccess: () => void;
 }
 
-const CUSTOMER_ROLE_ID = 1;
 
 const toText = (value?: number | null) => (value === null || value === undefined ? "" : String(value));
 
@@ -245,7 +244,7 @@ export const PromotionForm = ({ promotion, onSuccess }: PromotionFormProps) => {
               type="number"
               min={1}
               step={1}
-              placeholder="Không giới hạn"
+              placeholder={UNLIMITED_LABEL}
             />
             <FormInputField
               name="perCustomerLimit"
@@ -254,7 +253,7 @@ export const PromotionForm = ({ promotion, onSuccess }: PromotionFormProps) => {
               type="number"
               min={1}
               step={1}
-              placeholder="Không giới hạn"
+              placeholder={UNLIMITED_LABEL}
             />
           </div>
         )}

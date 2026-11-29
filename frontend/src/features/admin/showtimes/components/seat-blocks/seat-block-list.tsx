@@ -20,6 +20,7 @@ import {
 } from "../../config/seat-block-config";
 import { SeatBlockType, type SeatBlockDto } from "../../types";
 import { isManualSeatBlock } from "../../utils/seat-blocks";
+import { SYSTEM_ACTOR_LABEL } from "@/config/default-constants";
 
 const TYPE_BADGE_VARIANT: Record<string, "warning" | "destructive" | "secondary"> = {
   [SeatBlockType.Maintenance]: "warning",
@@ -91,7 +92,7 @@ export const SeatBlockList = ({ query, selectedIds }: SeatBlockListProps) => (
                 {block.expiresAt ? formatDateTime(block.expiresAt) : "Đến khi mở khóa"}
               </TableCell>
               <TableCell className="text-sm text-muted-foreground">
-                {block.createdByUserId ? `Người dùng #${block.createdByUserId}` : "Hệ thống"}
+                {block.createdByUserId ? `Người dùng #${block.createdByUserId}` : SYSTEM_ACTOR_LABEL}
               </TableCell>
             </TableRow>
           ))}

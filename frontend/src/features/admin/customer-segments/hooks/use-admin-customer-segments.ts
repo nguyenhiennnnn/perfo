@@ -6,8 +6,9 @@ import { useAdminScreenTypes } from "@/features/admin/catalog/hooks/use-admin-sc
 import { customerSegmentsAdminApi } from "../api/customer-segments-api";
 import type { CustomerSegmentListParams, UpsertCustomerSegmentRequest } from "../types";
 import type { SegmentLookups } from "../utils/segment-condition-fields";
+import { LOOKUP_PAGE_SIZE } from "@/config/default-constants";
 
-const LOOKUP_PARAMS = { page: 1, pageSize: 100 };
+const LOOKUP_PARAMS = { page: 1, pageSize: LOOKUP_PAGE_SIZE };
 
 export function useAdminCustomerSegments(params: CustomerSegmentListParams) {
   return useQuery({

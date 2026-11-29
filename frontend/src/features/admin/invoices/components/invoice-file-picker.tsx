@@ -1,13 +1,14 @@
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { INVOICE_FILE_MAX_BYTES } from "../constants";
+import { BYTES_PER_MB } from "@/config/default-constants";
 
 export const validateInvoiceFile = (file: File | null, required: boolean): string | null => {
   if (!file) return required ? "Vui lòng chọn tệp hóa đơn PDF." : null;
   if (!file.name.toLowerCase().endsWith(".pdf")) return "Chỉ chấp nhận tệp PDF.";
   if (file.size <= 0) return "Tệp rỗng.";
   if (file.size > INVOICE_FILE_MAX_BYTES) {
-    return `Tệp tối đa ${INVOICE_FILE_MAX_BYTES / (1024 * 1024)} MB.`;
+    return `Tệp tối đa ${INVOICE_FILE_MAX_BYTES / BYTES_PER_MB} MB.`;
   }
   return null;
 };

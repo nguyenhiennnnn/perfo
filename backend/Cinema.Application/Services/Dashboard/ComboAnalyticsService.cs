@@ -3,6 +3,7 @@ using Cinema.Application.Interfaces.Combos;
 using Cinema.Application.Interfaces.Infrastructure;
 using Cinema.Application.Utils;
 using Cinema.Domain.Enums;
+using Cinema.Shared.Constants;
 using Cinema.Shared.Exceptions;
 using Cinema.Shared.Resources;
 using Microsoft.EntityFrameworkCore;
@@ -11,7 +12,7 @@ namespace Cinema.Application.Services.Dashboard;
 
 public class ComboAnalyticsService(IAppDbContext db) : IComboAnalyticsService
 {
-    private const int MaxDays = 366;
+    private const int MaxDays = DateRangeLimits.MaxReportDays;
 
     private sealed record Row(
         int ComboId,

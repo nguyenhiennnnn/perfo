@@ -8,6 +8,7 @@ import {
   ROOM_RENTAL_ADMIN_STATUS,
   ROOM_RENTAL_NOTE_MAX_LENGTH,
 } from "../utils/room-rental-admin-labels";
+import { FORM_PENDING_LABEL } from "@/config/default-constants";
 
 interface RoomRentalStatusDialogContentProps {
   requestId: number;
@@ -57,7 +58,7 @@ export const RoomRentalStatusDialogContent = ({
             )
           }
         >
-          {changeStatus.isPending ? "Đang lưu..." : "Xác nhận"}
+          {changeStatus.isPending ? FORM_PENDING_LABEL : "Xác nhận"}
         </Button>
       </div>
     </div>

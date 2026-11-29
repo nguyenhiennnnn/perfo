@@ -1,3 +1,4 @@
+using Cinema.Shared.Constants;
 using Cinema.Shared.Exceptions;
 using Cinema.Shared.Resources;
 
@@ -15,7 +16,7 @@ public static class ExportFormats
     private const string XlsxContentType =
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
     private const string CsvContentType = "text/csv; charset=utf-8";
-    private const string PdfContentType = "application/pdf";
+    private const string PdfContentType = ContentTypes.Pdf;
 
     public static ExportFormat Parse(string? value, bool allowPdf = false)
     {

@@ -91,6 +91,9 @@ export const ROUTE_FALLBACK_DELAY_MS = 300;
 export const CONFETTI_DURATION_MS = 3200;
 export const GOOGLE_SIGN_IN_BUTTON_WIDTH_PX = 336;
 
+export const UNLIMITED_LABEL = "Không giới hạn";
+export const SYSTEM_ACTOR_LABEL = "Hệ thống";
+export const WALK_IN_CUSTOMER_LABEL = "Khách vãng lai";
 export const FORM_PENDING_LABEL = "Đang lưu...";
 export const FORM_CANCEL_LABEL = "Hủy";
 export const FORM_SAVE_CHANGES_LABEL = "Lưu thay đổi";
@@ -120,6 +123,8 @@ export const COMBO_DESCRIPTION_MAX_LENGTH = 500;
 export const MOVIE_TITLE_MAX_LENGTH = 200;
 
 export const PERCENT_MAX = 100;
+export const MAX_MONEY_AMOUNT = 1_000_000_000;
+export const CUSTOMER_ROLE_ID = 1;
 export const DEFAULT_CANCEL_DEADLINE_HOURS = 2;
 export const TOP_MOVIES_CHART_LABEL_MAX_CHARS = 18;
 export const SEO_DESCRIPTION_MAX_LENGTH = 160;
@@ -178,5 +183,5 @@ export const SKELETON_LIST_COUNT = 3;
 export const SKELETON_ROW_COUNT = 5;
 export const SKELETON_GRID_COUNT = 6;
 
-export const COUNTER_WALK_IN_NAME = "Khách vãng lai";
+export const COUNTER_WALK_IN_NAME = WALK_IN_CUSTOMER_LABEL;
 export const COUNTER_CASH_QUICK_AMOUNTS = [50_000, 100_000, 200_000, 500_000] as const;

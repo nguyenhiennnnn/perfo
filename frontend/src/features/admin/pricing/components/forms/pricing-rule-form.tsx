@@ -27,6 +27,7 @@ import {
   FORM_SAVE_CHANGES_LABEL,
   LOOKUP_PAGE_SIZE,
   SEARCH_LOOKUP_PAGE_SIZE,
+  UNLIMITED_LABEL,
 } from "@/config/default-constants";
 
 import {
@@ -327,14 +328,14 @@ export const PricingRuleForm = ({ rule, onSuccess }: PricingRuleFormProps) => {
             name="validFrom"
             control={form.control}
             label="Hiệu lực từ ngày"
-            placeholder="Không giới hạn"
+            placeholder={UNLIMITED_LABEL}
             clearable
           />
           <FormDatePickerField
             name="validTo"
             control={form.control}
             label="Hiệu lực đến ngày"
-            placeholder="Không giới hạn"
+            placeholder={UNLIMITED_LABEL}
             clearable
           />
         </div>

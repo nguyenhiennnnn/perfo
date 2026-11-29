@@ -16,6 +16,7 @@ import {
   IRREVERSIBLE_ACTION_MESSAGE,
   LOOKUP_PAGE_SIZE,
   STATUS_LABEL,
+  ALL_STATUSES_LABEL,
 } from "@/config/default-constants";
 import { ROUTES } from "@/config/routes";
 import { useAdminCustomerSegments } from "@/features/admin/customer-segments/hooks/use-admin-customer-segments";
@@ -156,7 +157,7 @@ const AdminCampaignsPage = () => {
               onChange={(status) => setParams({ status, page: DEFAULT_PAGE })}
               options={CAMPAIGN_STATUS_OPTIONS}
               placeholder={STATUS_LABEL}
-              allLabel="Tất cả trạng thái"
+              allLabel={ALL_STATUSES_LABEL}
             />
             <EnumSelectFilter
               value={params.segmentId}

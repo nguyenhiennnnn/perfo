@@ -1,4 +1,5 @@
 import type { FinanceReportBlockDto } from "@/features/admin/reports/types";
+import { MAX_MONEY_AMOUNT } from "@/config/default-constants";
 
 export interface DailyClosingRevenue {
   ticketRevenue: number;
@@ -154,4 +155,4 @@ export interface DailyClosingReport {
 }
 
 export const DAILY_CLOSING_NOTE_MAX_LENGTH = 500;
-export const DAILY_CLOSING_MAX_CASH = 1_000_000_000;
+export const DAILY_CLOSING_MAX_CASH = MAX_MONEY_AMOUNT;

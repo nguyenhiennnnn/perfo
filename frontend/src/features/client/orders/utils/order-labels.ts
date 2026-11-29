@@ -1,5 +1,6 @@
 import { CancelledBy, CancelReason, OrderType, PriceAdjustmentType } from "@/types/enum";
 import type { OrderPriceAdjustmentDto } from "../types";
+import { SYSTEM_ACTOR_LABEL } from "@/config/default-constants";
 
 const ORDER_TYPE_LABELS: Record<string, string> = {
   [OrderType.Ticket]: "Đặt vé xem phim",
@@ -35,7 +36,7 @@ const CANCELLED_BY_LABELS: Record<string, string> = {
   [CancelledBy.Customer]: "Bạn",
   [CancelledBy.Staff]: "Nhân viên rạp",
   [CancelledBy.Admin]: "Quản trị viên",
-  [CancelledBy.System]: "Hệ thống",
+  [CancelledBy.System]: SYSTEM_ACTOR_LABEL,
 };
 
 const ADJUSTMENT_LABELS: Record<string, string> = {

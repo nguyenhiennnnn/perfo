@@ -11,6 +11,7 @@ import {
   COUNTER_ORDER_SEARCH_MIN_LENGTH,
   COUNTER_ORDER_SEARCH_PAGE_SIZE,
 } from "../utils/cancel-order";
+import { WALK_IN_CUSTOMER_LABEL } from "@/config/default-constants";
 
 const ListSkeleton = () => (
   <div aria-busy="true" className="flex flex-col gap-2">
@@ -95,7 +96,7 @@ export const CounterCancelOrderList = ({
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium text-foreground">
-                    {item.customerName ?? "Khách vãng lai"}
+                    {item.customerName ?? WALK_IN_CUSTOMER_LABEL}
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {item.customerPhone ?? "Chưa có SĐT"}

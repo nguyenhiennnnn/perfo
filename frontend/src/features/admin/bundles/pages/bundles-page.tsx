@@ -9,7 +9,7 @@ import { useAlertDialogOpen } from "@/stores/alert-dialog-store";
 import { useAdminBundleParams } from "@/hooks/use-query-params";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useTablePagination } from "@/hooks/use-table-pagination";
-import { DEFAULT_PAGE, IRREVERSIBLE_ACTION_MESSAGE, STATUS_LABEL } from "@/config/default-constants";
+import { DEFAULT_PAGE, IRREVERSIBLE_ACTION_MESSAGE, STATUS_LABEL, ALL_STATUSES_LABEL } from "@/config/default-constants";
 
 import { useAdminBundles, useAdminDeleteBundle } from "../hooks/use-admin-bundles";
 import { createBundleColumns } from "../components/bundle-columns";
@@ -101,7 +101,7 @@ const AdminBundlesPage = () => {
             onChange={(isActive) => setParams({ isActive, page: DEFAULT_PAGE })}
             options={ACTIVE_FILTER_OPTIONS}
             placeholder={STATUS_LABEL}
-            allLabel="Tất cả trạng thái"
+            allLabel={ALL_STATUSES_LABEL}
           />
         }
         empty={{

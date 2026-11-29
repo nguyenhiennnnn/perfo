@@ -34,6 +34,7 @@ public static class DbInitializer
         new ShowtimeRoomChangeSeedGroup(),
         new OrderVolumeSeedGroup(),
         new OrderVolumeSeatHoldSeedGroup(),
+        new OrderDiscountSeedGroup(),
         new InventorySeedGroup(),
     ];
 

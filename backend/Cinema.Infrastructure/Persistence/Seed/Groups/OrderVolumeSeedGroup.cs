@@ -60,7 +60,7 @@ internal sealed class OrderVolumeSeedGroup : ISeedGroup
         );
     }
 
-    private static async Task<List<SeedBuyer>> LoadBuyersAsync(OrderSeedContext c)
+    internal static async Task<List<SeedBuyer>> LoadBuyersAsync(OrderSeedContext c)
     {
         var profileUserIds = await c
             .Db.CustomerProfiles.AsNoTracking()
@@ -79,7 +79,7 @@ internal sealed class OrderVolumeSeedGroup : ISeedGroup
             .ToListAsync(c.Token);
     }
 
-    private static List<SeedShowtime> SelectShowtimes(OrderSeedContext c)
+    internal static List<SeedShowtime> SelectShowtimes(OrderSeedContext c)
     {
         var endedBefore = c.Now.AddMinutes(-5);
         var leadCutoff = c.Now.AddHours(c.Settings.CancelDeadlineHours + 1);

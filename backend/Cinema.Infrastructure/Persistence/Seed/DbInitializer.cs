@@ -28,6 +28,7 @@ public static class DbInitializer
         new CancelledOrderSeedGroup(),
         new PartialRefundOrderSeedGroup(),
         new ShowtimeCancelledOrderSeedGroup(),
+        new ExtraMemberSeedGroup(),
         new InventorySeedGroup(),
     ];
 

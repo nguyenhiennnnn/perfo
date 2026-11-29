@@ -34,6 +34,13 @@ internal sealed class ShowtimeSeedGroup : ISeedGroup
         }
 
         var created = 0;
+        if (context.SeedDemoScenarios)
+        {
+            var closures = await ShowtimeClosureSeeder.SeedAsync(db, plan, now, cancellationToken);
+            if (closures > 0)
+                context.Logger.LogInformation("Seeded {Count} room closures.", closures);
+        }
+
         if (firstSeed)
             created += await SeedSpecialsAsync(db, plan, now, cancellationToken);
 
@@ -124,17 +131,19 @@ internal sealed class ShowtimeSeedGroup : ISeedGroup
     {
         var cutoff = ShowtimeScheduler.LeadCutoff(plan, now);
         var total = 0;
+        var lastOffset = Math.Max(plan.LookaheadDays, ShowtimeScheduler.FutureDays);
 
-        for (var offset = 0; offset <= plan.LookaheadDays; offset++)
+        for (var offset = 0; offset <= lastOffset; offset++)
         {
             var rotation = offset * 3;
             var window = new PlanWindow(NotBefore: offset == 0 ? cutoff : null);
+            var target = ShowtimeScheduler.FutureShowsPerRoom(offset);
             var day = ShowtimeScheduler.PlanDay(
                 plan,
                 ShowtimeScheduler.LocalDay(now, offset),
-                plan.Movies,
                 window,
-                ShowtimeScheduler.MinShowsPerDay,
+                Math.Min(target, ShowtimeScheduler.MinShowsPerDay),
+                target,
                 ref rotation,
                 now
             );
@@ -153,16 +162,17 @@ internal sealed class ShowtimeSeedGroup : ISeedGroup
     {
         var total = 0;
 
-        for (var offset = -ShowtimeScheduler.PastDays; offset <= 0; offset++)
+        for (var offset = -ShowtimeScheduler.HistoryDays; offset <= 0; offset++)
         {
-            var rotation = (offset + ShowtimeScheduler.PastDays) * 3;
+            var rotation = (offset + ShowtimeScheduler.HistoryDays) * 3;
             var isToday = offset == 0;
+            var target = ShowtimeScheduler.PastShowsPerRoom(offset);
             var day = ShowtimeScheduler.PlanDay(
                 plan,
                 ShowtimeScheduler.LocalDay(now, offset),
-                plan.Movies,
                 isToday ? new PlanWindow(NotAfter: now) : new PlanWindow(),
-                isToday ? ShowtimeScheduler.MaxShowsPerDay : ShowtimeScheduler.MinShowsPerDay,
+                isToday ? target : Math.Min(target, ShowtimeScheduler.MinShowsPerDay),
+                target,
                 ref rotation,
                 now
             );
@@ -183,6 +193,7 @@ internal sealed class ShowtimeSeedGroup : ISeedGroup
 
         db.Showtimes.AddRange(showtimes);
         await db.SaveChangesAsync(cancellationToken);
+        db.ChangeTracker.Clear();
         return showtimes.Count;
     }
 }

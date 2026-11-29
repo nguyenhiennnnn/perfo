@@ -9,9 +9,12 @@ internal readonly record struct ShowtimeSlot(int RoomId, DateTime Start, DateTim
 
 internal readonly record struct PlanWindow(DateTime? NotBefore = null, DateTime? NotAfter = null);
 
+internal sealed record MovieRun(Movie Movie, DateOnly From, DateOnly? To);
+
 internal sealed class ShowtimePlan
 {
     public required IReadOnlyList<Movie> Movies { get; init; }
+    public required IReadOnlyList<MovieRun> Runs { get; init; }
     public required IReadOnlyList<CinemaRoom> Rooms { get; init; }
     public required IReadOnlyDictionary<int, List<Seat>> SeatsByRoom { get; init; }
     public required TimeOnly Opening { get; init; }
@@ -21,6 +24,7 @@ internal sealed class ShowtimePlan
     public required int LookaheadDays { get; init; }
 
     public List<ShowtimeSlot> Busy { get; } = [];
+    public List<ShowtimeSlot> Closed { get; } = [];
     public HashSet<(int RoomId, DateTime Start)> Taken { get; } = [];
 
     public bool CanSchedule => Movies.Count > 0 && Rooms.Count > 0;
@@ -32,24 +36,49 @@ internal sealed class ShowtimePlan
             Busy.Add(new ShowtimeSlot(showtime.RoomId, showtime.StartTime, showtime.EndTime));
     }
 
+    public IReadOnlyList<Movie> MoviesOn(DateOnly day) =>
+        [
+            .. Runs.Where(r => r.From <= day && (r.To is null || day <= r.To)).Select(r => r.Movie),
+        ];
+
     public bool IsFree(int roomId, DateTime start, DateTime end) =>
         !Taken.Contains((roomId, start))
-        && !Busy.Any(b => b.RoomId == roomId && b.Start < end && b.End > start);
+        && !Busy.Any(b => b.RoomId == roomId && b.Start < end && b.End > start)
+        && !Closed.Any(b => b.RoomId == roomId && b.Start < end && b.End > start);
 }
 
 internal static class ShowtimeScheduler
 {
     public const int PastDays = 7;
+    public const int HistoryDays = 60;
+    public const int FutureDays = 21;
 
     private const int MaxShowsPerRoomDay = 5;
     private const int MinShowsPerRoomDay = 3;
+    private const int CancelledEverySlots = 37;
+    private const int EndedRunFirstGapDays = 5;
+    private const int EndedRunStepDays = 3;
     private const int StepMinutes = 15;
     private const int DefaultCancelDeadlineHours = 2;
     private const double SafetyBufferHours = 0.5;
 
     public static int MinShowsPerDay => MinShowsPerRoomDay;
 
-    public static int MaxShowsPerDay => MaxShowsPerRoomDay;
+    public static int FutureShowsPerRoom(int offsetDays) =>
+        offsetDays switch
+        {
+            <= 7 => MaxShowsPerRoomDay,
+            <= 14 => MaxShowsPerRoomDay - 1,
+            _ => MinShowsPerRoomDay,
+        };
+
+    public static int PastShowsPerRoom(int offsetDays) =>
+        offsetDays switch
+        {
+            >= -14 => MaxShowsPerRoomDay,
+            >= -35 => MaxShowsPerRoomDay - 1,
+            _ => MinShowsPerRoomDay,
+        };
 
     public static DateOnly LocalDay(DateTime now, int offsetDays = 0) =>
         BusinessTime.LocalDate(now).AddDays(offsetDays);
@@ -93,9 +122,30 @@ internal static class ShowtimeScheduler
             .GroupBy(s => s.RoomId)
             .ToDictionary(g => g.Key, g => g.ToList());
 
+        var endedMovies = await db
+            .Movies.AsNoTracking()
+            .Where(m => m.Status == MovieStatus.Ended)
+            .OrderBy(m => m.MovieId)
+            .ToListAsync(cancellationToken);
+        var today = LocalDay(now);
+        var runs = movies
+            .Select(m => new MovieRun(m, m.ReleaseDate ?? DateOnly.MinValue, null))
+            .Concat(
+                endedMovies.Select(
+                    (m, rank) =>
+                        new MovieRun(
+                            m,
+                            m.ReleaseDate ?? DateOnly.MinValue,
+                            today.AddDays(-EndedRunFirstGapDays - rank * EndedRunStepDays)
+                        )
+                )
+            )
+            .ToList();
+
         var plan = new ShowtimePlan
         {
             Movies = movies,
+            Runs = runs,
             Rooms = rooms.Where(r => seatsByRoom.ContainsKey(r.RoomId)).ToList(),
             SeatsByRoom = seatsByRoom,
             Opening = settings?.OpeningTime ?? new TimeOnly(8, 0),
@@ -106,8 +156,8 @@ internal static class ShowtimeScheduler
             LookaheadDays = lookaheadDays,
         };
 
-        var from = BusinessTime.StartOfDayUtc(LocalDay(now, -PastDays - 1));
-        var to = BusinessTime.StartOfDayUtc(LocalDay(now, lookaheadDays + 2));
+        var from = BusinessTime.StartOfDayUtc(LocalDay(now, -HistoryDays - 1));
+        var to = BusinessTime.StartOfDayUtc(LocalDay(now, Math.Max(lookaheadDays, FutureDays) + 2));
         var rows = await db
             .Showtimes.AsNoTracking()
             .Where(s => s.EndTime > from && s.StartTime < to)
@@ -127,20 +177,34 @@ internal static class ShowtimeScheduler
                 plan.Busy.Add(new ShowtimeSlot(row.RoomId, row.StartTime, row.EndTime));
         }
 
+        var closures = await db
+            .RoomClosures.AsNoTracking()
+            .Where(c => c.EndTime > from && c.StartTime < to)
+            .Select(c => new
+            {
+                c.RoomId,
+                c.StartTime,
+                c.EndTime,
+            })
+            .ToListAsync(cancellationToken);
+        foreach (var closure in closures)
+            plan.Closed.Add(new ShowtimeSlot(closure.RoomId, closure.StartTime, closure.EndTime));
+
         return plan;
     }
 
     public static List<Showtime> PlanDay(
         ShowtimePlan plan,
         DateOnly localDay,
-        IReadOnlyList<Movie> pool,
         PlanWindow window,
         int skipWhenAtLeast,
+        int targetPerRoom,
         ref int rotation,
         DateTime now
     )
     {
         var result = new List<Showtime>();
+        var pool = plan.MoviesOn(localDay);
         if (pool.Count == 0)
             return result;
 
@@ -154,13 +218,13 @@ internal static class ShowtimeScheduler
         for (var roomIndex = 0; roomIndex < plan.Rooms.Count; roomIndex++)
         {
             var room = plan.Rooms[roomIndex];
-            var existing = plan.Busy.Count(b =>
-                b.RoomId == room.RoomId && b.Start >= dayStart && b.Start < dayEnd
+            var existing = plan.Taken.Count(t =>
+                t.RoomId == room.RoomId && t.Start >= dayStart && t.Start < dayEnd
             );
-            if (existing >= skipWhenAtLeast)
+            if (existing >= skipWhenAtLeast || existing >= targetPerRoom)
                 continue;
 
-            var toAdd = MaxShowsPerRoomDay - existing;
+            var toAdd = targetPerRoom - existing;
             var cursor = BusinessTime.ToUtc(localDay, plan.Opening).AddMinutes(60 + roomIndex * 15);
             if (window.NotBefore is { } floor && cursor < floor)
                 cursor = floor;
@@ -180,7 +244,8 @@ internal static class ShowtimeScheduler
                     break;
 
                 var clashEnd = plan
-                    .Busy.Where(b => b.RoomId == room.RoomId && b.Start < end && b.End > start)
+                    .Busy.Concat(plan.Closed)
+                    .Where(b => b.RoomId == room.RoomId && b.Start < end && b.End > start)
                     .Select(b => (DateTime?)b.End)
                     .Max();
                 if (clashEnd is { } blockedUntil)
@@ -195,7 +260,11 @@ internal static class ShowtimeScheduler
                     continue;
                 }
 
-                var status = end < now ? ShowtimeStatus.Completed : ShowtimeStatus.Scheduled;
+                var status = IsCancelledSlot(room, start)
+                    ? ShowtimeStatus.Cancelled
+                    : end < now
+                        ? ShowtimeStatus.Completed
+                        : ShowtimeStatus.Scheduled;
                 var showtime = Build(plan, movie, room, start, end, status, now);
                 plan.Register(showtime);
                 result.Add(showtime);
@@ -231,6 +300,11 @@ internal static class ShowtimeScheduler
         plan.Register(showtime);
         return showtime;
     }
+
+    private static bool IsCancelledSlot(CinemaRoom room, DateTime start) =>
+        (start.Ticks / TimeSpan.FromMinutes(StepMinutes).Ticks + room.RoomId * 7L)
+            % CancelledEverySlots
+        == 0;
 
     private static DateTime RoundUp(DateTime value)
     {

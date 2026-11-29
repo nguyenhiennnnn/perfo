@@ -31,6 +31,7 @@ public static class DbInitializer
         new ExtraMemberSeedGroup(),
         new ShowtimeOperationsSeedGroup(),
         new ShowtimeEventSeedGroup(),
+        new ShowtimeRoomChangeSeedGroup(),
         new InventorySeedGroup(),
     ];
 

@@ -23,6 +23,9 @@ internal static class OrderSeedCodes
     public const string EventUpcomingConfirmed = "DEMOEVNT04";
     public const string EventUpcomingPending = "DEMOEVNT05";
     public const string EventUpcomingExpired = "DEMOEVNT06";
+    public const string RoomChangeDuePending = "DEMORMCH01";
+    public const string RoomChangeDueRefunded = "DEMORMCH02";
+    public const string RoomChangeDueVoided = "DEMORMCH03";
 
     private static readonly string[] All =
     [
@@ -47,6 +50,9 @@ internal static class OrderSeedCodes
         EventUpcomingConfirmed,
         EventUpcomingPending,
         EventUpcomingExpired,
+        RoomChangeDuePending,
+        RoomChangeDueRefunded,
+        RoomChangeDueVoided,
     ];
 
     public static int Sequence(string orderCode) => Array.IndexOf(All, orderCode) + 1;

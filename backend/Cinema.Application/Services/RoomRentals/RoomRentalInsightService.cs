@@ -159,26 +159,42 @@ public class RoomRentalInsightService(
         CancellationToken cancellationToken
     )
     {
-        var (fromUtc, toUtc) = await WindowAsync(from, to, cancellationToken);
+        // Validate range only (no business-day window needed for CreatedAt filter)
+        await ValidateRangeAsync(from, to, cancellationToken);
 
-        var requests = db
+        // Filter requests by calendar date (UTC day boundaries) rather than business-hour window,
+        // because CreatedAt is a plain submission timestamp unrelated to cinema opening/closing times.
+        var fromUtc = DateTime.SpecifyKind(from.ToDateTime(TimeOnly.MinValue), DateTimeKind.Utc);
+        var toUtc = DateTime.SpecifyKind(to.AddDays(1).ToDateTime(TimeOnly.MinValue), DateTimeKind.Utc);
+
+        var requestIds = await db
             .RoomRentalRequests.AsNoTracking()
-            .Where(r => r.CreatedAt >= fromUtc && r.CreatedAt < toUtc);
-
-        var byStatus = await requests
-            .GroupBy(r => r.Status)
-            .Select(g => new RoomRentalReportStatusDto(g.Key, g.Count()))
+            .Where(r => r.CreatedAt >= fromUtc && r.CreatedAt < toUtc)
+            .Select(r => new { r.RoomRentalRequestId, r.Status })
             .ToListAsync(cancellationToken);
 
-        var quoted = await requests.CountAsync(
-            r => db.RoomRentalQuotes.Any(q => q.RoomRentalRequestId == r.RoomRentalRequestId && q.SentAt != null),
-            cancellationToken
-        );
+        var byStatus = requestIds
+            .GroupBy(r => r.Status)
+            .Select(g => new RoomRentalReportStatusDto(g.Key, g.Count()))
+            .ToList();
+
         var total = byStatus.Sum(s => s.Count);
         var closed = byStatus.Where(s => ClosedStatuses.Contains(s.Status)).Sum(s => s.Count);
         var cancelled = byStatus
             .Where(s => s.Status == RoomRentalRequestStatus.Cancelled)
             .Sum(s => s.Count);
+
+        var ids = requestIds.Select(r => r.RoomRentalRequestId).ToList();
+
+        var quotedIds = ids.Count == 0
+            ? []
+            : await db
+                .RoomRentalQuotes.AsNoTracking()
+                .Where(q => ids.Contains(q.RoomRentalRequestId) && q.SentAt != null)
+                .Select(q => q.RoomRentalRequestId)
+                .Distinct()
+                .ToListAsync(cancellationToken);
+        var quoted = quotedIds.Count;
 
         var daily = await db
             .RoomRentalRevenueEntries.AsNoTracking()
@@ -188,27 +204,33 @@ public class RoomRentalInsightService(
             .OrderBy(d => d.BusinessDate)
             .ToListAsync(cancellationToken);
 
-        var pendingIds = await db
-            .RoomRentalRequests.AsNoTracking()
-            .Where(r =>
-                (
-                    r.Status == RoomRentalRequestStatus.DepositPaid
-                    || r.Status == RoomRentalRequestStatus.FullyPaid
-                )
-                && !db.RoomRentalRevenueEntries.Any(e => e.RoomRentalRequestId == r.RoomRentalRequestId)
-            )
-            .Select(r => r.RoomRentalRequestId)
+        // Requests closed but not yet recognized as revenue (event not yet occurred)
+        var recognizedRequestIds = await db
+            .RoomRentalRevenueEntries.AsNoTracking()
+            .Select(e => e.RoomRentalRequestId)
+            .Distinct()
             .ToListAsync(cancellationToken);
 
-        var pending = (
-            await db
-                .RoomRentalQuotes.AsNoTracking()
-                .Where(q => pendingIds.Contains(q.RoomRentalRequestId) && q.SentAt != null)
-                .Select(q => new { q.RoomRentalRequestId, q.VersionNumber, q.Total })
-                .ToListAsync(cancellationToken)
-        )
-            .GroupBy(q => q.RoomRentalRequestId)
-            .Sum(g => g.MaxBy(q => q.VersionNumber)!.Total);
+        var pendingIds = requestIds
+            .Where(r =>
+                r.Status == RoomRentalRequestStatus.DepositPaid
+                || r.Status == RoomRentalRequestStatus.FullyPaid
+            )
+            .Select(r => r.RoomRentalRequestId)
+            .Where(id => !recognizedRequestIds.Contains(id))
+            .ToList();
+
+        var pending = pendingIds.Count == 0
+            ? 0m
+            : (
+                await db
+                    .RoomRentalQuotes.AsNoTracking()
+                    .Where(q => pendingIds.Contains(q.RoomRentalRequestId) && q.SentAt != null)
+                    .Select(q => new { q.RoomRentalRequestId, q.VersionNumber, q.Total })
+                    .ToListAsync(cancellationToken)
+            )
+                .GroupBy(q => q.RoomRentalRequestId)
+                .Sum(g => g.MaxBy(q => q.VersionNumber)!.Total);
 
         return new RoomRentalReportDto(
             from,
@@ -223,6 +245,33 @@ public class RoomRentalInsightService(
             byStatus.OrderBy(s => s.Status).ToList(),
             daily
         );
+    }
+
+    private async Task ValidateRangeAsync(
+        DateOnly from,
+        DateOnly to,
+        CancellationToken cancellationToken
+    )
+    {
+        if (to < from)
+            throw new ValidationAppException(
+                Messages.Validation_DateRangeTo_BeforeFrom,
+                new Dictionary<string, string[]>
+                {
+                    ["to"] = [Messages.Validation_DateRangeTo_BeforeFrom],
+                }
+            );
+        if (to.DayNumber - from.DayNumber + 1 > MaxRangeDays)
+        {
+            var message = string.Format(Messages.Validation_DateRange_TooLong, MaxRangeDays);
+            throw new ValidationAppException(
+                message,
+                new Dictionary<string, string[]> { ["to"] = [message] }
+            );
+        }
+
+        // Ensure CinemaSettings cache is warm (no-op if already cached)
+        await cache.GetAsync(CacheKeys.CinemaSettings, cancellationToken);
     }
 
     private async Task<(DateTime FromUtc, DateTime ToUtc)> WindowAsync(

@@ -12,6 +12,7 @@ export function useAdminDailyClosing(date: string) {
     queryKey: queryKeys.adminDailyClosings.detail(date),
     queryFn: () => dailyClosingsAdminApi.getByDate(date),
     retry: false,
+    meta: { skipErrorToast: true },
     select: (res) => res.data,
   });
 }

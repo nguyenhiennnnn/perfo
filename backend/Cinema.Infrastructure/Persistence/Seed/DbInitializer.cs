@@ -30,6 +30,7 @@ public static class DbInitializer
         new ShowtimeCancelledOrderSeedGroup(),
         new ExtraMemberSeedGroup(),
         new ShowtimeOperationsSeedGroup(),
+        new ShowtimeEventSeedGroup(),
         new InventorySeedGroup(),
     ];
 

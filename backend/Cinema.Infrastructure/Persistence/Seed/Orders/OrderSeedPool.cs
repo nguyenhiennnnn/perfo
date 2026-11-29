@@ -153,7 +153,7 @@ internal sealed class OrderSeedPool
             _ => _upcoming,
         };
 
-    private static List<ShowtimeSeat>? PickBlock(List<ShowtimeSeat> available, int count)
+    internal static List<ShowtimeSeat>? PickBlock(List<ShowtimeSeat> available, int count)
     {
         if (count <= 0 || available.Count < count)
             return null;

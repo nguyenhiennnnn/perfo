@@ -17,6 +17,12 @@ internal static class OrderSeedCodes
     public const string SplitGateway = "DEMOSPLT01";
     public const string ShowtimeCancelledCashPending = "DEMOCNCL03";
     public const string ShowtimeCancelledCashRefunded = "DEMOCNCL04";
+    public const string EventPastCheckedIn = "DEMOEVNT01";
+    public const string EventPastNoShow = "DEMOEVNT02";
+    public const string EventPastCancelled = "DEMOEVNT03";
+    public const string EventUpcomingConfirmed = "DEMOEVNT04";
+    public const string EventUpcomingPending = "DEMOEVNT05";
+    public const string EventUpcomingExpired = "DEMOEVNT06";
 
     private static readonly string[] All =
     [
@@ -35,6 +41,12 @@ internal static class OrderSeedCodes
         SplitGateway,
         ShowtimeCancelledCashPending,
         ShowtimeCancelledCashRefunded,
+        EventPastCheckedIn,
+        EventPastNoShow,
+        EventPastCancelled,
+        EventUpcomingConfirmed,
+        EventUpcomingPending,
+        EventUpcomingExpired,
     ];
 
     public static int Sequence(string orderCode) => Array.IndexOf(All, orderCode) + 1;

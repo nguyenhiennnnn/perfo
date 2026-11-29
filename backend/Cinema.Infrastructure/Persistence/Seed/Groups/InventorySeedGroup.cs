@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Cinema.Infrastructure.Persistence.Seed.Groups;
 
-internal sealed class InventorySeedGroup : ISeedGroup
+internal sealed partial class InventorySeedGroup : ISeedGroup
 {
     private const string SupplierFarm = "Công ty TNHH Nông sản Việt Hưng";
     private const string SupplierSpice = "Công ty CP Thực phẩm Gia Vị Sài Gòn";
@@ -397,6 +397,17 @@ internal sealed class InventorySeedGroup : ISeedGroup
                 }
             }
         }
+
+        await SeedEventGiftsAsync(
+            db,
+            byCode,
+            moves,
+            reserved,
+            demand,
+            now,
+            shiftLead ?? admin,
+            cancellationToken
+        );
 
         var wasteTotals = Items.ToDictionary(s => s.Code, _ => 0m);
         foreach (var waste in Wastes)

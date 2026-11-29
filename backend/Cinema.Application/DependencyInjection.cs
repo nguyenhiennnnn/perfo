@@ -8,7 +8,6 @@ using Cinema.Application.Events;
 using Cinema.Application.Interfaces.Ai;
 using Cinema.Application.Interfaces.Audit;
 using Cinema.Application.Interfaces.Auth;
-using Cinema.Application.Interfaces.Bookings;
 using Cinema.Application.Interfaces.Bundles;
 using Cinema.Application.Interfaces.Catalog;
 using Cinema.Application.Interfaces.Combos;

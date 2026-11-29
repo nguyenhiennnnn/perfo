@@ -22,7 +22,7 @@ public class BrandOptions
 
     public string PhoneRegex { get; set; } = DefaultPhoneRegex;
 
-    public const string DefaultBookingCodePrefix = "BK";
+    public const string DefaultOrderCodePrefix = "BK";
 
-    public string BookingCodePrefix { get; set; } = DefaultBookingCodePrefix;
+    public string BookingCodePrefix { get; set; } = DefaultOrderCodePrefix;
 }

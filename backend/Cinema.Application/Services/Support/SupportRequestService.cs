@@ -93,7 +93,7 @@ public class SupportRequestService(IAppDbContext db, IAppCache cache) : ISupport
                 .FirstOrDefaultAsync(cancellationToken)
             ?? throw new NotFoundException(Messages.NotFound_Order);
         if (order.UserId != userId)
-            throw new ForbiddenAppException(Messages.Forbidden_NotBookingOwner);
+            throw new ForbiddenAppException(Messages.Forbidden_NotOrderOwner);
 
         var openCount = await db.SupportRequests.CountAsync(
             r => r.OrderId == order.OrderId && r.Status != SupportRequestStatus.Resolved,

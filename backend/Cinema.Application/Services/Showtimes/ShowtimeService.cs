@@ -171,14 +171,14 @@ public class ShowtimeService(
         if (request.RoomId != showtime.RoomId)
             throw new BusinessRuleException(Messages.Rule_CannotChangeShowtimeRoom);
 
-        var hasConfirmedBooking = await db.Orders.AnyAsync(
+        var hasConfirmedOrder = await db.Orders.AnyAsync(
             o =>
                 o.Status == OrderStatus.Confirmed
                 && o.Lines.Any(l => l.ShowtimeId == showtimeId),
             cancellationToken
         );
-        if (hasConfirmedBooking)
-            throw new ConflictAppException(Messages.Conflict_ShowtimeHasConfirmedBookings);
+        if (hasConfirmedOrder)
+            throw new ConflictAppException(Messages.Conflict_ShowtimeHasConfirmedOrders);
 
         var now = DateTime.UtcNow;
         var hasActiveCheckout =
@@ -202,7 +202,7 @@ public class ShowtimeService(
                 cancellationToken
             );
         if (hasActiveCheckout)
-            throw new ConflictAppException(Messages.Conflict_ShowtimeHasPendingBookings);
+            throw new ConflictAppException(Messages.Conflict_ShowtimeHasPendingOrders);
 
         var movie =
             await db.Movies.FirstOrDefaultAsync(

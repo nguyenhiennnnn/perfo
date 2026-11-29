@@ -17,10 +17,10 @@ namespace Cinema.Application.Services.Orders;
 public class OrderQueryService(
     IAppDbContext db,
     IPaymentLedgerService paymentLedger,
-    IOptions<BookingOptions> bookingOptions
+    IOptions<OrderOptions> orderOptions
 ) : IOrderQueryService
 {
-    private readonly BookingOptions _options = bookingOptions.Value;
+    private readonly OrderOptions _options = orderOptions.Value;
 
     public async Task<CursorPageResult<OrderListItemDto>> GetMyOrdersAsync(
         int userId,
@@ -126,7 +126,7 @@ public class OrderQueryService(
             ?? throw new NotFoundException(Messages.NotFound_Order);
 
         if (ownerUserId is not null && order.UserId != ownerUserId)
-            throw new ForbiddenAppException(Messages.Forbidden_NotBookingOwner);
+            throw new ForbiddenAppException(Messages.Forbidden_NotOrderOwner);
 
         var summary = await paymentLedger.GetSummaryAsync(orderId, cancellationToken);
         var tierNames = await LoadTierNamesAsync(order.PriceAdjustments, cancellationToken);

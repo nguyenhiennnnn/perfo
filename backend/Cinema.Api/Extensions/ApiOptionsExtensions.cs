@@ -19,7 +19,7 @@ public static class ApiOptionsExtensions
         });
 
         return services
-            .AddSection<BookingOptions>(configuration, BookingOptions.SectionName)
+            .AddSection<OrderOptions>(configuration, OrderOptions.SectionName)
             .AddSection<JwtOptions>(configuration, JwtOptions.SectionName)
             .AddSection<RateLimitOptions>(configuration, RateLimitOptions.SectionName)
             .AddSection<CloudinaryOptions>(configuration, CloudinaryOptions.SectionName)

@@ -15,11 +15,11 @@ public static class OrderCodes
     {
         for (var attempt = 0; attempt < Math.Max(1, maxAttempts); attempt++)
         {
-            var code = CodeGenerator.GenerateBookingCode();
+            var code = CodeGenerator.GenerateOrderCode();
             if (!await db.Orders.AnyAsync(o => o.OrderCode == code, cancellationToken))
                 return code;
         }
 
-        throw new BusinessRuleException(Messages.Rule_BookingCodeGenerationFailed);
+        throw new BusinessRuleException(Messages.Rule_OrderCodeGenerationFailed);
     }
 }

@@ -2,7 +2,6 @@ using Cinema.Application.BackgroundJobs;
 using Cinema.Application.DTOs.RoomRentals;
 using Cinema.Application.Interfaces.Audit;
 using Cinema.Application.Interfaces.Auth;
-using Cinema.Application.Interfaces.Bookings;
 using Cinema.Application.Interfaces.Infrastructure;
 using Cinema.Application.Interfaces.Ledger;
 using Cinema.Application.Interfaces.Orders;
@@ -205,7 +204,7 @@ public class RoomRentalCancellationService(
                         )
                     )
                         throw new ConflictAppException(
-                            Messages.Conflict_BookingBeingProcessedOrCancelled
+                            Messages.Conflict_OrderBeingProcessedOrCancelled
                         );
                 }
                 else

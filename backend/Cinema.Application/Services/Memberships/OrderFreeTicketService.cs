@@ -121,7 +121,7 @@ public class OrderFreeTicketService(
                 cancellationToken
             );
             if (confirmation == OrderConfirmationResult.NotPayable)
-                throw new BusinessRuleException(Messages.Rule_BookingNotPendingOrExpired);
+                throw new BusinessRuleException(Messages.Rule_OrderNotPendingOrExpired);
         }
 
         return await BuildResponseAsync(orderId, userId, cancellationToken);
@@ -183,9 +183,9 @@ public class OrderFreeTicketService(
             ?? throw new NotFoundException(Messages.NotFound_Order);
 
         if (order.UserId != userId)
-            throw new ForbiddenAppException(Messages.Forbidden_NotBookingOwner);
+            throw new ForbiddenAppException(Messages.Forbidden_NotOrderOwner);
         if (order.Status != OrderStatus.Pending || order.ExpiresAt <= DateTime.UtcNow)
-            throw new BusinessRuleException(Messages.Rule_BookingNotPendingOrExpired);
+            throw new BusinessRuleException(Messages.Rule_OrderNotPendingOrExpired);
 
         return order;
     }

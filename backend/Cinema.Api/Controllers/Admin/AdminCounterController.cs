@@ -2,7 +2,6 @@
 using Cinema.Application.DTOs.GiftCards;
 using Cinema.Application.DTOs.Invoices;
 using Cinema.Application.DTOs.Orders;
-using Cinema.Application.Interfaces.Bookings;
 using Cinema.Application.Interfaces.Combos;
 using Cinema.Application.Interfaces.CounterShifts;
 using Cinema.Application.Interfaces.Invoices;
@@ -35,7 +34,7 @@ public class AdminCounterController(
 {
     private int GetCurrentEmployeeId() =>
         CurrentEmployeeIdOrNull
-        ?? throw new BusinessRuleException(Messages.Rule_NoEmployeeProfileForCounterBooking);
+        ?? throw new BusinessRuleException(Messages.Rule_NoEmployeeProfileForCounterOrder);
 
     [HttpPost("counter-hold")]
     [Authorize(Policy = Policies.StaffOnly)]

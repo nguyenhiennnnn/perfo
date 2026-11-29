@@ -38,7 +38,7 @@ public record PdfTicketLabels(
     string Showtime,
     string Room,
     string Seat,
-    string BookingCode,
+    string OrderCode,
     string TicketType,
     string Price,
     string Hint
@@ -57,7 +57,7 @@ public record PdfTicketDocument(
     string MovieTitle,
     string ShowtimeText,
     string RoomName,
-    string BookingCode,
+    string OrderCode,
     PdfTicketLabels Labels,
     IReadOnlyList<PdfTicketItem> Tickets
 );

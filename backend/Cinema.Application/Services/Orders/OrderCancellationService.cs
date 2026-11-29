@@ -50,7 +50,7 @@ public class OrderCancellationService(
             ?? throw new NotFoundException(Messages.NotFound_Order);
 
         if (actor.IsCustomer && order.UserId != actor.UserId)
-            throw new ForbiddenAppException(Messages.Forbidden_NotBookingOwner);
+            throw new ForbiddenAppException(Messages.Forbidden_NotOrderOwner);
 
         if (order.Type == OrderType.Membership && order.Status == OrderStatus.Confirmed)
             throw new BusinessRuleException(Messages.Rule_MembershipOrderCancelViaSubscription);
@@ -71,7 +71,7 @@ public class OrderCancellationService(
                 reason,
                 cancellationToken
             ),
-            _ => throw new BusinessRuleException(Messages.Rule_BookingNotCancellable),
+            _ => throw new BusinessRuleException(Messages.Rule_OrderNotCancellable),
         };
     }
 
@@ -93,7 +93,7 @@ public class OrderCancellationService(
             cancellationToken
         );
         if (!cancelled)
-            throw new ConflictAppException(Messages.Conflict_BookingBeingProcessedOrCancelled);
+            throw new ConflictAppException(Messages.Conflict_OrderBeingProcessedOrCancelled);
 
         if (ShouldAudit(actor, reason))
         {
@@ -133,7 +133,7 @@ public class OrderCancellationService(
                 .Select(o => o.Status)
                 .FirstAsync(cancellationToken);
             if (status != OrderStatus.Confirmed)
-                throw new ConflictAppException(Messages.Conflict_BookingBeingProcessedOrCancelled);
+                throw new ConflictAppException(Messages.Conflict_OrderBeingProcessedOrCancelled);
 
             await EnsureCancellableAsync(orderId, actor, reason, settings, cancellationToken);
 
@@ -302,7 +302,7 @@ public class OrderCancellationService(
                 cancellationToken
             )
         )
-            throw new BusinessRuleException(Messages.Rule_BookingHasCheckedInTicket);
+            throw new BusinessRuleException(Messages.Rule_OrderHasCheckedInTicket);
 
         if (actor.IsCustomer)
         {
@@ -317,7 +317,7 @@ public class OrderCancellationService(
                 .Distinct()
                 .ToListAsync(cancellationToken);
             if (!methods.All(OrderCancellationRules.IsCustomerRefundableMethod))
-                throw new BusinessRuleException(Messages.Rule_BookingCancelAtCounter);
+                throw new BusinessRuleException(Messages.Rule_OrderCancelAtCounter);
         }
 
         if (reason == CancelReason.RoomClosed)

@@ -32,7 +32,7 @@ public class OrderCheckoutService(
     {
         var order = await LoadOrderAsync(orderId, cancellationToken);
         if (order.UserId != userId)
-            throw new ForbiddenAppException(Messages.Forbidden_NotBookingOwner);
+            throw new ForbiddenAppException(Messages.Forbidden_NotOrderOwner);
         return await CheckoutCoreAsync(order, request, userId, cancellationToken);
     }
 
@@ -44,7 +44,7 @@ public class OrderCheckoutService(
     {
         var order = await LoadOrderAsync(orderId, cancellationToken);
         if (order.Type != OrderType.RoomRental)
-            throw new ForbiddenAppException(Messages.Forbidden_NotBookingOwner);
+            throw new ForbiddenAppException(Messages.Forbidden_NotOrderOwner);
         return await CheckoutCoreAsync(order, request, order.UserId, cancellationToken);
     }
 
@@ -63,7 +63,7 @@ public class OrderCheckoutService(
     {
         var orderId = order.OrderId;
         if (order.Status != OrderStatus.Pending || order.ExpiresAt <= DateTime.UtcNow)
-            throw new BusinessRuleException(Messages.Rule_BookingNotPendingOrExpired);
+            throw new BusinessRuleException(Messages.Rule_OrderNotPendingOrExpired);
 
         var gateway =
             paymentGateways.FindByMethod(request.PaymentMethod)
@@ -99,7 +99,7 @@ public class OrderCheckoutService(
                         .FirstOrDefaultAsync(cancellationToken)
                     ?? throw new NotFoundException(Messages.NotFound_Order);
                 if (current.Status != OrderStatus.Pending || current.ExpiresAt <= DateTime.UtcNow)
-                    throw new BusinessRuleException(Messages.Rule_BookingNotPendingOrExpired);
+                    throw new BusinessRuleException(Messages.Rule_OrderNotPendingOrExpired);
 
                 var giftCardReserved = await giftCardHolds.GetReservedAmountAsync(
                     orderId,
@@ -112,7 +112,7 @@ public class OrderCheckoutService(
                     throw new BusinessRuleException(
                         giftCardReserved > 0m
                             ? Messages.Rule_GiftCardOrderFullyCovered
-                            : Messages.Rule_BookingNotPendingOrExpired
+                            : Messages.Rule_OrderNotPendingOrExpired
                     );
 
                 await db
@@ -153,7 +153,7 @@ public class OrderCheckoutService(
                 new CreatePaymentRequest(
                     orderId,
                     charge.Amount,
-                    string.Format(Messages.Payment_BookingDescription, order.OrderCode),
+                    string.Format(Messages.Payment_OrderDescription, order.OrderCode),
                     transactionCode,
                     createdAt
                 ),

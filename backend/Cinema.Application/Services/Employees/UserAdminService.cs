@@ -13,12 +13,12 @@ using Microsoft.Extensions.Options;
 
 namespace Cinema.Application.Services.Employees;
 
-public class UserAdminService(IAppDbContext db, IOptions<BookingOptions>? bookingOptions = null)
+public class UserAdminService(IAppDbContext db, IOptions<OrderOptions>? orderOptions = null)
     : IUserAdminService
 {
     private const int UserLookupLimit = 50;
 
-    private readonly BookingOptions _bookingOptions = bookingOptions?.Value ?? new BookingOptions();
+    private readonly OrderOptions _orderOptions = orderOptions?.Value ?? new OrderOptions();
 
     public async Task<OffsetPageResult<AdminUserListItemDto>> GetUsersAdminAsync(
         int? roleId,
@@ -96,7 +96,7 @@ public class UserAdminService(IAppDbContext db, IOptions<BookingOptions>? bookin
         if (string.IsNullOrWhiteSpace(query))
             return [];
 
-        var limit = _bookingOptions.CustomerLookupLimit;
+        var limit = _orderOptions.CustomerLookupLimit;
 
         var usersQuery = db
             .Users.AsNoTracking()

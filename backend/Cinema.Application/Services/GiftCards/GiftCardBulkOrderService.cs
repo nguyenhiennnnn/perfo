@@ -22,7 +22,7 @@ public class GiftCardBulkOrderService(
     IAppDbContext db,
     IAppCache cache,
     IImportSessionStore sessions,
-    IOptions<BookingOptions> bookingOptions,
+    IOptions<OrderOptions> orderOptions,
     ILogger<GiftCardBulkOrderService> logger
 ) : IGiftCardBulkOrderService
 {
@@ -63,7 +63,7 @@ public class GiftCardBulkOrderService(
             {
                 OrderCode = await OrderCodes.GenerateUniqueAsync(
                     db,
-                    bookingOptions.Value.BookingCodeMaxAttempts,
+                    orderOptions.Value.BookingCodeMaxAttempts,
                     cancellationToken
                 ),
                 Type = OrderType.GiftCard,

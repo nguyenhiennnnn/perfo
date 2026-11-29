@@ -1,5 +1,5 @@
 using Cinema.Application.Caching;
-using Cinema.Application.Interfaces.Bookings;
+using Cinema.Application.Interfaces.Orders;
 using Cinema.Application.Interfaces.Infrastructure;
 using Cinema.Application.Interfaces.Notifications;
 using Cinema.Application.Interfaces.Users;

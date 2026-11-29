@@ -1,7 +1,7 @@
 ﻿using Cinema.Application.DTOs.Common;
 using Cinema.Application.DTOs.Import;
 using Cinema.Application.DTOs.Rooms;
-using Cinema.Application.Interfaces.Bookings;
+using Cinema.Application.Interfaces.Orders;
 using Cinema.Application.Interfaces.Import;
 using Cinema.Application.Interfaces.ImportExport;
 using Cinema.Application.Interfaces.Infrastructure;

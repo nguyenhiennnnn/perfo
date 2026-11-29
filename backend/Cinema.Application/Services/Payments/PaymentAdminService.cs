@@ -17,10 +17,10 @@ namespace Cinema.Application.Services.Payments;
 public class PaymentAdminService(
     IAppDbContext db,
     IPaymentLedgerService ledger,
-    IOptions<BookingOptions> bookingOptions
+    IOptions<OrderOptions> orderOptions
 ) : IPaymentAdminService
 {
-    private readonly BookingOptions _options = bookingOptions.Value;
+    private readonly OrderOptions _options = orderOptions.Value;
 
     public async Task<OffsetPageResult<AdminPaymentListItemDto>> GetPaymentsAsync(
         AdminPaymentListFilter filter,

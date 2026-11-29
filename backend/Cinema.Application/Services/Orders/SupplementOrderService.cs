@@ -27,7 +27,7 @@ public class SupplementOrderService(
     IOrderResourceHoldService resourceHolds,
     IAuditLogger auditLogger,
     IAppCache cache,
-    IOptions<BookingOptions> bookingOptions,
+    IOptions<OrderOptions> orderOptions,
     ILogger<SupplementOrderService> logger
 ) : ISupplementOrderService
 {
@@ -56,7 +56,7 @@ public class SupplementOrderService(
         var policy = holdPolicies.First(p => p.Channel == SalesChannel.Counter);
         var orderCode = await OrderCodes.GenerateUniqueAsync(
             db,
-            bookingOptions.Value.BookingCodeMaxAttempts,
+            orderOptions.Value.BookingCodeMaxAttempts,
             cancellationToken
         );
 

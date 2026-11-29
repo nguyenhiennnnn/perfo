@@ -33,7 +33,7 @@ public class OrderHoldService(
     ISeatHoldLimitService holdLimits,
     ICustomerVerificationService verification,
     IShowtimeEarlyAccessService earlyAccess,
-    IOptions<BookingOptions> bookingOptions,
+    IOptions<OrderOptions> orderOptions,
     ILogger<OrderHoldService> logger,
     IAppCache cache
 ) : IOrderHoldService
@@ -44,7 +44,7 @@ public class OrderHoldService(
         CancellationToken cancellationToken
     )
     {
-        await EnsureWithinBookingLimitsAsync(
+        await EnsureWithinOrderLimitsAsync(
             request.SeatIds.Count,
             request.Combos,
             cancellationToken
@@ -104,7 +104,7 @@ public class OrderHoldService(
                 cancellationToken
             ) ?? throw new NotFoundException(Messages.NotFound_Showtime);
         if (showtime.Status != ShowtimeStatus.Scheduled)
-            throw new BusinessRuleException(Messages.Rule_ShowtimeUnavailableForBooking);
+            throw new BusinessRuleException(Messages.Rule_ShowtimeUnavailableForOrder);
         if (showtime.StartTime <= DateTime.UtcNow)
             throw new BusinessRuleException(Messages.Rule_ShowtimeStartedOrEnded);
 
@@ -145,7 +145,7 @@ public class OrderHoldService(
         );
         var orderCode = await OrderCodes.GenerateUniqueAsync(
             db,
-            bookingOptions.Value.BookingCodeMaxAttempts,
+            orderOptions.Value.BookingCodeMaxAttempts,
             cancellationToken
         );
 
@@ -359,7 +359,7 @@ public class OrderHoldService(
                 }
             );
 
-        await EnsureWithinBookingLimitsAsync(0, comboSelections, cancellationToken);
+        await EnsureWithinOrderLimitsAsync(0, comboSelections, cancellationToken);
 
         if (string.IsNullOrWhiteSpace(customerName))
         {
@@ -382,7 +382,7 @@ public class OrderHoldService(
         var comboSelectionList = await LoadComboSelectionsAsync(comboSelections, cancellationToken);
         var orderCode = await OrderCodes.GenerateUniqueAsync(
             db,
-            bookingOptions.Value.BookingCodeMaxAttempts,
+            orderOptions.Value.BookingCodeMaxAttempts,
             cancellationToken
         );
 
@@ -445,7 +445,7 @@ public class OrderHoldService(
         return order;
     }
 
-    public async Task EnsureWithinBookingLimitsAsync(
+    public async Task EnsureWithinOrderLimitsAsync(
         int seatCount,
         List<ComboSelectionRequest>? combos,
         CancellationToken cancellationToken
@@ -457,7 +457,7 @@ public class OrderHoldService(
 
         if (seatCount > maxSeats)
         {
-            var message = string.Format(Messages.Validation_Seats_MaxPerBooking, maxSeats);
+            var message = string.Format(Messages.Validation_Seats_MaxPerOrder, maxSeats);
             throw new ValidationAppException(
                 message,
                 new Dictionary<string, string[]> { ["seatIds"] = [message] }

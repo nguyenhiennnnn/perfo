@@ -6,31 +6,31 @@ public static class CodeGenerator
 {
     private const string Chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
-    private static string _bookingCodePrefix = BrandOptions.DefaultBookingCodePrefix;
+    private static string _orderCodePrefix = BrandOptions.DefaultOrderCodePrefix;
 
-    public static void Configure(string bookingCodePrefix)
+    public static void Configure(string orderCodePrefix)
     {
-        if (!string.IsNullOrWhiteSpace(bookingCodePrefix))
-            _bookingCodePrefix = bookingCodePrefix.Trim().ToUpperInvariant();
+        if (!string.IsNullOrWhiteSpace(orderCodePrefix))
+            _orderCodePrefix = orderCodePrefix.Trim().ToUpperInvariant();
     }
 
-    public static string GenerateBookingCode()
+    public static string GenerateOrderCode()
     {
         var suffix = new string(
             Enumerable.Range(0, 4).Select(_ => Chars[Random.Shared.Next(Chars.Length)]).ToArray()
         );
 
-        return $"{_bookingCodePrefix}{BusinessTime.Today():yyyyMMdd}{suffix}";
+        return $"{_orderCodePrefix}{BusinessTime.Today():yyyyMMdd}{suffix}";
     }
 
     public static string GenerateTicketQrPayload(
-        string bookingCode,
+        string orderCode,
         string seatRow,
         int seatNumber
-    ) => $"{bookingCode}-{seatRow}{seatNumber}";
+    ) => $"{orderCode}-{seatRow}{seatNumber}";
 
-    public static string GeneratePaymentTransactionId(string bookingCode) =>
-        $"{bookingCode}{DateTimeOffset.UtcNow.ToUnixTimeSeconds()}";
+    public static string GeneratePaymentTransactionId(string orderCode) =>
+        $"{orderCode}{DateTimeOffset.UtcNow.ToUnixTimeSeconds()}";
 
     public static string GenerateCounterTransactionCode(string orderCode) =>
         $"{orderCode}{DateTimeOffset.UtcNow.ToUnixTimeSeconds()}{Guid.NewGuid().ToString("N")[..6].ToUpperInvariant()}";

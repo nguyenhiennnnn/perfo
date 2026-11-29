@@ -22,7 +22,7 @@ public class CreateReviewRequestValidator : AbstractValidator<CreateReviewReques
 
 public class BulkDeleteReviewsRequestValidator : AbstractValidator<BulkDeleteReviewsRequest>
 {
-    public BulkDeleteReviewsRequestValidator(IOptions<BookingOptions> options)
+    public BulkDeleteReviewsRequestValidator(IOptions<OrderOptions> options)
     {
         var limit = options.Value.BulkDeleteLimit;
         RuleFor(x => x.ReviewIds).NotEmpty().WithMessage(Messages.Validation_ReviewIds_NotEmpty);

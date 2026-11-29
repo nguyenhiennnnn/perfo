@@ -43,7 +43,7 @@ public class OrderTicketEmailSender(
         if (tickets.Count == 0)
             return false;
 
-        notificationService.SendBookingConfirmed(
+        notificationService.SendOrderConfirmed(
             order.Email,
             order.CustomerName ?? order.FullName,
             order.OrderCode,
@@ -54,7 +54,7 @@ public class OrderTicketEmailSender(
         return true;
     }
 
-    private async Task<BookingComboSuggestionEmailData?> LoadComboSuggestionsAsync(
+    private async Task<OrderComboSuggestionEmailData?> LoadComboSuggestionsAsync(
         int userId,
         int orderId,
         CancellationToken cancellationToken
@@ -68,12 +68,12 @@ public class OrderTicketEmailSender(
             if (suggestions.Items.Count == 0)
                 return null;
 
-            return new BookingComboSuggestionEmailData(
+            return new OrderComboSuggestionEmailData(
                 suggestions.DiscountPercent,
                 validUntil,
                 $"{appUrlOptions.Value.FrontendBaseUrl.TrimEnd('/')}/account/tickets/{orderId}",
                 [
-                    .. suggestions.Items.Select(i => new BookingComboSuggestionLine(
+                    .. suggestions.Items.Select(i => new OrderComboSuggestionLine(
                         i.Name,
                         i.SuggestedQuantity,
                         i.ListPrice,
@@ -84,7 +84,7 @@ public class OrderTicketEmailSender(
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            logger.LogWarning(ex, "BookingComboSuggestionFailed OrderId {OrderId}", orderId);
+            logger.LogWarning(ex, "OrderComboSuggestionFailed OrderId {OrderId}", orderId);
             return null;
         }
     }

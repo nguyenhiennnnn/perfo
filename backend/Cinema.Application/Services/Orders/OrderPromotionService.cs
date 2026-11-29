@@ -61,7 +61,7 @@ public class OrderPromotionService(
 
                 EnsureAccess(order, caller);
                 if (order.Status != OrderStatus.Pending || order.ExpiresAt <= DateTime.UtcNow)
-                    throw new BusinessRuleException(Messages.Rule_BookingNotPendingOrExpired);
+                    throw new BusinessRuleException(Messages.Rule_OrderNotPendingOrExpired);
                 if (
                     !string.IsNullOrWhiteSpace(code)
                     && order.Type is not (OrderType.Ticket or OrderType.Combo)
@@ -136,7 +136,7 @@ public class OrderPromotionService(
         if (caller.CustomerUserId is { } userId)
         {
             if (order.UserId != userId)
-                throw new ForbiddenAppException(Messages.Forbidden_NotBookingOwner);
+                throw new ForbiddenAppException(Messages.Forbidden_NotOrderOwner);
             return;
         }
 

@@ -43,7 +43,7 @@ public class OrderCancellationFinalizer(
                 cancellationToken
             );
         if (claimed == 0)
-            throw new ConflictAppException(Messages.Conflict_BookingBeingProcessedOrCancelled);
+            throw new ConflictAppException(Messages.Conflict_OrderBeingProcessedOrCancelled);
 
         order.Status = OrderStatus.Cancelled;
         order.CancelReason = reason;

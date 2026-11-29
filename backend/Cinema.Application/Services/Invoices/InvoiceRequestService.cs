@@ -22,7 +22,7 @@ public class InvoiceRequestService(IAppDbContext db, IAppCache cache, IFileStora
     {
         var order = await LoadOrderAsync(orderId, cancellationToken);
         if (order.UserId != userId)
-            throw new ForbiddenAppException(Messages.Forbidden_NotBookingOwner);
+            throw new ForbiddenAppException(Messages.Forbidden_NotOrderOwner);
 
         var items = await db
             .InvoiceRequests.AsNoTracking()
@@ -48,7 +48,7 @@ public class InvoiceRequestService(IAppDbContext db, IAppCache cache, IFileStora
                     cancellationToken
                 ) ?? throw new NotFoundException(Messages.NotFound_InvoiceRequest);
         if (request.Order.UserId != userId)
-            throw new ForbiddenAppException(Messages.Forbidden_NotBookingOwner);
+            throw new ForbiddenAppException(Messages.Forbidden_NotOrderOwner);
 
         return await InvoiceFileReader.OpenAsync(fileStorage, request, cancellationToken);
     }
@@ -62,7 +62,7 @@ public class InvoiceRequestService(IAppDbContext db, IAppCache cache, IFileStora
     {
         var order = await LoadOrderAsync(orderId, cancellationToken);
         if (order.UserId != userId)
-            throw new ForbiddenAppException(Messages.Forbidden_NotBookingOwner);
+            throw new ForbiddenAppException(Messages.Forbidden_NotOrderOwner);
 
         var profile =
             await db

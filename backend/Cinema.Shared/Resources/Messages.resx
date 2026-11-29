@@ -317,7 +317,7 @@ QUY TẮC DÙNG HÀM (FUNCTION CALLING):
   <data name="Conflict_AgeRatingInUse" xml:space="preserve">
     <value>Phân loại độ tuổi đang được phim tham chiếu, không thể xóa.</value>
   </data>
-  <data name="Conflict_BookingBeingProcessedOrCancelled" xml:space="preserve">
+  <data name="Conflict_OrderBeingProcessedOrCancelled" xml:space="preserve">
     <value>Booking đang được xử lý hoặc đã được hủy.</value>
   </data>
   <data name="Conflict_CannotDowngradeRoleWithActiveEmployee" xml:space="preserve">
@@ -353,7 +353,7 @@ QUY TẮC DÙNG HÀM (FUNCTION CALLING):
   <data name="Conflict_MembershipTierInUse" xml:space="preserve">
     <value>Hạng thành viên đang được khách hàng tham chiếu, không thể xóa.</value>
   </data>
-  <data name="Conflict_PendingBookingExistsForShowtime" xml:space="preserve">
+  <data name="Conflict_PendingOrderExistsForShowtime" xml:space="preserve">
     <value>Đang có một booking Pending khác chưa hoàn tất cho suất chiếu này.</value>
   </data>
   <data name="Conflict_PositionExists" xml:space="preserve">
@@ -404,10 +404,10 @@ QUY TẮC DÙNG HÀM (FUNCTION CALLING):
   <data name="Conflict_SeatsHeldOrBookedCannotChange" xml:space="preserve">
     <value>Không thể thay đổi ghế đang được đặt, giữ hoặc khóa ở suất chiếu sắp tới.</value>
   </data>
-  <data name="Conflict_ShowtimeHasConfirmedBookings" xml:space="preserve">
+  <data name="Conflict_ShowtimeHasConfirmedOrders" xml:space="preserve">
     <value>Suất chiếu đã có booking đã xác nhận (Confirmed), không thể sửa.</value>
   </data>
-  <data name="Conflict_ShowtimeHasPendingBookings" xml:space="preserve">
+  <data name="Conflict_ShowtimeHasPendingOrders" xml:space="preserve">
     <value>Suất chiếu đang có khách giữ ghế hoặc đang thanh toán (Pending), không thể sửa lúc này. Vui lòng thử lại sau vài phút.</value>
   </data>
   <data name="Conflict_ShowtimeOverlapExisting" xml:space="preserve">
@@ -480,25 +480,25 @@ QUY TẮC DÙNG HÀM (FUNCTION CALLING):
   <data name="Email_BadgeOrderCancelled" xml:space="preserve">
     <value>Đã hủy đơn</value>
   </data>
-  <data name="Email_BookingCodeLabel" xml:space="preserve">
+  <data name="Email_OrderTicketCodeLabel" xml:space="preserve">
     <value>Mã đặt vé</value>
   </data>
-  <data name="Email_BookingConfirmedBody" xml:space="preserve">
+  <data name="Email_OrderConfirmedBody" xml:space="preserve">
     <value>Xin chào &lt;strong&gt;{0}&lt;/strong&gt;, đơn đặt vé của bạn đã được xác nhận. Vào mục &lt;strong&gt;Vé của tôi&lt;/strong&gt; trên hệ thống để xem chi tiết và mã QR.</value>
   </data>
-  <data name="Email_BookingConfirmedHeading" xml:space="preserve">
+  <data name="Email_OrderConfirmedHeading" xml:space="preserve">
     <value>Vé của bạn đã sẵn sàng</value>
   </data>
-  <data name="Email_BookingConfirmedNote" xml:space="preserve">
+  <data name="Email_OrderConfirmedNote" xml:space="preserve">
     <value>Có mặt trước giờ chiếu ít nhất 15 phút và xuất trình mã QR tại quầy soát vé.</value>
   </data>
-  <data name="Email_BookingConfirmedPreheader" xml:space="preserve">
+  <data name="Email_OrderConfirmedPreheader" xml:space="preserve">
     <value>Vé {0} đã được xác nhận</value>
   </data>
-  <data name="Email_BookingConfirmedSubject" xml:space="preserve">
+  <data name="Email_OrderConfirmedSubject" xml:space="preserve">
     <value>Vé xem phim của bạn — {0}</value>
   </data>
-  <data name="Email_BookingLabel" xml:space="preserve">
+  <data name="Email_OrderLabel" xml:space="preserve">
     <value>Đơn đặt vé</value>
   </data>
   <data name="Email_ButtonFallbackHint" xml:space="preserve">
@@ -803,7 +803,7 @@ QUY TẮC DÙNG HÀM (FUNCTION CALLING):
   <data name="Export_ColBasePrice" xml:space="preserve">
     <value>Giá cơ bản (VND)</value>
   </data>
-  <data name="Export_ColBookingCount" xml:space="preserve">
+  <data name="Export_ColOrderCount" xml:space="preserve">
     <value>Số đơn</value>
   </data>
   <data name="Export_ColChannel" xml:space="preserve">
@@ -911,7 +911,7 @@ QUY TẮC DÙNG HÀM (FUNCTION CALLING):
   <data name="Export_PdfPeriod" xml:space="preserve">
     <value>Từ ngày {0} đến ngày {1}</value>
   </data>
-  <data name="Export_PdfTicketBookingCode" xml:space="preserve">
+  <data name="Export_PdfTicketOrderCode" xml:space="preserve">
     <value>Mã booking</value>
   </data>
   <data name="Export_PdfTicketCardNotice" xml:space="preserve">
@@ -1019,7 +1019,7 @@ QUY TẮC DÙNG HÀM (FUNCTION CALLING):
   <data name="Forbidden_EmailNotVerifiedCheckInbox" xml:space="preserve">
     <value>Tài khoản chưa được xác thực email. Vui lòng kiểm tra hộp thư.</value>
   </data>
-  <data name="Forbidden_NotBookingOwner" xml:space="preserve">
+  <data name="Forbidden_NotOrderOwner" xml:space="preserve">
     <value>Bạn không phải chủ booking này.</value>
   </data>
   <data name="Forbidden_NotReviewOwner" xml:space="preserve">
@@ -1771,8 +1771,8 @@ QUY TẮC DÙNG HÀM (FUNCTION CALLING):
   </data>
 
   <!-- ===== Payment ===== -->
-  <data name="Payment_BookingDescription" xml:space="preserve">
-    <value>Thanh toán booking {0}</value>
+  <data name="Payment_OrderDescription" xml:space="preserve">
+    <value>Thanh toán đơn hàng {0}</value>
   </data>
   <data name="Payment_StripeProductName" xml:space="preserve">
     <value>Vé xem phim (Mã GD: {0})</value>
@@ -1891,19 +1891,19 @@ QUY TẮC DÙNG HÀM (FUNCTION CALLING):
   <data name="Rule_AuditLogImmutable" xml:space="preserve">
     <value>Nhật ký thao tác chỉ được thêm mới, không thể sửa hoặc xóa.</value>
   </data>
-  <data name="Rule_BookingCancelAtCounter" xml:space="preserve">
+  <data name="Rule_OrderCancelAtCounter" xml:space="preserve">
     <value>Booking thanh toán tại quầy hoặc chưa xác định được giao dịch — vui lòng liên hệ trực tiếp rạp để được hỗ trợ hủy vé.</value>
   </data>
-  <data name="Rule_BookingCodeGenerationFailed" xml:space="preserve">
+  <data name="Rule_OrderCodeGenerationFailed" xml:space="preserve">
     <value>Không thể sinh mã booking duy nhất, vui lòng thử lại.</value>
   </data>
-  <data name="Rule_BookingHasCheckedInTicket" xml:space="preserve">
+  <data name="Rule_OrderHasCheckedInTicket" xml:space="preserve">
     <value>Booking đã có vé được check-in — vui lòng liên hệ trực tiếp rạp để được hỗ trợ.</value>
   </data>
-  <data name="Rule_BookingNotCancellable" xml:space="preserve">
+  <data name="Rule_OrderNotCancellable" xml:space="preserve">
     <value>Booking không ở trạng thái có thể hủy (đã Cancelled/Expired).</value>
   </data>
-  <data name="Rule_BookingNotPendingOrExpired" xml:space="preserve">
+  <data name="Rule_OrderNotPendingOrExpired" xml:space="preserve">
     <value>Booking không ở trạng thái Pending hoặc đã hết hạn.</value>
   </data>
   <data name="Rule_BulkCreateBatchTooLarge" xml:space="preserve">
@@ -2029,7 +2029,7 @@ QUY TẮC DÙNG HÀM (FUNCTION CALLING):
   <data name="Rule_MovieEndedCannotUpdateShowtime" xml:space="preserve">
     <value>Phim đã ngừng chiếu (Ended), không thể cập nhật suất chiếu.</value>
   </data>
-  <data name="Rule_NoEmployeeProfileForCounterBooking" xml:space="preserve">
+  <data name="Rule_NoEmployeeProfileForCounterOrder" xml:space="preserve">
     <value>Tài khoản không có hồ sơ Employee — không thể thực hiện counter booking.</value>
   </data>
   <data name="Rule_NoSchedulableRooms" xml:space="preserve">
@@ -2112,7 +2112,7 @@ QUY TẮC DÙNG HÀM (FUNCTION CALLING):
   <data name="Rule_ShowtimeStartedOrEnded" xml:space="preserve">
     <value>Suất chiếu đã bắt đầu hoặc đã kết thúc.</value>
   </data>
-  <data name="Rule_ShowtimeUnavailableForBooking" xml:space="preserve">
+  <data name="Rule_ShowtimeUnavailableForOrder" xml:space="preserve">
     <value>Suất chiếu không còn khả dụng để đặt vé.</value>
   </data>
   <data name="Rule_StripeSecretKeyMissing" xml:space="preserve">
@@ -2162,7 +2162,7 @@ QUY TẮC DÙNG HÀM (FUNCTION CALLING):
   <data name="Success_AgeRatingUpdated" xml:space="preserve">
     <value>Đã cập nhật phân loại độ tuổi.</value>
   </data>
-  <data name="Success_BookingCancelled" xml:space="preserve">
+  <data name="Success_OrderCancelled" xml:space="preserve">
     <value>Đã hủy đơn đặt vé.</value>
   </data>
   <data name="Success_ComboActivated" xml:space="preserve">
@@ -2846,9 +2846,9 @@ QUY TẮC DÙNG HÀM (FUNCTION CALLING):
   <data name="Validation_Seats_DuplicatedPosition" xml:space="preserve">
     <value>Tồn tại ghế trùng vị trí (SeatRow + SeatNumber) trong danh sách.</value>
   </data>
-  <data name="Validation_Seats_MaxPerBooking" xml:space="preserve">
+  <data name="Validation_Seats_MaxPerOrder" xml:space="preserve">
     <value>Mỗi booking tối đa {0} ghế.</value>
-    <comment>Có 1 tham số: dùng string.Format(Messages.Validation_Seats_MaxPerBooking, ...)</comment>
+    <comment>Có 1 tham số: dùng string.Format(Messages.Validation_Seats_MaxPerOrder, ...)</comment>
   </data>
   <data name="Validation_Seats_NotEmpty" xml:space="preserve">
     <value>Danh sách seats không được rỗng.</value>
@@ -4618,22 +4618,22 @@ QUY TẮC DÙNG HÀM (FUNCTION CALLING):
   <data name="Email_ShowtimeReminderOptOutNote" xml:space="preserve">
     <value>Bạn nhận email này vì đang bật nhắc lịch chiếu. Có thể tắt trong phần thông tin liên lạc của tài khoản.</value>
   </data>
-  <data name="Email_BookingComboHeading" xml:space="preserve">
+  <data name="Email_OrderComboHeading" xml:space="preserve">
     <value>Đặt trước combo, nhận tại quầy</value>
   </data>
-  <data name="Email_BookingComboIntro" xml:space="preserve">
+  <data name="Email_OrderComboIntro" xml:space="preserve">
     <value>Thêm combo ngay bây giờ, thanh toán riêng và nhận tại quầy bắp nước bằng mã QR vé. Vé và ghế của bạn không bị ảnh hưởng.</value>
   </data>
-  <data name="Email_BookingComboItemLabel" xml:space="preserve">
+  <data name="Email_OrderComboItemLabel" xml:space="preserve">
     <value>{0} × {1}</value>
   </data>
-  <data name="Email_BookingComboDiscountNote" xml:space="preserve">
+  <data name="Email_OrderComboDiscountNote" xml:space="preserve">
     <value>Giá đặt trước đã giảm {0}%.</value>
   </data>
-  <data name="Email_BookingComboValidNote" xml:space="preserve">
+  <data name="Email_OrderComboValidNote" xml:space="preserve">
     <value>Có thể đặt thêm đến trước {0}.</value>
   </data>
-  <data name="Email_BookingComboButton" xml:space="preserve">
+  <data name="Email_OrderComboButton" xml:space="preserve">
     <value>Đặt combo cho đơn này</value>
   </data>
   <data name="Report_Finance_ComboPreorder_Title" xml:space="preserve">

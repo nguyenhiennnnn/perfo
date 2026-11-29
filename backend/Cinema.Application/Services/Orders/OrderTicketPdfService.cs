@@ -51,7 +51,7 @@ public class OrderTicketPdfService(
             ?? throw new NotFoundException(Messages.NotFound_Order);
 
         if (ownerUserId is not null && order.UserId != ownerUserId)
-            throw new ForbiddenAppException(Messages.Forbidden_NotBookingOwner);
+            throw new ForbiddenAppException(Messages.Forbidden_NotOrderOwner);
 
         if (order.Status != OrderStatus.Confirmed)
             throw new BusinessRuleException(Messages.Rule_TicketPdfNotPaid);
@@ -130,7 +130,7 @@ public class OrderTicketPdfService(
                 Messages.Export_PdfTicketShowtime,
                 Messages.Export_PdfTicketRoom,
                 Messages.Export_PdfTicketSeat,
-                Messages.Export_PdfTicketBookingCode,
+                Messages.Export_PdfTicketOrderCode,
                 Messages.Export_PdfTicketType,
                 Messages.Export_PdfTicketPrice,
                 Messages.Export_PdfTicketHint

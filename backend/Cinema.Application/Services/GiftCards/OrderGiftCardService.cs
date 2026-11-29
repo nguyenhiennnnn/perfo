@@ -122,7 +122,7 @@ public class OrderGiftCardService(
                 throw new BusinessRuleException(
                     caller.CustomerUserId is null && !caller.IsRoomRental
                         ? Messages.Rule_CounterOrderNotPendingOrExpired
-                        : Messages.Rule_BookingNotPendingOrExpired
+                        : Messages.Rule_OrderNotPendingOrExpired
                 );
         }
 
@@ -185,14 +185,14 @@ public class OrderGiftCardService(
         if (caller.IsRoomRental)
         {
             if (order.Type != OrderType.RoomRental)
-                throw new ForbiddenAppException(Messages.Forbidden_NotBookingOwner);
+                throw new ForbiddenAppException(Messages.Forbidden_NotOrderOwner);
         }
         else if (order.Type == OrderType.RoomRental)
-            throw new ForbiddenAppException(Messages.Forbidden_NotBookingOwner);
+            throw new ForbiddenAppException(Messages.Forbidden_NotOrderOwner);
         else if (caller.CustomerUserId is { } customerId)
         {
             if (order.UserId != customerId)
-                throw new ForbiddenAppException(Messages.Forbidden_NotBookingOwner);
+                throw new ForbiddenAppException(Messages.Forbidden_NotOrderOwner);
         }
         else if (order.Channel != SalesChannel.Counter)
             throw new BusinessRuleException(Messages.Rule_CounterPaymentOnlyForCounterOrder);
@@ -201,7 +201,7 @@ public class OrderGiftCardService(
             throw new BusinessRuleException(
                 caller.CustomerUserId is null && !caller.IsRoomRental
                     ? Messages.Rule_CounterOrderNotPendingOrExpired
-                    : Messages.Rule_BookingNotPendingOrExpired
+                    : Messages.Rule_OrderNotPendingOrExpired
             );
 
         return new PendingOrder(order.OrderId, order.Type, order.UserId);

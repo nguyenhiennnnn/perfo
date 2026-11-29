@@ -47,18 +47,18 @@ public sealed record SupplementReminderEmailData(
     IReadOnlyList<SupplementReminderOrderLine> Supplements
 );
 
-public sealed record BookingComboSuggestionLine(
+public sealed record OrderComboSuggestionLine(
     string ComboName,
     int Quantity,
     decimal ListPrice,
     decimal PreorderPrice
 );
 
-public sealed record BookingComboSuggestionEmailData(
+public sealed record OrderComboSuggestionEmailData(
     int DiscountPercent,
     DateTime ValidUntilUtc,
     string PurchaseLink,
-    IReadOnlyList<BookingComboSuggestionLine> Items
+    IReadOnlyList<OrderComboSuggestionLine> Items
 );
 
 public sealed record ShowtimeReminderTicketLine(
@@ -307,13 +307,13 @@ public interface INotificationService
 
     void SendVerificationCode(string toEmail, string fullName, string code, TimeSpan validFor);
 
-    void SendBookingConfirmed(
+    void SendOrderConfirmed(
         string toEmail,
         string customerName,
-        string bookingCode,
+        string orderCode,
         string movieTitle,
         IReadOnlyList<OrderTicketEmailLine> tickets,
-        BookingComboSuggestionEmailData? comboSuggestions = null
+        OrderComboSuggestionEmailData? comboSuggestions = null
     );
 
     void SendOrderExchanged(string toEmail, OrderExchangeEmailData data);
@@ -355,7 +355,7 @@ public interface INotificationService
     void SendSeatsExpiredToAdmin(
         string toEmail,
         bool autoRefunded,
-        int bookingId,
+        int orderId,
         int paymentId,
         decimal amount
     );
@@ -363,7 +363,7 @@ public interface INotificationService
     void SendSeatsExpiredToCustomer(
         string toEmail,
         string customerName,
-        string bookingCode,
+        string orderCode,
         bool autoRefunded,
         decimal amount
     );

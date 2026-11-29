@@ -19,7 +19,7 @@ namespace Cinema.Application.Services.GiftCards;
 public class GiftCardPurchaseService(
     IAppDbContext db,
     IAppCache cache,
-    IOptions<BookingOptions> bookingOptions,
+    IOptions<OrderOptions> orderOptions,
     ILogger<GiftCardPurchaseService> logger
 ) : IGiftCardPurchaseService
 {
@@ -56,7 +56,7 @@ public class GiftCardPurchaseService(
 
         var orderCode = await OrderCodes.GenerateUniqueAsync(
             db,
-            bookingOptions.Value.BookingCodeMaxAttempts,
+            orderOptions.Value.BookingCodeMaxAttempts,
             cancellationToken
         );
 

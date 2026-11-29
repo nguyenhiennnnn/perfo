@@ -8,7 +8,7 @@ namespace Cinema.Api.Extensions;
 public static class RateLimitingExtensions
 {
     public const string AuthPolicy = "auth";
-    public const string BookingHoldPolicy = "booking-hold";
+    public const string OrderHoldRateLimitPolicy = "booking-hold";
     public const string ExportPolicy = "export";
     public const string ImportPolicy = "import";
 
@@ -80,7 +80,7 @@ public static class RateLimitingExtensions
             );
 
             options.AddPolicy(
-                BookingHoldPolicy,
+                OrderHoldRateLimitPolicy,
                 httpContext =>
                     RateLimitPartition.GetFixedWindowLimiter(
                         partitionKey: httpContext.User.Identity?.Name ?? ClientIp(httpContext),

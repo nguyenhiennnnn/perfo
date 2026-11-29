@@ -48,7 +48,7 @@ public class WaitlistService(
             .MaxSeatsPerBooking;
         if (request.SeatCount > maxSeats)
         {
-            var message = string.Format(Messages.Validation_Seats_MaxPerBooking, maxSeats);
+            var message = string.Format(Messages.Validation_Seats_MaxPerOrder, maxSeats);
             throw new ValidationAppException(
                 message,
                 new Dictionary<string, string[]> { ["seatCount"] = [message] }

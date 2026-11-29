@@ -1,4 +1,4 @@
-﻿using Cinema.Application.Interfaces.Bookings;
+﻿using Cinema.Application.Interfaces.Orders;
 
 namespace Cinema.Application.BackgroundJobs;
 

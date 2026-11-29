@@ -29,7 +29,7 @@ public class CounterOrderService(
             employeeId,
             cancellationToken
         );
-        await holdService.EnsureWithinBookingLimitsAsync(
+        await holdService.EnsureWithinOrderLimitsAsync(
             request.SeatIds.Count,
             request.Combos,
             cancellationToken

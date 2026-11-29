@@ -66,7 +66,7 @@ public class DashboardService(IAppDbContext db, IReportService reportService) : 
                 )
                 .SumAsync(l => (int?)l.Quantity, cancellationToken) ?? 0;
 
-        var confirmedBookingsToday = await db.Orders.CountAsync(
+        var confirmedOrdersToday = await db.Orders.CountAsync(
             o =>
                 o.Status == OrderStatus.Confirmed
                 && o.Type != OrderType.Exchange
@@ -75,7 +75,7 @@ public class DashboardService(IAppDbContext db, IReportService reportService) : 
             cancellationToken
         );
 
-        var activePendingBookings = await db.Orders.CountAsync(
+        var activePendingOrders = await db.Orders.CountAsync(
             o => o.Status == OrderStatus.Pending && o.ExpiresAt != null && o.ExpiresAt > now,
             cancellationToken
         );
@@ -109,8 +109,8 @@ public class DashboardService(IAppDbContext db, IReportService reportService) : 
             yesterdayRevenue,
             revenueChangePercent,
             ticketsSoldToday,
-            confirmedBookingsToday,
-            activePendingBookings,
+            confirmedOrdersToday,
+            activePendingOrders,
             todayOccupancyPercent
         );
     }

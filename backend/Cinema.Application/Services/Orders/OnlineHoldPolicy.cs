@@ -42,6 +42,6 @@ public class OnlineHoldPolicy(IAppDbContext db) : IOrderHoldPolicy
             cancellationToken
         );
         if (hasActivePending)
-            throw new ConflictAppException(Messages.Conflict_PendingBookingExistsForShowtime);
+            throw new ConflictAppException(Messages.Conflict_PendingOrderExistsForShowtime);
     }
 }

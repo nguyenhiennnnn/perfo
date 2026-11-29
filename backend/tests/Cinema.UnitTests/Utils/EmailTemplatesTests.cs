@@ -33,8 +33,8 @@ public class EmailTemplatesTests
             )
         );
         yield return (
-            nameof(EmailTemplates.BookingConfirmed),
-            EmailTemplates.BookingConfirmed(brand, customerName, "BK001", "Phim", 2)
+            nameof(EmailTemplates.OrderConfirmed),
+            EmailTemplates.OrderConfirmed(brand, customerName, "BK001", "Phim", 2)
         );
         yield return (
             nameof(EmailTemplates.BookingCancelledRefunded),
@@ -83,9 +83,9 @@ public class EmailTemplatesTests
     }
 
     [Fact]
-    public void BookingConfirmed_UsesBrandOptions()
+    public void OrderConfirmed_UsesBrandOptions()
     {
-        var html = EmailTemplates.BookingConfirmed(Brand, "An", "BK001", "Phim", 2);
+        var html = EmailTemplates.OrderConfirmed(Brand, "An", "BK001", "Phim", 2);
 
         html.ShouldContain("ACME");
         html.ShouldContain("Slogan thử nghiệm");
@@ -94,9 +94,9 @@ public class EmailTemplatesTests
     }
 
     [Fact]
-    public void BookingConfirmed_DefaultBrand_OmitsSupportLine()
+    public void OrderConfirmed_DefaultBrand_OmitsSupportLine()
     {
-        var html = EmailTemplates.BookingConfirmed(new BrandOptions(), "An", "BK001", "Phim", 2);
+        var html = EmailTemplates.OrderConfirmed(new BrandOptions(), "An", "BK001", "Phim", 2);
 
         html.ShouldContain("PERFO");
         html.ShouldNotContain("Cần hỗ trợ?");
@@ -132,11 +132,11 @@ public class EmailTemplatesTests
     }
 
     [Fact]
-    public void OnlyBookingConfirmed_HasPerforation()
+    public void OnlyOrderConfirmed_HasPerforation()
     {
         foreach (var (name, html) in AllTemplates(Brand))
         {
-            if (name == nameof(EmailTemplates.BookingConfirmed))
+            if (name == nameof(EmailTemplates.OrderConfirmed))
                 html.ShouldContain("dotted", customMessage: name);
             else
                 html.ShouldNotContain("dotted", customMessage: name);
@@ -144,9 +144,9 @@ public class EmailTemplatesTests
     }
 
     [Fact]
-    public void BookingConfirmed_ShowsBookingCodeOnTicketStub()
+    public void OrderConfirmed_ShowsOrderCodeOnTicketStub()
     {
-        var html = EmailTemplates.BookingConfirmed(Brand, "An", "BK001", "Phim", 2);
+        var html = EmailTemplates.OrderConfirmed(Brand, "An", "BK001", "Phim", 2);
 
         html.ShouldContain("Mã đặt vé");
         html.ShouldContain("BK001");

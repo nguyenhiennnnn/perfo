@@ -61,21 +61,21 @@ public class NotificationService(
         );
     }
 
-    public void SendBookingConfirmed(
+    public void SendOrderConfirmed(
         string toEmail,
         string customerName,
-        string bookingCode,
+        string orderCode,
         string movieTitle,
         IReadOnlyList<OrderTicketEmailLine> tickets,
-        BookingComboSuggestionEmailData? comboSuggestions = null
+        OrderComboSuggestionEmailData? comboSuggestions = null
     ) =>
         Enqueue(
             toEmail,
-            string.Format(Messages.Email_BookingConfirmedSubject, _brand.Name),
-            EmailTemplates.BookingConfirmed(
+            string.Format(Messages.Email_OrderConfirmedSubject, _brand.Name),
+            EmailTemplates.OrderConfirmed(
                 _brand,
                 customerName,
-                bookingCode,
+                orderCode,
                 movieTitle: movieTitle,
                 tickets: tickets,
                 comboSuggestions: comboSuggestions
@@ -246,7 +246,7 @@ public class NotificationService(
     public void SendSeatsExpiredToAdmin(
         string toEmail,
         bool autoRefunded,
-        int bookingId,
+        int orderId,
         int paymentId,
         decimal amount
     ) =>
@@ -257,12 +257,12 @@ public class NotificationService(
                     ? Messages.Email_SeatsExpiredAdminRefundedSubject
                     : Messages.Email_SeatsExpiredAdminManualRefundSubject,
                 _brand.Name,
-                bookingId
+                orderId
             ),
             EmailTemplates.SeatsExpiredAfterPayment(
                 _brand,
                 autoRefunded,
-                bookingId,
+                orderId,
                 paymentId,
                 amount
             )
@@ -271,7 +271,7 @@ public class NotificationService(
     public void SendSeatsExpiredToCustomer(
         string toEmail,
         string customerName,
-        string bookingCode,
+        string orderCode,
         bool autoRefunded,
         decimal amount
     ) =>
@@ -282,12 +282,12 @@ public class NotificationService(
                     ? Messages.Email_SeatsExpiredCustomerRefundedSubject
                     : Messages.Email_SeatsExpiredCustomerPendingRefundSubject,
                 _brand.Name,
-                bookingCode
+                orderCode
             ),
             EmailTemplates.SeatsExpiredAfterPaymentCustomer(
                 _brand,
                 customerName,
-                bookingCode,
+                orderCode,
                 autoRefunded,
                 amount
             )

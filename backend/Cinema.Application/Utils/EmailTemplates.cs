@@ -243,7 +243,7 @@ public static class EmailTemplates
             </table>
             """;
 
-    private static string TicketStub(string bookingCode) =>
+    private static string TicketStub(string orderCode) =>
         $"""
             <tr>
               <td style="padding:0;">
@@ -263,9 +263,9 @@ public static class EmailTemplates
             </tr>
             <tr>
               <td class="bg-pri" style="background-color:{ColorPrimary}; padding:8px 28px 28px 28px;">
-                <p style="margin:0 0 4px 0; font-size:13px; line-height:1.5; font-weight:500; color:{ColorPrimaryForeground};">{Messages.Email_BookingCodeLabel}</p>
+                <p style="margin:0 0 4px 0; font-size:13px; line-height:1.5; font-weight:500; color:{ColorPrimaryForeground};">{Messages.Email_OrderTicketCodeLabel}</p>
                 <p style="margin:0; {StyleNumeral} font-size:32px; letter-spacing:0.04em; word-break:break-all; color:{ColorPrimaryForeground};">{Enc(
-                bookingCode
+                orderCode
             )}</p>
               </td>
             </tr>
@@ -314,13 +314,13 @@ public static class EmailTemplates
         return Layout(brand, title, body);
     }
 
-    public static string BookingConfirmed(
+    public static string OrderConfirmed(
         BrandOptions brand,
         string customerName,
-        string bookingCode,
+        string orderCode,
         string movieTitle,
         IReadOnlyList<OrderTicketEmailLine> tickets,
-        BookingComboSuggestionEmailData? comboSuggestions = null
+        OrderComboSuggestionEmailData? comboSuggestions = null
     )
     {
         var rows = new List<string>();
@@ -335,34 +335,34 @@ public static class EmailTemplates
         );
         rows.AddRange(TicketRows(tickets, lastIsLast: true));
 
-        var notes = new List<string> { Messages.Email_BookingConfirmedNote };
+        var notes = new List<string> { Messages.Email_OrderConfirmedNote };
         var cardTypes = CardTypeNames(tickets);
         if (cardTypes.Count > 0)
             notes.Add(string.Format(Messages.Email_CardPresentationNote, Enc(string.Join(", ", cardTypes))));
 
         var body = $"""
             {Badge(Messages.Email_BadgeConfirmed, Success, SymbolCheck)}
-            {Heading(Messages.Email_BookingConfirmedHeading)}
+            {Heading(Messages.Email_OrderConfirmedHeading)}
             {Paragraph(
                 string.Format(
-                    Messages.Email_BookingConfirmedBody,
+                    Messages.Email_OrderConfirmedBody,
                     Enc(customerName)
                 )
             )}
             {DetailCard([.. rows])}
             {MutedParagraph(string.Join("<br><br>", notes))}
-            {BookingComboSuggestionBlock(comboSuggestions)}
+            {OrderComboSuggestionBlock(comboSuggestions)}
             """;
 
         return Layout(
             brand,
-            string.Format(Messages.Email_BookingConfirmedPreheader, bookingCode),
+            string.Format(Messages.Email_OrderConfirmedPreheader, orderCode),
             body,
-            TicketStub(bookingCode)
+            TicketStub(orderCode)
         );
     }
 
-    private static string BookingComboSuggestionBlock(BookingComboSuggestionEmailData? data)
+    private static string OrderComboSuggestionBlock(OrderComboSuggestionEmailData? data)
     {
         if (data is null || data.Items.Count == 0)
             return string.Empty;
@@ -375,7 +375,7 @@ public static class EmailTemplates
                         ? $"""<s class="tx-mut" style="font-weight:400; color:{ColorMuted};">{Money(item.ListPrice)}</s> {Money(item.PreorderPrice)}"""
                         : Money(item.PreorderPrice);
                 return DetailRow(
-                    Enc(string.Format(Messages.Email_BookingComboItemLabel, item.ComboName, item.Quantity)),
+                    Enc(string.Format(Messages.Email_OrderComboItemLabel, item.ComboName, item.Quantity)),
                     price,
                     isLast: i == data.Items.Count - 1
                 );
@@ -387,17 +387,17 @@ public static class EmailTemplates
             .ToString(DateTimePatterns.DateHourMinute, CultureInfo.InvariantCulture);
         var notes = new List<string>
         {
-            string.Format(Messages.Email_BookingComboValidNote, Enc(validUntil)),
+            string.Format(Messages.Email_OrderComboValidNote, Enc(validUntil)),
         };
         if (data.DiscountPercent > 0)
-            notes.Insert(0, string.Format(Messages.Email_BookingComboDiscountNote, data.DiscountPercent));
+            notes.Insert(0, string.Format(Messages.Email_OrderComboDiscountNote, data.DiscountPercent));
 
         return $"""
             <div style="height:20px; line-height:20px; font-size:0;">&nbsp;</div>
-            {Heading3(Messages.Email_BookingComboHeading)}
-            {Paragraph(Messages.Email_BookingComboIntro)}
+            {Heading3(Messages.Email_OrderComboHeading)}
+            {Paragraph(Messages.Email_OrderComboIntro)}
             {DetailCard([.. rows])}
-            {Button(Messages.Email_BookingComboButton, data.PurchaseLink)}
+            {Button(Messages.Email_OrderComboButton, data.PurchaseLink)}
             {MutedParagraph(string.Join(" ", notes))}
             """;
     }
@@ -1634,14 +1634,14 @@ public static class EmailTemplates
     public static string SeatsExpiredAfterPaymentCustomer(
         BrandOptions brand,
         string customerName,
-        string bookingCode,
+        string orderCode,
         bool autoRefunded,
         decimal amount
     )
     {
         var rows = new[]
         {
-            DetailRow(Messages.Email_BookingCodeLabel, Enc(bookingCode), code: true),
+            DetailRow(Messages.Email_OrderTicketCodeLabel, Enc(orderCode), code: true),
             DetailRowTotal(
                 autoRefunded ? Messages.Email_RefundedAmountLabel : Messages.Email_RefundWillBeAmountLabel,
                 amount
@@ -1656,7 +1656,7 @@ public static class EmailTemplates
                     string.Format(
                         Messages.Email_SeatsExpiredCustomerRefundedBody,
                         Enc(customerName),
-                        Enc(bookingCode)
+                        Enc(orderCode)
                     )
                 )}
                 {DetailCard([.. rows])}
@@ -1671,7 +1671,7 @@ public static class EmailTemplates
                     string.Format(
                         Messages.Email_SeatsExpiredCustomerPendingBody,
                         Enc(customerName),
-                        Enc(bookingCode)
+                        Enc(orderCode)
                     )
                 )}
                 {DetailCard([.. rows])}
@@ -1684,7 +1684,7 @@ public static class EmailTemplates
             brand,
             string.Format(
                 Messages.Email_SeatsExpiredCustomerPreheader,
-                bookingCode,
+                orderCode,
                 autoRefunded
                     ? Messages.Email_StatusRefunded
                     : Messages.Email_StatusRefundPending
@@ -1696,14 +1696,14 @@ public static class EmailTemplates
     public static string SeatsExpiredAfterPayment(
         BrandOptions brand,
         bool autoRefunded,
-        int bookingId,
+        int orderId,
         int paymentId,
         decimal amount
     )
     {
         var rows = new[]
         {
-            DetailRow(Messages.Email_BookingLabel, $"#{bookingId}", code: true),
+            DetailRow(Messages.Email_OrderLabel, $"#{orderId}", code: true),
             DetailRow(Messages.Email_PaymentLabel, $"#{paymentId}", code: true),
             DetailRowTotal(
                 autoRefunded ? Messages.Email_RefundedAmountLabel : Messages.Email_AmountDueLabel,
@@ -1742,11 +1742,11 @@ public static class EmailTemplates
             autoRefunded
                 ? string.Format(
                     Messages.Email_SeatsExpiredAdminAutoPreheader,
-                    bookingId
+                    orderId
                 )
                 : string.Format(
                     Messages.Email_SeatsExpiredAdminManualPreheader,
-                    bookingId
+                    orderId
                 ),
             body
         );

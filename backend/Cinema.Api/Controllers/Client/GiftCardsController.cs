@@ -25,7 +25,7 @@ public class GiftCardsController(
 ) : AppControllerBase
 {
     [HttpPost("purchase")]
-    [EnableRateLimiting(RateLimitingExtensions.BookingHoldPolicy)]
+    [EnableRateLimiting(RateLimitingExtensions.OrderHoldRateLimitPolicy)]
     public async Task<ActionResult<HoldOrderResponse>> Purchase(
         [FromBody] PurchaseGiftCardRequest request,
         CancellationToken cancellationToken
@@ -52,7 +52,7 @@ public class GiftCardsController(
     }
 
     [HttpPost("balance")]
-    [EnableRateLimiting(RateLimitingExtensions.BookingHoldPolicy)]
+    [EnableRateLimiting(RateLimitingExtensions.OrderHoldRateLimitPolicy)]
     public async Task<ActionResult<GiftCardLookupDto>> CheckBalance(
         [FromBody] ApplyGiftCardRequest request,
         CancellationToken cancellationToken
@@ -88,7 +88,7 @@ public class GiftCardsController(
         return Ok(result);
     }
 
-    [EnableRateLimiting(RateLimitingExtensions.BookingHoldPolicy)]
+    [EnableRateLimiting(RateLimitingExtensions.OrderHoldRateLimitPolicy)]
     [HttpPost("bulk/import/apply")]
     public async Task<ActionResult<HoldOrderResponse>> ApplyBulkImport(
         [FromBody] ImportApplyRequest request,

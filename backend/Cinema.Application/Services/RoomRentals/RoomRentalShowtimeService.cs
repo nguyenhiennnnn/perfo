@@ -1,6 +1,6 @@
 using Cinema.Application.DTOs.RoomRentals;
 using Cinema.Application.Interfaces.Audit;
-using Cinema.Application.Interfaces.Bookings;
+using Cinema.Application.Interfaces.Orders;
 using Cinema.Application.Interfaces.Infrastructure;
 using Cinema.Application.Interfaces.Reports;
 using Cinema.Application.Interfaces.RoomRentals;

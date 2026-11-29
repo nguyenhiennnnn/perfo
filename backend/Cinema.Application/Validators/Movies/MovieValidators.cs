@@ -92,7 +92,7 @@ public class UpsertMovieRequestValidator : AbstractValidator<UpsertMovieRequest>
 
 public class BulkDeleteMoviesRequestValidator : AbstractValidator<BulkDeleteMoviesRequest>
 {
-    public BulkDeleteMoviesRequestValidator(IOptions<BookingOptions> options)
+    public BulkDeleteMoviesRequestValidator(IOptions<OrderOptions> options)
     {
         var limit = options.Value.BulkDeleteLimit;
         RuleFor(x => x.MovieIds).NotEmpty().WithMessage(Messages.Validation_MovieIds_NotEmpty);

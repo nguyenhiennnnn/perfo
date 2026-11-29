@@ -31,7 +31,7 @@ public class MembershipPlansController(
 
     [HttpPost("{id:int}/purchase")]
     [Authorize]
-    [EnableRateLimiting(RateLimitingExtensions.BookingHoldPolicy)]
+    [EnableRateLimiting(RateLimitingExtensions.OrderHoldRateLimitPolicy)]
     public async Task<ActionResult<HoldOrderResponse>> Purchase(
         int id,
         CancellationToken cancellationToken

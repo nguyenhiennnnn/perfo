@@ -34,7 +34,7 @@ public class OrderExchangePreviewService(
                 .FirstOrDefaultAsync(cancellationToken)
             ?? throw new NotFoundException(Messages.NotFound_Order);
         if (caller.CustomerUserId is { } userId && ownerId.UserId != userId)
-            throw new ForbiddenAppException(Messages.Forbidden_NotBookingOwner);
+            throw new ForbiddenAppException(Messages.Forbidden_NotOrderOwner);
 
         var requestedIds = query.OrderLineIds?.Distinct().ToList() ?? [];
         var ticketLines = await db

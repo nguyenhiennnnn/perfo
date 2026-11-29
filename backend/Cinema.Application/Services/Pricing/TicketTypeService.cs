@@ -2,7 +2,7 @@
 using Cinema.Application.DTOs.Common;
 using Cinema.Application.DTOs.Pricing;
 using Cinema.Application.Interfaces.Audit;
-using Cinema.Application.Interfaces.Bookings;
+using Cinema.Application.Interfaces.Orders;
 using Cinema.Application.Interfaces.Infrastructure;
 using Cinema.Application.Services.Audit;
 using Cinema.Application.Utils;

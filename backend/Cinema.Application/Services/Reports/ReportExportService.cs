@@ -226,7 +226,7 @@ public class ReportExportService(
             new(Messages.Export_ColTicketRevenue, x => x.TicketRevenue, ExportColumnType.Money),
             new(Messages.Export_ColComboRevenue, x => x.ComboRevenue, ExportColumnType.Money),
             new(Messages.Export_ColTotalRevenue, x => x.TotalRevenue, ExportColumnType.Money),
-            new(Messages.Export_ColBookingCount, x => x.BookingCount, ExportColumnType.Number),
+            new(Messages.Export_ColOrderCount, x => x.BookingCount, ExportColumnType.Number),
         ];
 
     private static IReadOnlyList<ExportColumn<TopMovieDto>> TopMovieColumns() =>
@@ -243,6 +243,6 @@ public class ReportExportService(
             new(Messages.Export_ColEmployeeName, x => x.FullName),
             new(Messages.Export_ColTicketsSold, x => x.TicketsSold, ExportColumnType.Number),
             new(Messages.Export_ColRevenue, x => x.Revenue, ExportColumnType.Money),
-            new(Messages.Export_ColBookingCount, x => x.BookingCount, ExportColumnType.Number),
+            new(Messages.Export_ColOrderCount, x => x.BookingCount, ExportColumnType.Number),
         ];
 }

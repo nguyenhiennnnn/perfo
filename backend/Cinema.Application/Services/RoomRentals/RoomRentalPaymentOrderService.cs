@@ -18,7 +18,7 @@ namespace Cinema.Application.Services.RoomRentals;
 
 public class RoomRentalPaymentOrderService(
     IAppDbContext db,
-    IOptions<BookingOptions> bookingOptions,
+    IOptions<OrderOptions> orderOptions,
     IPaymentLedgerService ledger,
     IAuditLogger auditLogger,
     ILogger<RoomRentalPaymentOrderService> logger
@@ -121,7 +121,7 @@ public class RoomRentalPaymentOrderService(
         {
             OrderCode = await OrderCodes.GenerateUniqueAsync(
                 db,
-                bookingOptions.Value.BookingCodeMaxAttempts,
+                orderOptions.Value.BookingCodeMaxAttempts,
                 cancellationToken
             ),
             Type = OrderType.RoomRental,

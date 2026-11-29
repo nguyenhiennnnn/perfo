@@ -31,7 +31,7 @@ public class OrderExchangeService(
     IAuditLogger auditLogger,
     IAppCache cache,
     IShowtimeEventLimitService eventLimits,
-    IOptions<BookingOptions> bookingOptions,
+    IOptions<OrderOptions> orderOptions,
     ILogger<OrderExchangeService> logger
 ) : IOrderExchangeService
 {
@@ -102,7 +102,7 @@ public class OrderExchangeService(
                 .FirstOrDefaultAsync(cancellationToken)
             ?? throw new NotFoundException(Messages.NotFound_Order);
         if (context.CustomerUserId is { } customerId && original.UserId != customerId)
-            throw new ForbiddenAppException(Messages.Forbidden_NotBookingOwner);
+            throw new ForbiddenAppException(Messages.Forbidden_NotOrderOwner);
 
         var newSeatIds = seats.Select(s => s.NewShowtimeSeatId).ToList();
         var gapRuleMode =
@@ -117,7 +117,7 @@ public class OrderExchangeService(
         var policy = holdPolicies.First(p => p.Channel == context.Channel);
         var orderCode = await OrderCodes.GenerateUniqueAsync(
             db,
-            bookingOptions.Value.BookingCodeMaxAttempts,
+            orderOptions.Value.BookingCodeMaxAttempts,
             cancellationToken
         );
 

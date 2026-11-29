@@ -17,7 +17,7 @@ namespace Cinema.Application.Services.Memberships;
 public class MembershipPurchaseService(
     IAppDbContext db,
     IAppCache cache,
-    IOptions<BookingOptions> bookingOptions,
+    IOptions<OrderOptions> orderOptions,
     ILogger<MembershipPurchaseService> logger
 ) : IMembershipPurchaseService
 {
@@ -49,7 +49,7 @@ public class MembershipPurchaseService(
         {
             OrderCode = await OrderCodes.GenerateUniqueAsync(
                 db,
-                bookingOptions.Value.BookingCodeMaxAttempts,
+                orderOptions.Value.BookingCodeMaxAttempts,
                 cancellationToken
             ),
             Type = OrderType.Membership,

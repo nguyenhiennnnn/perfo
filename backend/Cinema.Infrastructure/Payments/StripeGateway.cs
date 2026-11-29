@@ -166,8 +166,8 @@ public class StripeGateway(IOptions<StripeOptions> options, ILogger<StripeGatewa
                     session.ClientReferenceId
                     ?? session.Metadata?.GetValueOrDefault("transactionId")
                     ?? string.Empty;
-                var bookingIdStr = session.Metadata?.GetValueOrDefault("bookingId") ?? "0";
-                _ = int.TryParse(bookingIdStr, out var orderId);
+                var orderIdStr = session.Metadata?.GetValueOrDefault("bookingId") ?? "0";
+                _ = int.TryParse(orderIdStr, out var orderId);
                 var isSuccess = string.Equals(
                     session.PaymentStatus,
                     "paid",

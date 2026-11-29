@@ -39,7 +39,7 @@ public interface IOrderHoldService
         int? counterShiftId = null,
         ComboSupplementHold? supplement = null
     );
-    Task EnsureWithinBookingLimitsAsync(
+    Task EnsureWithinOrderLimitsAsync(
         int seatCount,
         List<ComboSelectionRequest>? combos,
         CancellationToken cancellationToken

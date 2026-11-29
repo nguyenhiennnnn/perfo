@@ -1,5 +1,4 @@
 ﻿using Cinema.Application.DTOs.Dashboard;
-using Cinema.Application.Interfaces.Bookings;
 using Cinema.Application.Interfaces.Combos;
 using Cinema.Application.Interfaces.Dashboard;
 using Cinema.Application.Interfaces.Orders;

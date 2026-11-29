@@ -119,7 +119,7 @@ public class OrderExchangeEligibilityService(
         if (await IsPrivateAsync(newShowtime.ShowtimeId, cancellationToken))
             throw new BusinessRuleException(Messages.Rule_ExchangeToPrivateShowtime);
         if (newShowtime.Status != ShowtimeStatus.Scheduled)
-            throw new BusinessRuleException(Messages.Rule_ShowtimeUnavailableForBooking);
+            throw new BusinessRuleException(Messages.Rule_ShowtimeUnavailableForOrder);
         if (newShowtime.StartTime <= now)
             throw new BusinessRuleException(Messages.Rule_ShowtimeStartedOrEnded);
 

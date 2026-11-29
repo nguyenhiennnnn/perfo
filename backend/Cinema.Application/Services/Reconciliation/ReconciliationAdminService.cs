@@ -17,10 +17,10 @@ namespace Cinema.Application.Services.Reconciliation;
 public class ReconciliationAdminService(
     IAppDbContext db,
     IAuditLogger auditLogger,
-    IOptions<BookingOptions> bookingOptions
+    IOptions<OrderOptions> orderOptions
 ) : IReconciliationAdminService
 {
-    private readonly BookingOptions _options = bookingOptions.Value;
+    private readonly OrderOptions _options = orderOptions.Value;
 
     public async Task<OffsetPageResult<ReconciliationSessionDto>> GetSessionsAsync(
         ReconciliationSessionListFilter filter,

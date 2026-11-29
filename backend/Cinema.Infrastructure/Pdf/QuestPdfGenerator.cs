@@ -321,7 +321,7 @@ public class QuestPdfGenerator(IOptions<PdfOptions> options) : IPdfGenerator
                 {
                     row.Spacing(12);
                     LabeledValue(row.RelativeItem(1), labels.Seat, ticket.SeatLabel, 22);
-                    LabeledValue(row.RelativeItem(2), labels.BookingCode, document.BookingCode);
+                    LabeledValue(row.RelativeItem(2), labels.OrderCode, document.OrderCode);
                 });
 
             column

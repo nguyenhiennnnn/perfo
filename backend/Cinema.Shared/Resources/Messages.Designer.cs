@@ -789,15 +789,6 @@ namespace Cinema.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Booking đang được xử lý hoặc đã được hủy..
-        /// </summary>
-        public static string Conflict_BookingBeingProcessedOrCancelled {
-            get {
-                return ResourceManager.GetString("Conflict_BookingBeingProcessedOrCancelled", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Gói sản phẩm đã hết hạn mức bán trong ngày..
         /// </summary>
         public static string Conflict_BundleDailyLimitReached {
@@ -1095,11 +1086,20 @@ namespace Cinema.Shared.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Booking đang được xử lý hoặc đã được hủy..
+        /// </summary>
+        public static string Conflict_OrderBeingProcessedOrCancelled {
+            get {
+                return ResourceManager.GetString("Conflict_OrderBeingProcessedOrCancelled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Đang có một booking Pending khác chưa hoàn tất cho suất chiếu này..
         /// </summary>
-        public static string Conflict_PendingBookingExistsForShowtime {
+        public static string Conflict_PendingOrderExistsForShowtime {
             get {
-                return ResourceManager.GetString("Conflict_PendingBookingExistsForShowtime", resourceCulture);
+                return ResourceManager.GetString("Conflict_PendingOrderExistsForShowtime", resourceCulture);
             }
         }
         
@@ -1331,18 +1331,18 @@ namespace Cinema.Shared.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Suất chiếu đã có booking đã xác nhận (Confirmed), không thể sửa..
         /// </summary>
-        public static string Conflict_ShowtimeHasConfirmedBookings {
+        public static string Conflict_ShowtimeHasConfirmedOrders {
             get {
-                return ResourceManager.GetString("Conflict_ShowtimeHasConfirmedBookings", resourceCulture);
+                return ResourceManager.GetString("Conflict_ShowtimeHasConfirmedOrders", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Suất chiếu đang có khách giữ ghế hoặc đang thanh toán (Pending), không thể sửa lúc này. Vui lòng thử lại sau vài phút..
         /// </summary>
-        public static string Conflict_ShowtimeHasPendingBookings {
+        public static string Conflict_ShowtimeHasPendingOrders {
             get {
-                return ResourceManager.GetString("Conflict_ShowtimeHasPendingBookings", resourceCulture);
+                return ResourceManager.GetString("Conflict_ShowtimeHasPendingOrders", resourceCulture);
             }
         }
         
@@ -1811,123 +1811,6 @@ namespace Cinema.Shared.Resources {
         public static string Email_BadgeWaitlistSeats {
             get {
                 return ResourceManager.GetString("Email_BadgeWaitlistSeats", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Mã đặt vé.
-        /// </summary>
-        public static string Email_BookingCodeLabel {
-            get {
-                return ResourceManager.GetString("Email_BookingCodeLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Đặt combo cho đơn này.
-        /// </summary>
-        public static string Email_BookingComboButton {
-            get {
-                return ResourceManager.GetString("Email_BookingComboButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Giá đặt trước đã giảm {0}%..
-        /// </summary>
-        public static string Email_BookingComboDiscountNote {
-            get {
-                return ResourceManager.GetString("Email_BookingComboDiscountNote", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Đặt trước combo, nhận tại quầy.
-        /// </summary>
-        public static string Email_BookingComboHeading {
-            get {
-                return ResourceManager.GetString("Email_BookingComboHeading", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Thêm combo ngay bây giờ, thanh toán riêng và nhận tại quầy bắp nước bằng mã QR vé. Vé và ghế của bạn không bị ảnh hưởng..
-        /// </summary>
-        public static string Email_BookingComboIntro {
-            get {
-                return ResourceManager.GetString("Email_BookingComboIntro", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} × {1}.
-        /// </summary>
-        public static string Email_BookingComboItemLabel {
-            get {
-                return ResourceManager.GetString("Email_BookingComboItemLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Có thể đặt thêm đến trước {0}..
-        /// </summary>
-        public static string Email_BookingComboValidNote {
-            get {
-                return ResourceManager.GetString("Email_BookingComboValidNote", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Xin chào &lt;strong&gt;{0}&lt;/strong&gt;, đơn đặt vé của bạn đã được xác nhận. Vào mục &lt;strong&gt;Vé của tôi&lt;/strong&gt; trên hệ thống để xem chi tiết và mã QR..
-        /// </summary>
-        public static string Email_BookingConfirmedBody {
-            get {
-                return ResourceManager.GetString("Email_BookingConfirmedBody", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Vé của bạn đã sẵn sàng.
-        /// </summary>
-        public static string Email_BookingConfirmedHeading {
-            get {
-                return ResourceManager.GetString("Email_BookingConfirmedHeading", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Có mặt trước giờ chiếu ít nhất 15 phút và xuất trình mã QR tại quầy soát vé..
-        /// </summary>
-        public static string Email_BookingConfirmedNote {
-            get {
-                return ResourceManager.GetString("Email_BookingConfirmedNote", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Vé {0} đã được xác nhận.
-        /// </summary>
-        public static string Email_BookingConfirmedPreheader {
-            get {
-                return ResourceManager.GetString("Email_BookingConfirmedPreheader", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Vé xem phim của bạn — {0}.
-        /// </summary>
-        public static string Email_BookingConfirmedSubject {
-            get {
-                return ResourceManager.GetString("Email_BookingConfirmedSubject", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Đơn đặt vé.
-        /// </summary>
-        public static string Email_BookingLabel {
-            get {
-                return ResourceManager.GetString("Email_BookingLabel", resourceCulture);
             }
         }
         
@@ -3093,11 +2976,128 @@ namespace Cinema.Shared.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Đặt combo cho đơn này.
+        /// </summary>
+        public static string Email_OrderComboButton {
+            get {
+                return ResourceManager.GetString("Email_OrderComboButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Giá đặt trước đã giảm {0}%..
+        /// </summary>
+        public static string Email_OrderComboDiscountNote {
+            get {
+                return ResourceManager.GetString("Email_OrderComboDiscountNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Đặt trước combo, nhận tại quầy.
+        /// </summary>
+        public static string Email_OrderComboHeading {
+            get {
+                return ResourceManager.GetString("Email_OrderComboHeading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Thêm combo ngay bây giờ, thanh toán riêng và nhận tại quầy bắp nước bằng mã QR vé. Vé và ghế của bạn không bị ảnh hưởng..
+        /// </summary>
+        public static string Email_OrderComboIntro {
+            get {
+                return ResourceManager.GetString("Email_OrderComboIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} × {1}.
+        /// </summary>
+        public static string Email_OrderComboItemLabel {
+            get {
+                return ResourceManager.GetString("Email_OrderComboItemLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Có thể đặt thêm đến trước {0}..
+        /// </summary>
+        public static string Email_OrderComboValidNote {
+            get {
+                return ResourceManager.GetString("Email_OrderComboValidNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Xin chào &lt;strong&gt;{0}&lt;/strong&gt;, đơn đặt vé của bạn đã được xác nhận. Vào mục &lt;strong&gt;Vé của tôi&lt;/strong&gt; trên hệ thống để xem chi tiết và mã QR..
+        /// </summary>
+        public static string Email_OrderConfirmedBody {
+            get {
+                return ResourceManager.GetString("Email_OrderConfirmedBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vé của bạn đã sẵn sàng.
+        /// </summary>
+        public static string Email_OrderConfirmedHeading {
+            get {
+                return ResourceManager.GetString("Email_OrderConfirmedHeading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Có mặt trước giờ chiếu ít nhất 15 phút và xuất trình mã QR tại quầy soát vé..
+        /// </summary>
+        public static string Email_OrderConfirmedNote {
+            get {
+                return ResourceManager.GetString("Email_OrderConfirmedNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vé {0} đã được xác nhận.
+        /// </summary>
+        public static string Email_OrderConfirmedPreheader {
+            get {
+                return ResourceManager.GetString("Email_OrderConfirmedPreheader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vé xem phim của bạn — {0}.
+        /// </summary>
+        public static string Email_OrderConfirmedSubject {
+            get {
+                return ResourceManager.GetString("Email_OrderConfirmedSubject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Đổi suất thành công — {0}.
         /// </summary>
         public static string Email_OrderExchangedSubject {
             get {
                 return ResourceManager.GetString("Email_OrderExchangedSubject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Đơn đặt vé.
+        /// </summary>
+        public static string Email_OrderLabel {
+            get {
+                return ResourceManager.GetString("Email_OrderLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mã đặt vé.
+        /// </summary>
+        public static string Email_OrderTicketCodeLabel {
+            get {
+                return ResourceManager.GetString("Email_OrderTicketCodeLabel", resourceCulture);
             }
         }
         
@@ -4821,15 +4821,6 @@ namespace Cinema.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Số đơn.
-        /// </summary>
-        public static string Export_ColBookingCount {
-            get {
-                return ResourceManager.GetString("Export_ColBookingCount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Người hủy.
         /// </summary>
         public static string Export_ColCancelledBy {
@@ -4961,6 +4952,15 @@ namespace Cinema.Shared.Resources {
         public static string Export_ColOrderCode {
             get {
                 return ResourceManager.GetString("Export_ColOrderCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Số đơn.
+        /// </summary>
+        public static string Export_ColOrderCount {
+            get {
+                return ResourceManager.GetString("Export_ColOrderCount", resourceCulture);
             }
         }
         
@@ -5361,15 +5361,6 @@ namespace Cinema.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Mã booking.
-        /// </summary>
-        public static string Export_PdfTicketBookingCode {
-            get {
-                return ResourceManager.GetString("Export_PdfTicketBookingCode", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Vé này cần xuất trình thẻ ({0}) khi vào rạp..
         /// </summary>
         public static string Export_PdfTicketCardNotice {
@@ -5393,6 +5384,15 @@ namespace Cinema.Shared.Resources {
         public static string Export_PdfTicketMovie {
             get {
                 return ResourceManager.GetString("Export_PdfTicketMovie", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mã booking.
+        /// </summary>
+        public static string Export_PdfTicketOrderCode {
+            get {
+                return ResourceManager.GetString("Export_PdfTicketOrderCode", resourceCulture);
             }
         }
         
@@ -5775,20 +5775,20 @@ namespace Cinema.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Bạn không phải chủ booking này..
-        /// </summary>
-        public static string Forbidden_NotBookingOwner {
-            get {
-                return ResourceManager.GetString("Forbidden_NotBookingOwner", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Bạn chỉ được xem và đóng ca quầy của chính mình..
         /// </summary>
         public static string Forbidden_NotCounterShiftOwner {
             get {
                 return ResourceManager.GetString("Forbidden_NotCounterShiftOwner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bạn không phải chủ booking này..
+        /// </summary>
+        public static string Forbidden_NotOrderOwner {
+            get {
+                return ResourceManager.GetString("Forbidden_NotOrderOwner", resourceCulture);
             }
         }
         
@@ -8718,11 +8718,11 @@ namespace Cinema.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Thanh toán booking {0}.
+        ///   Looks up a localized string similar to Thanh toán đơn hàng {0}.
         /// </summary>
-        public static string Payment_BookingDescription {
+        public static string Payment_OrderDescription {
             get {
-                return ResourceManager.GetString("Payment_BookingDescription", resourceCulture);
+                return ResourceManager.GetString("Payment_OrderDescription", resourceCulture);
             }
         }
         
@@ -11607,51 +11607,6 @@ namespace Cinema.Shared.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Booking thanh toán tại quầy hoặc chưa xác định được giao dịch — vui lòng liên hệ trực tiếp rạp để được hỗ trợ hủy vé..
-        /// </summary>
-        public static string Rule_BookingCancelAtCounter {
-            get {
-                return ResourceManager.GetString("Rule_BookingCancelAtCounter", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Không thể sinh mã booking duy nhất, vui lòng thử lại..
-        /// </summary>
-        public static string Rule_BookingCodeGenerationFailed {
-            get {
-                return ResourceManager.GetString("Rule_BookingCodeGenerationFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Booking đã có vé được check-in — vui lòng liên hệ trực tiếp rạp để được hỗ trợ..
-        /// </summary>
-        public static string Rule_BookingHasCheckedInTicket {
-            get {
-                return ResourceManager.GetString("Rule_BookingHasCheckedInTicket", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Booking không ở trạng thái có thể hủy (đã Cancelled/Expired)..
-        /// </summary>
-        public static string Rule_BookingNotCancellable {
-            get {
-                return ResourceManager.GetString("Rule_BookingNotCancellable", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Booking không ở trạng thái Pending hoặc đã hết hạn..
-        /// </summary>
-        public static string Rule_BookingNotPendingOrExpired {
-            get {
-                return ResourceManager.GetString("Rule_BookingNotPendingOrExpired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Tối đa {0} suất chiếu mỗi lần tạo hàng loạt. Hãy thu hẹp khoảng ngày..
         /// </summary>
         public static string Rule_BulkCreateBatchTooLarge {
@@ -12968,9 +12923,9 @@ namespace Cinema.Shared.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Tài khoản không có hồ sơ Employee — không thể thực hiện counter booking..
         /// </summary>
-        public static string Rule_NoEmployeeProfileForCounterBooking {
+        public static string Rule_NoEmployeeProfileForCounterOrder {
             get {
-                return ResourceManager.GetString("Rule_NoEmployeeProfileForCounterBooking", resourceCulture);
+                return ResourceManager.GetString("Rule_NoEmployeeProfileForCounterOrder", resourceCulture);
             }
         }
         
@@ -13034,6 +12989,51 @@ namespace Cinema.Shared.Resources {
         public static string Rule_OnlyEmployeePasswordCanBeReset {
             get {
                 return ResourceManager.GetString("Rule_OnlyEmployeePasswordCanBeReset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Booking thanh toán tại quầy hoặc chưa xác định được giao dịch — vui lòng liên hệ trực tiếp rạp để được hỗ trợ hủy vé..
+        /// </summary>
+        public static string Rule_OrderCancelAtCounter {
+            get {
+                return ResourceManager.GetString("Rule_OrderCancelAtCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Không thể sinh mã booking duy nhất, vui lòng thử lại..
+        /// </summary>
+        public static string Rule_OrderCodeGenerationFailed {
+            get {
+                return ResourceManager.GetString("Rule_OrderCodeGenerationFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Booking đã có vé được check-in — vui lòng liên hệ trực tiếp rạp để được hỗ trợ..
+        /// </summary>
+        public static string Rule_OrderHasCheckedInTicket {
+            get {
+                return ResourceManager.GetString("Rule_OrderHasCheckedInTicket", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Booking không ở trạng thái có thể hủy (đã Cancelled/Expired)..
+        /// </summary>
+        public static string Rule_OrderNotCancellable {
+            get {
+                return ResourceManager.GetString("Rule_OrderNotCancellable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Booking không ở trạng thái Pending hoặc đã hết hạn..
+        /// </summary>
+        public static string Rule_OrderNotPendingOrExpired {
+            get {
+                return ResourceManager.GetString("Rule_OrderNotPendingOrExpired", resourceCulture);
             }
         }
         
@@ -13796,9 +13796,9 @@ namespace Cinema.Shared.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Suất chiếu không còn khả dụng để đặt vé..
         /// </summary>
-        public static string Rule_ShowtimeUnavailableForBooking {
+        public static string Rule_ShowtimeUnavailableForOrder {
             get {
-                return ResourceManager.GetString("Rule_ShowtimeUnavailableForBooking", resourceCulture);
+                return ResourceManager.GetString("Rule_ShowtimeUnavailableForOrder", resourceCulture);
             }
         }
         
@@ -14231,15 +14231,6 @@ namespace Cinema.Shared.Resources {
         public static string Success_AgeRatingUpdated {
             get {
                 return ResourceManager.GetString("Success_AgeRatingUpdated", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Đã hủy đơn đặt vé..
-        /// </summary>
-        public static string Success_BookingCancelled {
-            get {
-                return ResourceManager.GetString("Success_BookingCancelled", resourceCulture);
             }
         }
         
@@ -14978,6 +14969,15 @@ namespace Cinema.Shared.Resources {
         public static string Success_MovieUpdated {
             get {
                 return ResourceManager.GetString("Success_MovieUpdated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Đã hủy đơn đặt vé..
+        /// </summary>
+        public static string Success_OrderCancelled {
+            get {
+                return ResourceManager.GetString("Success_OrderCancelled", resourceCulture);
             }
         }
         
@@ -18485,9 +18485,9 @@ namespace Cinema.Shared.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Mỗi booking tối đa {0} ghế..
         /// </summary>
-        public static string Validation_Seats_MaxPerBooking {
+        public static string Validation_Seats_MaxPerOrder {
             get {
-                return ResourceManager.GetString("Validation_Seats_MaxPerBooking", resourceCulture);
+                return ResourceManager.GetString("Validation_Seats_MaxPerOrder", resourceCulture);
             }
         }
         

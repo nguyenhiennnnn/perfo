@@ -40,6 +40,8 @@ public static class DbInitializer
         new ComboPickupSeedGroup(),
         new InventorySeedGroup(),
         new OrderConsistencySeedGroup(),
+        new CounterShiftSeedGroup(),
+        new DailyClosingSeedGroup(),
     ];
 
     public static async Task SeedAsync(

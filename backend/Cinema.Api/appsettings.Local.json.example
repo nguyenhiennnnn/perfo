@@ -1,4 +1,7 @@
 {
+  "Seed": {
+    "Enabled": true
+  },
   "ConnectionStrings": {
     "DefaultConnection": "Host=localhost;Port=5432;Database=CinemaDb;Username=postgres;Password=YOUR_LOCAL_PASSWORD"
   },

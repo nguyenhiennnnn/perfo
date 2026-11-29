@@ -12,6 +12,7 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
       RunMigrationsOnStartup: ${RUN_MIGRATIONS_ON_STARTUP:-true}
+      Seed__Enabled: ${SEED_ENABLED:-true}
 
       # Neon PostgreSQL Cloud — pooler connection
       ConnectionStrings__DefaultConnection: ${DATABASE_URL}

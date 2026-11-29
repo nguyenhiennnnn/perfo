@@ -20,6 +20,7 @@ public static class DbInitializer
         new CustomerSeedGroup(),
         new VerificationTokenSeedGroup(),
         new ReferralCodeSeedGroup(),
+        new MarketingSeedGroup(),
         new ShowtimeSeedGroup(),
         new OnlineSoldOrderSeedGroup(),
         new PendingOrderSeedGroup(),
@@ -27,6 +28,7 @@ public static class DbInitializer
         new CancelledOrderSeedGroup(),
         new PartialRefundOrderSeedGroup(),
         new ShowtimeCancelledOrderSeedGroup(),
+        new InventorySeedGroup(),
     ];
 
     public static async Task SeedAsync(

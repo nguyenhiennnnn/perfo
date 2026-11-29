@@ -20,6 +20,8 @@ services:
         value: Production
       - key: RunMigrationsOnStartup
         value: "true"
+      - key: Seed__Enabled
+        value: "false"
 
       # ── GC tuning cho Render Free Plan (512 MB RAM) ──────────────────────
       # Lưu ý: DOTNET_GC* đọc dưới dạng HEX. 0x18000000 = 384 MB.

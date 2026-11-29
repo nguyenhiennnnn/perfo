@@ -105,7 +105,12 @@ public static class ApiStartupExtensions
         try
         {
             await dbContext.Database.MigrateAsync();
-            await DbInitializer.SeedAsync(dbContext, app.Logger);
+            var seedEnabled =
+                app.Configuration.GetValue<bool?>("Seed:Enabled") ?? app.Environment.IsDevelopment();
+            if (seedEnabled)
+                await DbInitializer.SeedAsync(dbContext, app.Logger);
+            else
+                app.Logger.LogInformation("Seed data is disabled (Seed:Enabled).");
         }
         catch (Exception ex)
         {

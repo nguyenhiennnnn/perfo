@@ -35,7 +35,11 @@ public static class DbInitializer
         new OrderVolumeSeedGroup(),
         new OrderVolumeSeatHoldSeedGroup(),
         new OrderDiscountSeedGroup(),
+        new MembershipSeedGroup(),
+        new OrderExchangeSeedGroup(),
+        new ComboPickupSeedGroup(),
         new InventorySeedGroup(),
+        new OrderConsistencySeedGroup(),
     ];
 
     public static async Task SeedAsync(

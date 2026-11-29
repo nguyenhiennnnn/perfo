@@ -26,6 +26,21 @@ internal static class OrderSeedCodes
     public const string RoomChangeDuePending = "DEMORMCH01";
     public const string RoomChangeDueRefunded = "DEMORMCH02";
     public const string RoomChangeDueVoided = "DEMORMCH03";
+    public const string MemberActivePlus = "DEMOMEMB01";
+    public const string MemberQueuedRefunded = "DEMOMEMB02";
+    public const string MemberActiveMax = "DEMOMEMB03";
+    public const string MemberQueuedPlus = "DEMOMEMB04";
+    public const string MemberExpiredPlus = "DEMOMEMB05";
+    public const string MemberRefundedQuarter = "DEMOMEMB06";
+    public const string MemberExpiredLite = "DEMOMEMB07";
+    public const string FreeTicketPending = "DEMOFREE01";
+    public const string FreeTicketPastCheckedIn = "DEMOFREE02";
+    public const string FreeTicketUpcoming = "DEMOFREE03";
+    public const string ExchangeOriginalEqual = "DEMOEXCH01";
+    public const string ExchangeEqual = "DEMOEXCH02";
+    public const string ExchangeOriginalUpgrade = "DEMOEXCH03";
+    public const string ExchangeUpgrade = "DEMOEXCH04";
+    public const string ComboPartialPickup = "DEMOCMBO03";
 
     private static readonly string[] All =
     [
@@ -53,6 +68,21 @@ internal static class OrderSeedCodes
         RoomChangeDuePending,
         RoomChangeDueRefunded,
         RoomChangeDueVoided,
+        MemberActivePlus,
+        MemberQueuedRefunded,
+        MemberActiveMax,
+        MemberQueuedPlus,
+        MemberExpiredPlus,
+        MemberRefundedQuarter,
+        MemberExpiredLite,
+        FreeTicketPending,
+        FreeTicketPastCheckedIn,
+        FreeTicketUpcoming,
+        ExchangeOriginalEqual,
+        ExchangeEqual,
+        ExchangeOriginalUpgrade,
+        ExchangeUpgrade,
+        ComboPartialPickup,
     ];
 
     public static int Sequence(string orderCode) => Array.IndexOf(All, orderCode) + 1;

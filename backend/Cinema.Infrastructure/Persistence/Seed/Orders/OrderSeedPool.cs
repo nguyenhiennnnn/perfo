@@ -36,6 +36,7 @@ internal sealed class OrderSeedPool
 
     private OrderSeedPool(IReadOnlyList<SeedShowtime> rows, DateTime now, int cancelDeadlineHours)
     {
+        Rows = rows;
         var leadCutoff = now.AddHours(cancelDeadlineHours + 1);
         var tomorrowStart = BusinessTime.StartOfDayUtc(ShowtimeScheduler.LocalDay(now, 1));
 
@@ -70,14 +71,17 @@ internal sealed class OrderSeedPool
         ];
     }
 
+    public IReadOnlyList<SeedShowtime> Rows { get; }
+
     public static async Task<OrderSeedPool> LoadAsync(
         AppDbContext db,
         DateTime now,
         int cancelDeadlineHours,
+        int historyDays,
         CancellationToken cancellationToken
     )
     {
-        var from = now.AddDays(-ShowtimeScheduler.PastDays - 1);
+        var from = now.AddDays(-historyDays - 1);
         var to = now.AddDays(ShowtimeScheduler.PastDays + 1);
         var rows = await db
             .Showtimes.AsNoTracking()
@@ -107,6 +111,16 @@ internal sealed class OrderSeedPool
             .ThenBy(s => _usage.GetValueOrDefault(s.ShowtimeId))
             .ToList();
 
+        return await AllocateFromAsync(db, candidates, seatCount, cancellationToken);
+    }
+
+    public async Task<SeedSeatAllocation?> AllocateFromAsync(
+        AppDbContext db,
+        IEnumerable<SeedShowtime> candidates,
+        int seatCount,
+        CancellationToken cancellationToken
+    )
+    {
         foreach (var showtime in candidates)
         {
             var available = await db

@@ -87,9 +87,12 @@ internal sealed class OrderSeedContext
 
     public CancellationToken Token => _token;
 
+    public OrderSeedPool Pool => _pool;
+
     public static async Task<OrderSeedContext?> CreateAsync(
         SeedContext context,
-        CancellationToken cancellationToken
+        CancellationToken cancellationToken,
+        int historyDays = ShowtimeScheduler.PastDays
     )
     {
         if (!context.SeedDemoScenarios)
@@ -104,6 +107,7 @@ internal sealed class OrderSeedContext
             db,
             now,
             settings.CancelDeadlineHours,
+            historyDays,
             cancellationToken
         );
 

@@ -42,6 +42,7 @@ public static class DbInitializer
         new ExceptionalRefundSeedGroup(),
         new InvoiceSeedGroup(),
         new GiftCardSaleSeedGroup(),
+        new GiftCardUsageSeedGroup(),
         new OrderConsistencySeedGroup(),
         new CounterShiftSeedGroup(),
         new DailyClosingSeedGroup(),

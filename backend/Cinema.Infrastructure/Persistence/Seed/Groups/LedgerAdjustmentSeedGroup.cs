@@ -55,7 +55,7 @@ internal sealed class LedgerAdjustmentSeedGroup : ISeedGroup
         var cancellations = await BuildCancellationsAsync(db, ctx, random, cancellationToken);
         var exchanges = await BuildExchangesAsync(db, ctx, random, cancellationToken);
         var manual = await BuildManualAsync(db, ctx, random, adminId, managerId, cancellationToken);
-        var recognition = BuildRevenueRecognition(ctx, random);
+        var recognition = await BuildRevenueRecognitionAsync(db, ctx, random, cancellationToken);
 
         var adjustments = refunds
             .Concat(cancellations)
@@ -451,21 +451,32 @@ internal sealed class LedgerAdjustmentSeedGroup : ISeedGroup
         return result;
     }
 
-    private static List<LedgerAdjustment> BuildRevenueRecognition(Ctx ctx, Random random)
+    private static async Task<List<LedgerAdjustment>> BuildRevenueRecognitionAsync(
+        AppDbContext db,
+        Ctx ctx,
+        Random random,
+        CancellationToken cancellationToken
+    )
     {
-        var days = ctx.ClosedAt.Keys.OrderBy(d => d).ToList();
-        DateOnly DayAt(int fromEnd) => days[Math.Max(0, days.Count - 1 - fromEnd)];
+        var entries = await db
+            .RoomRentalRevenueEntries.AsNoTracking()
+            .OrderBy(e => e.RoomRentalRequestId)
+            .Select(e => new
+            {
+                e.RoomRentalRequestId,
+                e.BusinessDate,
+                e.Amount,
+                e.Request.RequestCode,
+            })
+            .ToListAsync(cancellationToken);
 
-        var specs = new (int FromEnd, decimal Amount)[] { (2, 3_500_000m), (6, 6_000_000m), (9, 2_400_000m) };
         var result = new List<LedgerAdjustment>();
-        for (var i = 0; i < specs.Length; i++)
+        foreach (var entry in entries)
         {
-            var original = DayAt(specs[i].FromEnd);
-            var requestId = 9_000 + i + 1;
-            if (!ctx.ClosedAt.TryGetValue(original, out var closedAt))
+            if (!ctx.ClosedAt.TryGetValue(entry.BusinessDate, out var closedAt))
                 continue;
 
-            var post = Post(ctx, original, closedAt.AddMinutes(random.Next(30, 900)), random);
+            var post = Post(ctx, entry.BusinessDate, closedAt.AddMinutes(random.Next(30, 900)), random);
             if (post is null)
                 continue;
 
@@ -473,12 +484,12 @@ internal sealed class LedgerAdjustmentSeedGroup : ISeedGroup
                 new LedgerAdjustment
                 {
                     PostingDate = post.Value.Posting,
-                    OriginalDate = original,
+                    OriginalDate = entry.BusinessDate,
                     Type = LedgerAdjustmentType.RevenueRecognition,
-                    TicketRevenueDelta = specs[i].Amount,
-                    Reason = string.Format(Messages.RoomRental_RevenueLedgerReason, $"RR-SEED-{i + 1:D3}"),
+                    TicketRevenueDelta = entry.Amount,
+                    Reason = string.Format(Messages.RoomRental_RevenueLedgerReason, entry.RequestCode),
                     CreatedAt = post.Value.CreatedAt,
-                    SourceKey = $"room-rental-revenue:{requestId}",
+                    SourceKey = $"room-rental-revenue:{entry.RoomRentalRequestId}",
                 }
             );
         }

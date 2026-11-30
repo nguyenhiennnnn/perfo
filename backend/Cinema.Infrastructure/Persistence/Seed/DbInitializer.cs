@@ -59,6 +59,9 @@ public static class DbInitializer
         new CustomerSegmentSeedGroup(),
         new CampaignSeedGroup(),
         new CustomerAbuseSeedGroup(),
+        new AuditLogSeedGroup(),
+        new ImportExportJobSeedGroup(),
+        new OutboxSeedGroup(),
     ];
 
     public static async Task SeedAsync(

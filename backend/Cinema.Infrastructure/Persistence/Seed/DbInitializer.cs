@@ -54,6 +54,11 @@ public static class DbInitializer
         new DailyClosingSeedGroup(),
         new ReconciliationSeedGroup(),
         new LedgerAdjustmentSeedGroup(),
+        new RecommendationSeedGroup(),
+        new RetentionStatSeedGroup(),
+        new CustomerSegmentSeedGroup(),
+        new CampaignSeedGroup(),
+        new CustomerAbuseSeedGroup(),
     ];
 
     public static async Task SeedAsync(

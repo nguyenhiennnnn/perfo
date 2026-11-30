@@ -42,6 +42,8 @@ public static class DbInitializer
         new OrderConsistencySeedGroup(),
         new CounterShiftSeedGroup(),
         new DailyClosingSeedGroup(),
+        new ReconciliationSeedGroup(),
+        new LedgerAdjustmentSeedGroup(),
     ];
 
     public static async Task SeedAsync(

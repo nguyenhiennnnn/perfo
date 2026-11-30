@@ -20,10 +20,13 @@ public class MovieInterestService(IAppDbContext db) : IMovieInterestService
         int userId,
         CancellationToken cancellationToken
     ) =>
-        await ProjectDtos(db.MovieInterests.AsNoTracking().Where(i => i.UserId == userId))
-            .OrderByDescending(i => i.CreatedAt)
-            .ThenByDescending(i => i.MovieId)
-            .Take(MaxMineItems)
+        await ProjectDtos(
+                db.MovieInterests.AsNoTracking()
+                    .Where(i => i.UserId == userId)
+                    .OrderByDescending(i => i.CreatedAt)
+                    .ThenByDescending(i => i.MovieId)
+                    .Take(MaxMineItems)
+            )
             .ToListAsync(cancellationToken);
 
     public async Task<MovieInterestDto> AddAsync(

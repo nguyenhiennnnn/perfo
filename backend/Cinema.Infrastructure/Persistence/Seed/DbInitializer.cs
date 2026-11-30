@@ -62,6 +62,7 @@ public static class DbInitializer
         new AuditLogSeedGroup(),
         new ImportExportJobSeedGroup(),
         new OutboxSeedGroup(),
+        new SalesStatsSeedGroup(),
     ];
 
     public static async Task SeedAsync(

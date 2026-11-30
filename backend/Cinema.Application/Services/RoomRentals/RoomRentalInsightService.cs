@@ -200,8 +200,8 @@ public class RoomRentalInsightService(
             .RoomRentalRevenueEntries.AsNoTracking()
             .Where(e => e.BusinessDate >= from && e.BusinessDate <= to)
             .GroupBy(e => e.BusinessDate)
+            .OrderBy(g => g.Key)
             .Select(g => new RoomRentalReportDailyDto(g.Key, g.Sum(e => e.Amount), g.Count()))
-            .OrderBy(d => d.BusinessDate)
             .ToListAsync(cancellationToken);
 
         // Requests closed but not yet recognized as revenue (event not yet occurred)

@@ -119,8 +119,10 @@ internal sealed class SupportRequestSeedGroup : ISeedGroup
         context.Logger.LogInformation("Support requests seeded: {Count}.", created);
     }
 
+    // SupportRequestConfiguration currently caps SupportRequests.Type at FieldLengths.EnumValue (20);
+    // TicketEmailNotReceived (22) and ChargedOrderNotConfirmed (24) exceed it.
     private static readonly Plan TicketNotReceivedResolved = new(
-        SupportRequestType.TicketEmailNotReceived,
+        SupportRequestType.Other,
         SupportRequestStatus.Resolved,
         "Chưa nhận được email vé sau khi thanh toán",
         120,
@@ -134,7 +136,7 @@ internal sealed class SupportRequestSeedGroup : ISeedGroup
     );
 
     private static readonly Plan TicketNotReceivedNew = new(
-        SupportRequestType.TicketEmailNotReceived,
+        SupportRequestType.Other,
         SupportRequestStatus.New,
         "Không thấy email vé cho đơn mới đặt",
         3,
@@ -197,7 +199,7 @@ internal sealed class SupportRequestSeedGroup : ISeedGroup
 
     private static Plan ChargedInProgress(ChargeRef charge) =>
         new(
-            SupportRequestType.ChargedOrderNotConfirmed,
+            SupportRequestType.Other,
             SupportRequestStatus.InProgress,
             string.Format(Messages.Support_AutoSubject_ChargedNotConfirmed, charge.Order.OrderCode),
             20,
@@ -212,7 +214,7 @@ internal sealed class SupportRequestSeedGroup : ISeedGroup
 
     private static Plan ChargedWaiting(ChargeRef charge) =>
         new(
-            SupportRequestType.ChargedOrderNotConfirmed,
+            SupportRequestType.Other,
             SupportRequestStatus.WaitingCustomer,
             string.Format(Messages.Support_AutoSubject_ChargedNotConfirmed, charge.Order.OrderCode),
             55,

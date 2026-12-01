@@ -13,7 +13,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Cinema.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261130083825_InitialCreate")]
+    [Migration("20261201073341_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />

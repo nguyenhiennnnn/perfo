@@ -95,30 +95,56 @@ public static class ApiStartupExtensions
         return builder;
     }
 
+    /// <summary>
+    /// Chạy migration đồng bộ (nhanh) trước khi nhận request. Seed dữ liệu demo rất chậm
+    /// (hàng trăm lệnh tới DB từ xa) nên được chạy nền SAU khi server đã bind port,
+    /// tránh việc Render báo "No open ports detected" và kill/restart instance.
+    /// </summary>
     public static async Task MigrateAndSeedAsync(this WebApplication app)
     {
         if (!app.Configuration.GetValue("RunMigrationsOnStartup", true))
             return;
 
-        using var scope = app.Services.CreateScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         try
         {
+            using var scope = app.Services.CreateScope();
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
             await dbContext.Database.MigrateAsync();
-            var seedEnabled =
-                app.Configuration.GetValue<bool?>("Seed:Enabled") ?? app.Environment.IsDevelopment();
-            if (seedEnabled)
-                await DbInitializer.SeedAsync(dbContext, app.Logger);
-            else
-                app.Logger.LogInformation("Seed data is disabled (Seed:Enabled).");
         }
         catch (Exception ex)
         {
-            app.Logger.LogError(
-                ex,
-                "Lỗi trong quá trình Database Migration hoặc Seeding khi khởi động."
-            );
+            app.Logger.LogError(ex, "Lỗi trong quá trình Database Migration khi khởi động.");
             throw;
         }
+
+        var seedEnabled =
+            app.Configuration.GetValue<bool?>("Seed:Enabled") ?? app.Environment.IsDevelopment();
+        if (!seedEnabled)
+        {
+            app.Logger.LogInformation("Seed data is disabled (Seed:Enabled).");
+            return;
+        }
+
+        app.Lifetime.ApplicationStarted.Register(() =>
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    using var scope = app.Services.CreateScope();
+                    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+                    await DbInitializer.SeedAsync(
+                        dbContext,
+                        app.Logger,
+                        app.Lifetime.ApplicationStopping
+                    );
+                }
+                catch (OperationCanceledException) { }
+                catch (Exception ex)
+                {
+                    // Seed lỗi không được làm sập API đang phục vụ.
+                    app.Logger.LogError(ex, "Lỗi trong quá trình Seeding (chạy nền).");
+                }
+            })
+        );
     }
 }

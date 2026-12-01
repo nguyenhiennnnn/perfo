@@ -1,4 +1,5 @@
 using Cinema.Infrastructure.Persistence.Seed.Groups;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace Cinema.Infrastructure.Persistence.Seed;
@@ -74,12 +75,39 @@ public static class DbInitializer
     {
         var context = new SeedContext(db, logger, seedDemoScenarios);
 
-        foreach (var group in Groups)
+        // Advisory lock (cùng 1 connection): khi deploy, instance cũ/mới hoặc restart có thể
+        // seed song song -> trùng IX_Orders_OrderCode. Chỉ cho 1 tiến trình seed tại một thời điểm.
+        await db.Database.OpenConnectionAsync(cancellationToken);
+        var locked = false;
+        try
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            logger.LogInformation("Seeding group {Group}...", group.Name);
-            await group.SeedAsync(context, cancellationToken);
-            db.ChangeTracker.Clear();
+            locked = await db.Database
+                .SqlQuery<bool>($"SELECT pg_try_advisory_lock({SeedLockKey}) AS \"Value\"")
+                .SingleAsync(cancellationToken);
+            if (!locked)
+            {
+                logger.LogWarning("Another instance is seeding; skipping seed on this instance.");
+                return;
+            }
+
+            foreach (var group in Groups)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                logger.LogInformation("Seeding group {Group}...", group.Name);
+                await group.SeedAsync(context, cancellationToken);
+                db.ChangeTracker.Clear();
+            }
+        }
+        finally
+        {
+            if (locked)
+                await db.Database.ExecuteSqlAsync(
+                    $"SELECT pg_advisory_unlock({SeedLockKey})",
+                    CancellationToken.None
+                );
+            await db.Database.CloseConnectionAsync();
         }
     }
+
+    private const long SeedLockKey = 0x5045_5246_4F53_4544; // "PERFOSED"
 }

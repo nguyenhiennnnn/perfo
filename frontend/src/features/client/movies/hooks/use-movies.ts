@@ -1,7 +1,7 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { moviesApi } from "../api/movies-api";
 import { queryKeys } from "@/api/query-keys";
-import { useIsAuthenticated } from "@/stores/auth-store";
+import { useAuthStore, useIsAuthenticated } from "@/stores/auth-store";
 import type {
   CreateReviewRequest,
   MovieListParams,
@@ -28,10 +28,14 @@ export function useMovies(params: Omit<MovieListParams, "cursor">) {
 
 export function useMovieRecommendations(limit: number) {
   const isAuthenticated = useIsAuthenticated();
+  const isInitialized = useAuthStore((s) => s.isInitialized);
 
   return useQuery({
     queryKey: queryKeys.movies.recommendations({ limit, isAuthenticated }),
-    queryFn: () => moviesApi.getRecommendations(limit),
+    // Chờ /auth/refresh xong để không bắn 2 bộ request (khách -> đã đăng nhập).
+    enabled: isInitialized,
+    queryFn: ({ signal }) => moviesApi.getRecommendations(limit, signal),
+    retry: false,
     select: (res) => res.data,
     meta: { skipErrorToast: true },
   });

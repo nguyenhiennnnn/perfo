@@ -19,9 +19,10 @@ export const moviesApi = {
       params: { ...filter, cursor, limit },
     }),
 
-  getRecommendations: (limit: number) =>
+  getRecommendations: (limit: number, signal?: AbortSignal) =>
     apiGet<ApiResponse<MovieRecommendationsDto>>(ENDPOINTS.movies.recommendations, {
       params: { limit },
+      signal,
     }),
 
   getMovieDetail: (movieId: number) =>

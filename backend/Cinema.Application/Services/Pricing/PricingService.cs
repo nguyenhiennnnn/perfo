@@ -222,7 +222,12 @@ public class PricingService(
             .Where(x => x.Candidates.Any(c => c.RuleType == PricingRuleType.Occupancy))
             .Select(x => x.Row.Showtime.ShowtimeId)
             .ToList();
-        var occupancy = await LoadOccupancyAsync(occupancyIds, atUtc, cancellationToken);
+        var occupancy = await LoadOccupancyAsync(
+            occupancyIds,
+            atUtc,
+            includeSalesVelocity: false,
+            cancellationToken
+        );
 
         foreach (var item in resolved)
         {
@@ -326,7 +331,14 @@ public class PricingService(
 
         var occupancy =
             forceOccupancy || candidates.Any(r => r.RuleType == PricingRuleType.Occupancy)
-                ? (await LoadOccupancyAsync([showtimeId], atUtc, cancellationToken))[showtimeId]
+                ? (
+                    await LoadOccupancyAsync(
+                        [showtimeId],
+                        atUtc,
+                        includeSalesVelocity: true,
+                        cancellationToken
+                    )
+                )[showtimeId]
                 : EmptyOccupancy;
 
         return await BuildContextAsync(
@@ -401,6 +413,7 @@ public class PricingService(
     private async Task<Dictionary<int, OccupancySnapshot>> LoadOccupancyAsync(
         IReadOnlyCollection<int> showtimeIds,
         DateTime atUtc,
+        bool includeSalesVelocity,
         CancellationToken cancellationToken
     )
     {
@@ -430,7 +443,11 @@ public class PricingService(
 
         foreach (var id in ids)
         {
-            var velocity = await salesVelocity.GetTicketsPerHourAsync(id, atUtc, cancellationToken);
+            // SalesPerHour chỉ để hiển thị ở bảng giá chi tiết; fromPrice không dùng tới.
+            // Mỗi suất = 2 query tuần tự lên DB nên chỉ nạp khi thật sự cần.
+            var velocity = includeSalesVelocity
+                ? await salesVelocity.GetTicketsPerHourAsync(id, atUtc, cancellationToken)
+                : null;
             var count = countById.GetValueOrDefault(id);
             result[id] = new OccupancySnapshot(
                 count?.Total ?? 0,

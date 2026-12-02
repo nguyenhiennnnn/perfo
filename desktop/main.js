@@ -4,8 +4,13 @@ const path = require("path");
 
 const APP_URL = (process.env.PERFO_URL || "https://cinema-web-g1ky.onrender.com").replace(/\/+$/, "");
 const APP_ORIGIN = new URL(APP_URL).origin;
-const ICON_PATH = path.join(__dirname, "build", "icon.png");
-const HAS_ICON = fs.existsSync(ICON_PATH);
+const ICON_PATH = [
+  path.join(__dirname, "build", "icon.png"),
+  ...(process.platform !== "win32" && process.resourcesPath
+    ? [path.join(process.resourcesPath, "icon.png")]
+    : []),
+].find((p) => fs.existsSync(p));
+const HAS_ICON = Boolean(ICON_PATH);
 const TRUSTED_POPUP_ORIGINS = new Set(["https://accounts.google.com"]);
 
 const OFFLINE_HTML = `<!doctype html><meta charset="utf-8"><title>Perfo Cinema</title>

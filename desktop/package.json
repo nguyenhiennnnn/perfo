@@ -34,7 +34,13 @@
     "linux": {
       "target": "AppImage",
       "category": "Office",
-      "icon": "build/icon.png"
+      "icon": "build/icon.png",
+      "extraResources": [
+        {
+          "from": "build/icon.png",
+          "to": "icon.png"
+        }
+      ]
     }
   }
 }

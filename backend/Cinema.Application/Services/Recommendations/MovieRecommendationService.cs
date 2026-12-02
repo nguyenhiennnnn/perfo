@@ -295,6 +295,20 @@ public class MovieRecommendationService(IAppDbContext db, IPricingService pricin
             .ToDictionaryAsync(m => m.MovieId, cancellationToken);
 
         var selectedRows = rows.Where(r => movieIds.Contains(r.MovieId)).ToList();
+        // Chưa cá nhân hóa: giá không ảnh hưởng thứ tự chọn suất, nên cắt trước còn tối đa
+        // ShowtimesPerMovie suất/phim rồi mới tính giá (thay vì tính cho cả 7 ngày).
+        if (ReferenceEquals(habit, ShowtimeHabit.Empty))
+            selectedRows =
+            [
+                .. selectedRows
+                    .GroupBy(r => r.MovieId)
+                    .SelectMany(g =>
+                        g.OrderByDescending(r => seatCounts.GetValueOrDefault(r.ShowtimeId)?.Available > 0)
+                            .ThenBy(r => r.StartTime)
+                            .ThenBy(r => r.ShowtimeId)
+                            .Take(RecommendationWeights.ShowtimesPerMovie)
+                    ),
+            ];
         var fromPrices = await pricingService.GetFromPricesAsync(
             selectedRows.Select(r => r.ShowtimeId).ToList(),
             now,

@@ -30,6 +30,7 @@ import {
   getPriceChangeRequired,
   isComboOutOfStockError,
   isGenericConflictError,
+  isNetworkError,
 } from "@/lib/error";
 import { useRealtimeSeatMap } from "@/hooks/use-realtime-seat-map";
 import { isValidVnPhone } from "@/lib/validators";
@@ -339,6 +340,10 @@ export function useBookingFlow(showtimeId: number, resumeOrderId?: number) {
 
     const recoverFromHoldConflict = async (error: unknown) => {
       if (bundle.selectedBundle) void bundle.bundles.refetch();
+      if (isNetworkError(error)) {
+        void showtimeSeats.refetch();
+        return;
+      }
       if (
         combosPayload.length === 0 ||
         !(isGenericConflictError(error) || isComboOutOfStockError(error))

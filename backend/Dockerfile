@@ -16,7 +16,7 @@ RUN dotnet publish Cinema.Api/Cinema.Api.csproj -c Release -o /app/publish --no-
 
 FROM restore AS dev
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends curl libfontconfig1 tzdata \
+    && apt-get install -y --no-install-recommends curl libfontconfig1 libgssapi-krb5-2 tzdata \
     && rm -rf /var/lib/apt/lists/*
 ENV ASPNETCORE_ENVIRONMENT=Development \
     ASPNETCORE_URLS=http://+:8080 \
@@ -30,7 +30,7 @@ ENTRYPOINT ["dotnet", "watch", "--project", "Cinema.Api", "run", "--no-launch-pr
 FROM mcr.microsoft.com/dotnet/aspnet:${DOTNET_VERSION} AS production
 WORKDIR /app
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libfontconfig1 \
+    && apt-get install -y --no-install-recommends libfontconfig1 libgssapi-krb5-2 \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build --chown=app:app /app/publish .
 RUN mkdir -p /app/logs && chown -R app:app /app/logs

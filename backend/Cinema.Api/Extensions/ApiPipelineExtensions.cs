@@ -13,6 +13,8 @@ public static class ApiPipelineExtensions
     {
         app.UseForwardedHeaders();
 
+        app.UseCors(CorsExtensions.PolicyName);
+
         app.Use(
             async (context, next) =>
             {
@@ -31,8 +33,6 @@ public static class ApiPipelineExtensions
 
         if (app.Environment.IsDevelopment())
             app.UseHttpsRedirection();
-
-        app.UseCors(CorsExtensions.PolicyName);
 
         app.UseAuthentication();
 

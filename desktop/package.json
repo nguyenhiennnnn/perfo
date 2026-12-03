@@ -11,6 +11,10 @@
     "pack": "electron-builder --dir",
     "dist": "electron-builder"
   },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
   "build": {
     "appId": "vn.perfo.desktop",
     "productName": "Perfo Cinema",

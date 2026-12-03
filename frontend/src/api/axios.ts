@@ -18,7 +18,21 @@ import { HTTP_STATUS } from "@/config/http-status";
 declare module "axios" {
   interface InternalAxiosRequestConfig {
     _clockSentAt?: number;
+    _transientRetries?: number;
   }
+}
+
+const TRANSIENT_RETRY_MAX = 2;
+const TRANSIENT_RETRY_BASE_DELAY_MS = 800;
+const TRANSIENT_STATUSES = new Set([502, 503, 504]);
+
+function isTransientReadFailure(error: AxiosError): boolean {
+  if (axios.isCancel(error)) return false;
+  const method = error.config?.method?.toLowerCase();
+  if (method !== "get" && method !== "head") return false;
+  if (error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") return false;
+  const status = error.response?.status;
+  return status === undefined || TRANSIENT_STATUSES.has(status);
 }
 
 function readDateHeader(headers: unknown): string | undefined {
@@ -220,6 +234,17 @@ apiClient.interceptors.response.use(
         }
 
         return Promise.reject(refreshError);
+      }
+    }
+
+    if (originalRequest && isTransientReadFailure(error)) {
+      const attempt = (originalRequest._transientRetries ?? 0) + 1;
+      if (attempt <= TRANSIENT_RETRY_MAX) {
+        originalRequest._transientRetries = attempt;
+        await new Promise((resolve) =>
+          setTimeout(resolve, TRANSIENT_RETRY_BASE_DELAY_MS * attempt),
+        );
+        return apiClient(originalRequest);
       }
     }
 

@@ -83,7 +83,7 @@ public static class RateLimitingExtensions
                 OrderHoldRateLimitPolicy,
                 httpContext =>
                     RateLimitPartition.GetFixedWindowLimiter(
-                        partitionKey: httpContext.User.Identity?.Name ?? ClientIp(httpContext),
+                        partitionKey: PartitionKey(httpContext),
                         factory: _ => new FixedWindowRateLimiterOptions
                         {
                             PermitLimit = rateLimitOptions.BookingHoldPermitLimit,

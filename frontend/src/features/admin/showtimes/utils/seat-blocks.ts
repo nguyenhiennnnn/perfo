@@ -1,7 +1,5 @@
-import { SEAT_CONFLICT_ERROR_KEY } from "@/config/api-error-codes";
-import { HTTP_STATUS } from "@/config/http-status";
 import { getBusinessNow, toWallDate } from "@/lib/business-time";
-import { extractApiError, getDisplayMessage } from "@/lib/error";
+import { getDisplayMessage } from "@/lib/error";
 import { getSeatGroupIds } from "@/components/common/seat-map/seat-map-utils";
 import { ShowtimeSeatStatus, ShowtimeStatus } from "@/types/enum";
 
@@ -93,15 +91,7 @@ export const toggleManageSelection = (
   return { next, result: "ok" };
 };
 
-export const getConflictSeatIds = (error: unknown): number[] => {
-  const { statusCode, errors } = extractApiError(error);
-  if (statusCode !== HTTP_STATUS.conflict || !errors) return [];
-  const key = Object.keys(errors).find(
-    (item) => item.toLowerCase() === SEAT_CONFLICT_ERROR_KEY.toLowerCase(),
-  );
-  if (!key) return [];
-  return errors[key].map(Number).filter((id) => Number.isFinite(id));
-};
+export { getConflictSeatIds } from "@/lib/error";
 
 export const describeSeatBlockConflict = (
   error: unknown,

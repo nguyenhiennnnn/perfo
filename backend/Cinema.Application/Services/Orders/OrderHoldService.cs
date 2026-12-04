@@ -150,7 +150,11 @@ public class OrderHoldService(
         );
 
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
-        var now = DateTime.UtcNow;
+        var rawNow = DateTime.UtcNow;
+        var now = new DateTime(
+            rawNow.Ticks - rawNow.Ticks % TimeSpan.TicksPerMicrosecond,
+            DateTimeKind.Utc
+        );
         var distinctSeatIds = showtimeSeatIds.Distinct().ToList();
         var holdMinutes =
             channel == SalesChannel.Online

@@ -111,6 +111,16 @@ export function isGenericConflictError(error: unknown): boolean {
   );
 }
 
+export function getConflictSeatIds(error: unknown): number[] {
+  const { statusCode, errors } = extractApiError(error);
+  if (statusCode !== HTTP_STATUS.conflict || !errors) return [];
+  const key = Object.keys(errors).find(
+    (item) => item.toLowerCase() === SEAT_CONFLICT_ERROR_KEY.toLowerCase(),
+  );
+  if (!key) return [];
+  return errors[key].map(Number).filter((id) => Number.isFinite(id));
+}
+
 export function logDevError(error: unknown, context?: string): void {
   if (!ENV.IS_DEV) return;
 

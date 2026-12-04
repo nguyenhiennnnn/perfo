@@ -27,6 +27,7 @@ import { useShowtimeSeats } from "@/features/client/showtimes/hooks/use-showtime
 import { useSeatTicketTypes } from "@/features/client/showtimes/hooks/use-seat-ticket-types";
 import { usePriceChangeConfirm } from "@/hooks/use-price-change-confirm";
 import {
+  getConflictSeatIds,
   getPriceChangeRequired,
   isComboOutOfStockError,
   isGenericConflictError,
@@ -328,8 +329,8 @@ export function useBookingFlow(showtimeId: number, resumeOrderId?: number) {
         showtimeId,
         seatIds: Array.from(selectedSeatIds),
         combos: combosPayload.length > 0 ? combosPayload : undefined,
-        customerName: customerName.trim(),
-        customerPhone: customerPhone.trim(),
+        customerName: effectiveCustomerName,
+        customerPhone: customerPhone.trim() || undefined,
         tickets: seatTicketTypes.tickets,
         acceptPriceChange,
         bundles: bundle.payload,
@@ -340,9 +341,20 @@ export function useBookingFlow(showtimeId: number, resumeOrderId?: number) {
 
     const recoverFromHoldConflict = async (error: unknown) => {
       if (bundle.selectedBundle) void bundle.bundles.refetch();
+      const conflictSeatIds = getConflictSeatIds(error);
+      if (conflictSeatIds.length > 0) {
+        setSelectedSeatIds((prev) =>
+          removeSeatsFromSelection(prev, showtimeSeats.data?.seats ?? [], conflictSeatIds).next,
+        );
+        void showtimeSeats.refetch();
+        return;
+      }
       if (isNetworkError(error)) {
         void showtimeSeats.refetch();
         return;
+      }
+      if (isGenericConflictError(error)) {
+        void showtimeSeats.refetch();
       }
       if (
         combosPayload.length === 0 ||
